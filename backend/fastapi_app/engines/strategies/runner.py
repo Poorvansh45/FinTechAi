@@ -13,6 +13,7 @@ no disk I/O), so a full pass is cheap relative to the ingestion.
 from __future__ import annotations
 
 import logging
+import re
 import time
 import uuid
 from collections.abc import Awaitable, Callable
@@ -424,6 +425,39 @@ def _resolve_missing_isins(
     return resolved_names, resolved_isins
 
 
+_RIGHTS_ENTITLEMENT_RE = re.compile(r"-RE\d*$", re.IGNORECASE)
+
+# A genuine IPO day lists a handful of stocks. When this many symbols all share
+# the same FIRST price bar, that date is when our OHLCV feed began tracking them
+# (a backfill / universe expansion), not when they listed — the median recent
+# first-bar date holds 1 symbol, the backfill dates hold 10-130.
+BULK_START_THRESHOLD = 10
+
+
+def _is_rights_entitlement(symbol: str) -> bool:
+    """`XYZ-RE`, `XYZ-RE1`... are rights-entitlement tickers: they trade for a few
+    days on a fresh ISIN while a rights issue runs. The company is not a new listing."""
+    return bool(_RIGHTS_ENTITLEMENT_RE.search(symbol or ""))
+
+
+def _bulk_start_dates(firsts: dict) -> set:
+    """First-bar dates shared by >= BULK_START_THRESHOLD symbols (data-ingestion
+    events, not listings)."""
+    counts: dict = {}
+    for ts in firsts.values():
+        k = ts.normalize()
+        counts[k] = counts.get(k, 0) + 1
+    return {k for k, n in counts.items() if n >= BULK_START_THRESHOLD}
+
+
+def _not_a_listing_reason(sym: str, first_bar, bulk_dates: set) -> str | None:
+    if _is_rights_entitlement(sym):
+        return "rights_entitlement"
+    if first_bar.normalize() in bulk_dates:
+        return "bulk_data_start"
+    return None
+
+
 def check_bse_trading_prior_to(
     isin: str,
     nse_listing_date: pd.Timestamp,
@@ -522,6 +556,7 @@ async def discover_ipo_listings(db) -> int:
     window_start = min(firsts.values())
     earliest_real = window_start + pd.Timedelta(days=WINDOW_BUFFER_DAYS)
     age_cutoff = latest - pd.Timedelta(days=MAX_LISTING_AGE_DAYS)
+    bulk_dates = _bulk_start_dates(firsts)
 
     # Real company names and ISINs come from the universe CSV
     names: dict[str, str] = {}
@@ -550,6 +585,7 @@ async def discover_ipo_listings(db) -> int:
     candidates = [
         sym for sym, first_bar in firsts.items()
         if first_bar > earliest_real and first_bar >= age_cutoff
+        and not _not_a_listing_reason(sym, first_bar, bulk_dates)
     ]
     missing_candidates = {
         sym.upper() for sym in candidates
@@ -578,6 +614,17 @@ async def discover_ipo_listings(db) -> int:
         prev = existing.get(sym)
         if prev and prev.get("source") == "manual":
             continue  # never clobber a human-entered listing date
+
+        # Not a real listing (rights entitlement / feed backfill). Also demote a
+        # record an earlier run already stored, so it leaves the live scan.
+        reason = _not_a_listing_reason(sym, first_bar, bulk_dates)
+        if reason:
+            if col is not None and prev and prev.get("is_fresh_ipo") is not False:
+                await col.update_one(
+                    {"symbol": sym},
+                    {"$set": {"is_fresh_ipo": False, "excluded_reason": reason}},
+                )
+            continue
 
         company = names.get(sym.upper(), sym)
         isin = isins.get(sym.upper(), "")
@@ -658,6 +705,7 @@ async def run_ipo_vintage_study(db) -> dict:
         return {}
     window_start = min(firsts.values())
     cutoff = window_start + pd.Timedelta(days=60)
+    bulk_dates = _bulk_start_dates(firsts)
 
     # Exclude listings known to be BSE-first
     bse_first_symbols: set[str] = set()
@@ -677,6 +725,8 @@ async def run_ipo_vintage_study(db) -> dict:
     listings = 0
     for sym, first_bar in firsts.items():
         if first_bar <= cutoff or sym in bse_first_symbols:
+            continue
+        if _not_a_listing_reason(sym, first_bar, bulk_dates):
             continue
         listings += 1
         try:
@@ -766,7 +816,7 @@ async def run_ipo_vintage_scan(
     no_signal = 0  # has data, just hasn't broken its opening range
     for i, listing in enumerate(listings):
         symbol = listing.get("symbol")
-        if not symbol:
+        if not symbol or _is_rights_entitlement(symbol):
             continue
         df = load_stock_dataframe(symbol)
         if df.empty:
