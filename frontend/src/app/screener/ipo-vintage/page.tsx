@@ -4,51 +4,24 @@ import React, { useState, useEffect, useCallback, useContext, useMemo } from "re
 import Link from "next/link";
 import {
   Landmark, Search, AlertCircle, Bookmark, Sparkles,
-  ExternalLink, Plus, TrendingUp, ChevronDown,
+  ExternalLink, TrendingUp, ChevronDown,
+  ArrowUp, ArrowDown, ChevronsUpDown, ChevronRight, RefreshCw,
 } from "lucide-react";
 import { screenerService } from "@/services/screenerService";
 import AddToWatchlistModal from "@/components/watchlists/AddToWatchlistModal";
 import { ScannerContext } from "../context";
 import { SignalBadge, ExplainPanel, StrategyFooter } from "@/components/screener/QuantLab";
 import { EquityCurveChart } from "@/components/screener/EquityCurveChart";
-import {
-  FilterPanel,
-  FilterSelect,
-  RangeFilter,
-  EMPTY_RANGE,
-  isRangeActive,
-  PRICE_PRESETS,
-  type RangeValue,
-} from "@/components/screener/filters";
+import { EMPTY_RANGE } from "@/components/screener/filters";
 import { IPO_VINTAGE_TERMS, IPO_VINTAGE_FAQS } from "@/lib/screener/quantContent";
 
-const PRICE_BOUNDS: [number, number] = [100, 5000];
-const RETURN_BOUNDS: [number, number] = [-30, 60];
-const RISK_BOUNDS: [number, number] = [0, 40];
-
 const HORIZONS = [7, 15, 30, 60, 90] as const;
-const HORIZON_OPTIONS = HORIZONS.map((h) => ({ value: String(h), label: `${h} sessions` }));
-
-const RISK_PRESETS = [
-  { label: "≤ 8%", min: null, max: 8 },
-  { label: "≤ 12%", min: null, max: 12 },
-  { label: "≤ 20%", min: null, max: 20 },
-];
-
 /** Two completely separate views. "Live" is the opportunity list — setups whose
  *  trigger is recent enough to still act on. "Track record" is history only:
  *  stopped-out trades and triggers too old to enter. They are deliberately NOT
  *  a dropdown on one list, because mixing them is what made a months-old
  *  trigger look like a fresh opportunity. */
 type View = "live" | "history";
-
-const FRESHNESS_OPTIONS = [
-  { value: "", label: "Any (within 30d)" },
-  { value: "1", label: "Triggered today/yesterday" },
-  { value: "3", label: "Within 3 sessions" },
-  { value: "5", label: "Within 5 sessions" },
-  { value: "10", label: "Within 10 sessions" },
-];
 
 const fmtPct = (v?: number | null, sign = true) =>
   v == null ? "—" : `${sign && v > 0 ? "+" : ""}${v}%`;
@@ -272,15 +245,15 @@ export default function IPOVintagePage() {
   const [cacheEmpty, setCacheEmpty] = useState(false);
 
   const [view, setView] = useState<View>("live");   // opportunity list by default
-  const [historyStatus, setHistoryStatus] = useState("history");  // history | stopped | expired
-  const [freshness, setFreshness] = useState("");   // max_days_since_trigger
-  const [horizon, setHorizon] = useState("15");     // 15, not 7 — see the API docstring
+  const historyStatus = "history";  // history | stopped | expired
+  const freshness = "";   // max_days_since_trigger — no filter UI; full 30-session window
+  const horizon = "15";   // 15, not 7 — see the API docstring
   const [sortBy, setSortBy] = useState("days_since_trigger");
   const [sortKey, setSortKey] = useState<string>("date");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
-  const [price, setPrice] = useState<RangeValue>(EMPTY_RANGE);
-  const [ret, setRet] = useState<RangeValue>(EMPTY_RANGE);
-  const [risk, setRisk] = useState<RangeValue>(EMPTY_RANGE);
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const price = EMPTY_RANGE;
+  const ret = EMPTY_RANGE;
+  const risk = EMPTY_RANGE;
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [liveCount, setLiveCount] = useState<number | null>(null);
@@ -289,13 +262,6 @@ export default function IPOVintagePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedStock, setSelectedStock] = useState<any>(null);
 
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [addSymbol, setAddSymbol] = useState("");
-  const [addCompany, setAddCompany] = useState("");
-  const [addListingDate, setAddListingDate] = useState("");
-  const [addIssuePrice, setAddIssuePrice] = useState("");
-  const [adding, setAdding] = useState(false);
-  const [addMsg, setAddMsg] = useState<string | null>(null);
 
   const { registerData, registerRefresh } = useContext(ScannerContext);
 
@@ -368,16 +334,6 @@ export default function IPOVintagePage() {
 
   useEffect(() => { registerRefresh(() => { runScan(); }); }, [registerRefresh, runScan]);
 
-  const activeCount =
-    (view === "live" && freshness ? 1 : 0) +
-    (view === "history" && historyStatus !== "history" ? 1 : 0) +
-    [price, ret, risk].filter(isRangeActive).length;
-
-  const resetFilters = () => {
-    setFreshness(""); setHistoryStatus("history");
-    setPrice(EMPTY_RANGE); setRet(EMPTY_RANGE); setRisk(EMPTY_RANGE);
-  };
-
   const handleOpenWatchlist = (s: any, e: React.MouseEvent) => {
     e.stopPropagation();
     setSelectedStock({ symbol: s.symbol, company_name: s.company_name, price: s.cmp });
@@ -393,11 +349,32 @@ export default function IPOVintagePage() {
     }
   };
 
-  const SortIcon = ({ col }: { col: string }) => (
-    <span className="ml-1 text-neutral-500 text-[11px] inline-block select-none">
-      {sortKey === col ? (sortDir === "asc" ? "↑" : "↓") : "↕"}
-    </span>
-  );
+  // Header cell. A plain function (not a component) so the sort button keeps
+  // keyboard focus across re-renders.
+  const th = (col: string, label: string, align: "left" | "right" | "center" = "right", extra = "") => {
+    const active = sortKey === col;
+    const Icon = !active ? ChevronsUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
+    return (
+      <th
+        scope="col"
+        aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
+        className={`px-4 py-2.5 text-label font-medium ${
+          align === "right" ? "text-right" : align === "center" ? "text-center" : "text-left"
+        } ${extra}`}
+      >
+        <button
+          type="button"
+          onClick={() => handleSort(col)}
+          className={`inline-flex items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+            active ? "text-foreground" : "text-neutral-400"
+          }`}
+        >
+          {label}
+          <Icon size={12} aria-hidden className={active ? "text-brand-400" : "opacity-40"} />
+        </button>
+      </th>
+    );
+  };
 
   const filtered = useMemo(() => {
     let rows = stocks;
@@ -464,26 +441,6 @@ export default function IPOVintagePage() {
     });
   }, [stocks, search, sortKey, sortDir, view]);
 
-  const handleAddListing = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!addSymbol.trim() || !addListingDate) return;
-    setAdding(true); setAddMsg(null);
-    try {
-      await screenerService.addIpoListing({
-        symbol: addSymbol.trim().toUpperCase(),
-        company_name: addCompany.trim() || undefined,
-        listing_date: addListingDate,
-        issue_price: addIssuePrice ? Number(addIssuePrice) : undefined,
-      });
-      setAddMsg(`Tracking ${addSymbol.trim().toUpperCase()} — it appears here after the next scan.`);
-      setAddSymbol(""); setAddCompany(""); setAddListingDate(""); setAddIssuePrice("");
-    } catch (err: any) {
-      setAddMsg(err?.message || "Failed to add listing");
-    } finally {
-      setAdding(false);
-    }
-  };
-
   return (
     <div className="space-y-6">
       {/* ── Header ────────────────────────────────────────────────── */}
@@ -501,11 +458,9 @@ export default function IPOVintagePage() {
             across standard holding periods.
           </p>
         </div>
-        <div className="bg-brand-950/20 border border-brand-500/20 rounded-xl px-5 py-2.5 text-center min-w-[100px]">
-          <div className="text-2xl font-bold text-brand-400 font-mono">{loading ? "..." : filtered.length}</div>
-          <div className="text-neutral-500 text-[11px] font-bold">
-            {view === "live" ? "Live Setups" : "Past Trades"}
-          </div>
+        <div className="flex shrink-0 items-baseline gap-2 sm:border-l sm:border-neutral-800 sm:pl-4" aria-live="polite">
+          <span className="text-label text-neutral-400">{view === "live" ? "Live setups" : "Past trades"}</span>
+          <span className="font-mono text-heading tabular-nums text-foreground">{loading ? "…" : filtered.length}</span>
         </div>
       </div>
 
@@ -514,7 +469,7 @@ export default function IPOVintagePage() {
         <div className="inline-flex rounded-xl border border-neutral-800 bg-neutral-900/60 p-1">
           <button
             type="button"
-            onClick={() => { setView("live"); setSortBy("days_since_trigger"); setExpanded(null); }}
+            onClick={() => { setView("live"); setSortBy("days_since_trigger"); setSortKey("date"); setSortDir("asc"); setExpanded(null); }}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
               view === "live"
                 ? "bg-brand-600 text-white shadow"
@@ -525,7 +480,7 @@ export default function IPOVintagePage() {
           </button>
           <button
             type="button"
-            onClick={() => { setView("history"); setSortBy("confidence"); setExpanded(null); }}
+            onClick={() => { setView("history"); setSortBy("confidence"); setSortKey("date"); setSortDir("desc"); setExpanded(null); }}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
               view === "history"
                 ? "bg-neutral-700 text-foreground shadow"
@@ -540,6 +495,29 @@ export default function IPOVintagePage() {
             ? `Triggered within the last ${30} sessions and not stopped out — these are the only ones you could still act on.`
             : "Closed or stale trades kept strictly out of the live list: stopped out, or triggered too long ago to enter."}
         </p>
+        <div className="flex items-center gap-2 sm:ml-auto">
+          <div className="relative w-full sm:w-64">
+            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500" aria-hidden />
+            <input
+              type="text"
+              aria-label="Search symbol or company"
+              placeholder="Search symbol or company…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-9 w-full rounded-lg border border-neutral-800 bg-neutral-950 pl-9 pr-3 text-sm text-foreground placeholder-neutral-500 transition-colors focus:border-brand-500 focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={runScan}
+            disabled={loading}
+            aria-label="Refresh results"
+            title="Refresh results"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-700 text-neutral-300 transition-colors hover:border-neutral-500 hover:text-foreground disabled:opacity-50"
+          >
+            <RefreshCw size={14} className={loading ? "animate-spin" : undefined} aria-hidden />
+          </button>
+        </div>
       </div>
 
       {/* ── Permanent honest framing — not dismissible. Figures come from the
@@ -562,110 +540,6 @@ export default function IPOVintagePage() {
 
       {/* ── Historical study (the proof panel) ───────────────────── */}
       <StudyPanel study={study} />
-
-      {/* ── Track a new listing (auto-discovery handles this normally) ── */}
-      <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/40">
-        <button
-          type="button"
-          onClick={() => setShowAddForm((v) => !v)}
-          className="flex w-full items-center gap-2 px-4 py-2.5 text-[11px] font-bold text-neutral-300"
-        >
-          <Plus size={13} className="text-brand-400" /> Add / correct a listing
-          <span className="ml-2 normal-case font-normal text-neutral-500">
-            listings are auto-detected from price history — use this only to override
-          </span>
-        </button>
-        {showAddForm && (
-          <form onSubmit={handleAddListing} className="border-t border-neutral-800/60 p-3 flex flex-col sm:flex-row gap-2">
-            <input type="text" placeholder="Symbol" value={addSymbol} onChange={(e) => setAddSymbol(e.target.value)}
-              className="flex-1 rounded-lg border border-neutral-800 bg-neutral-950 py-2 px-3 text-sm text-foreground placeholder-neutral-600 focus:border-brand-500 focus:outline-none" required />
-            <input type="text" placeholder="Company (optional)" value={addCompany} onChange={(e) => setAddCompany(e.target.value)}
-              className="flex-1 rounded-lg border border-neutral-800 bg-neutral-950 py-2 px-3 text-sm text-foreground placeholder-neutral-600 focus:border-brand-500 focus:outline-none" />
-            <input type="date" value={addListingDate} onChange={(e) => setAddListingDate(e.target.value)}
-              className="rounded-lg border border-neutral-800 bg-neutral-950 py-2 px-3 text-sm text-foreground focus:border-brand-500 focus:outline-none" required />
-            <input type="number" step="0.01" placeholder="Issue price" value={addIssuePrice} onChange={(e) => setAddIssuePrice(e.target.value)}
-              className="w-full sm:w-36 rounded-lg border border-neutral-800 bg-neutral-950 py-2 px-3 text-sm text-foreground placeholder-neutral-600 focus:border-brand-500 focus:outline-none" />
-            <button type="submit" disabled={adding}
-              className="rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-5 py-2 transition-all disabled:opacity-50">
-              {adding ? "Adding…" : "Save"}
-            </button>
-          </form>
-        )}
-        {addMsg && <p className="px-4 pb-3 text-xs text-brand-300">{addMsg}</p>}
-      </div>
-
-      {/* ── Filters ──────────────────────────────────────────────── */}
-      <FilterPanel
-        activeCount={activeCount}
-        onReset={resetFilters}
-        accent="cyan"
-        columns={3}
-        footer={
-          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-            <div className="relative w-full sm:max-w-xs">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"><Search size={14} /></span>
-              <input type="text" placeholder="Search symbol or company..." value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-lg border border-neutral-800 bg-neutral-950 py-2 pl-9 pr-3 text-sm text-foreground placeholder-neutral-600 focus:border-brand-500 focus:outline-none" />
-            </div>
-            <button onClick={runScan} disabled={loading}
-              className="w-full rounded-lg bg-brand-600 px-6 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-brand-500 active:scale-98 sm:w-auto">
-              {loading ? "Scanning…" : "Re-Run Scanner"}
-            </button>
-          </div>
-        }
-      >
-        {view === "live" ? (
-          <FilterSelect label="Triggered Within" value={freshness} onChange={setFreshness}
-            defaultValue="" accent="cyan" options={FRESHNESS_OPTIONS} />
-        ) : (
-          <FilterSelect label="Outcome" value={historyStatus} onChange={setHistoryStatus}
-            defaultValue="history" accent="cyan"
-            options={[
-              { value: "history", label: "All Past Trades" },
-              { value: "stopped", label: "Stopped Out" },
-              { value: "expired", label: "Ran Its Course" },
-            ]} />
-        )}
-
-        <FilterSelect label="Hold Period" value={horizon} onChange={setHorizon} defaultValue="15"
-          accent="cyan" options={HORIZON_OPTIONS} />
-
-        <FilterSelect label="Sort By" value={sortBy} onChange={setSortBy}
-          defaultValue={view === "live" ? "days_since_trigger" : "confidence"}
-          accent="cyan"
-          options={[
-            ...(view === "live" ? [{ value: "days_since_trigger", label: "Freshest First" }] : []),
-            { value: "confidence", label: "Confidence" },
-            { value: "risk_pct", label: "Lowest Risk" },
-            { value: "mfe_pct", label: "Best Run-Up" },
-          ]} />
-
-        <RangeFilter label="Max Risk to Stop" value={risk} onChange={setRisk}
-          min={RISK_BOUNDS[0]} max={RISK_BOUNDS[1]} step={1} unit="%"
-          presets={RISK_PRESETS} accent="cyan"
-          description="Distance from entry to the opening-candle stop. Wide on new listings — the most useful filter here." />
-
-        <RangeFilter
-          label="Price"
-          value={price}
-          onChange={setPrice}
-          min={PRICE_BOUNDS[0]}
-          max={PRICE_BOUNDS[1]}
-          step={10}
-          unit="₹"
-          unitPosition="prefix"
-          format={(v) => `₹${v.toLocaleString("en-IN")}`}
-          presets={PRICE_PRESETS}
-          accent="cyan"
-          description="Current market price (CMP)."
-        />
-
-        <RangeFilter label={`Return @ ${horizon}d`} value={ret} onChange={setRet}
-          min={RETURN_BOUNDS[0]} max={RETURN_BOUNDS[1]} step={1} unit="%"
-          accent="cyan"
-          description="Outcome at the selected hold period. Setups still pending at that horizon are excluded by this filter." />
-      </FilterPanel>
 
       {error && (
         <div className="bg-negative-500/10 border border-negative-500/30 rounded-xl p-4 flex items-start gap-3 text-negative-400 text-sm">
@@ -710,208 +584,94 @@ export default function IPOVintagePage() {
           )}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-neutral-800/80 bg-neutral-900/30">
-          <table className="w-full min-w-[900px] text-xs">
-            <thead className="bg-neutral-900/60 text-neutral-500">
-              <tr>
-                <th
-                  onClick={() => handleSort("symbol")}
-                  className="px-3 py-2.5 text-left font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  Symbol <SortIcon col="symbol" />
-                </th>
-                <th
-                  onClick={() => handleSort("date")}
-                  className="px-3 py-2.5 text-left font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  {view === "live" ? "Triggered" : "Listed"} <SortIcon col="date" />
-                </th>
-                <th
-                  onClick={() => handleSort("entry")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  Entry <SortIcon col="entry" />
-                </th>
-                <th
-                  onClick={() => handleSort("stop")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  Stop <SortIcon col="stop" />
-                </th>
-                <th
-                  onClick={() => handleSort("risk")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none text-warning-400"
-                >
-                  Risk % <SortIcon col="risk" />
-                </th>
-                <th
-                  onClick={() => handleSort("cmp")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  CMP <SortIcon col="cmp" />
-                </th>
-                <th
-                  onClick={() => handleSort("return")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none text-positive-400"
-                >
-                  {view === "live" ? "Since Entry" : "Final"} <SortIcon col="return" />
-                </th>
-                <th
-                  onClick={() => handleSort("horizon")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none text-brand-400"
-                >
-                  @{horizon}d <SortIcon col="horizon" />
-                </th>
-                <th
-                  onClick={() => handleSort("max_dd")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none text-negative-400"
-                >
-                  Max DD <SortIcon col="max_dd" />
-                </th>
-                <th
-                  onClick={() => handleSort("confidence")}
-                  className="px-3 py-2.5 text-right font-semibold cursor-pointer hover:text-foreground transition-colors select-none text-brand-400"
-                >
-                  Conf. <SortIcon col="confidence" />
-                </th>
-                <th
-                  onClick={() => handleSort("outcome")}
-                  className="px-3 py-2.5 text-center font-semibold cursor-pointer hover:text-foreground transition-colors select-none"
-                >
-                  {view === "live" ? "Window" : "Outcome"} <SortIcon col="outcome" />
-                </th>
+        <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-neutral-900">
+          <table className="w-full min-w-[980px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-neutral-800 bg-neutral-950/50">
+                {th("symbol", "Symbol", "left", "sticky left-0 z-[1] bg-neutral-950")}
+                {th("date", view === "live" ? "Triggered" : "Listed", "left")}
+                {th("entry", "Entry")}
+                {th("stop", "Stop")}
+                {th("risk", "Risk")}
+                {th("cmp", "CMP")}
+                {th("return", view === "live" ? "Since entry" : "Final")}
+                {th("horizon", `@${horizon}d`)}
+                {th("max_dd", "Max DD")}
+                {th("outcome", view === "live" ? "Window" : "Outcome", "center")}
               </tr>
             </thead>
-            <tbody>
-              {filtered.map((s) => (
-                <React.Fragment key={s.symbol}>
-                  <tr
-                    onClick={() => setExpanded(expanded === s.symbol ? null : s.symbol)}
-                    className="cursor-pointer border-t border-neutral-850 transition-colors hover:bg-neutral-800/30"
-                  >
-                    <td className="px-3 py-2.5">
-                      <span className="block font-bold text-foreground">{s.symbol}</span>
-                      <span className="block max-w-[150px] truncate text-[11px] text-neutral-500">{s.company_name}</span>
-                    </td>
-                    <td className="px-3 py-2.5">
-                      {view === "live" ? (
-                        <>
-                          <span className={`block font-mono ${freshTone(s.days_since_trigger)}`}>
-                            {freshLabel(s.days_since_trigger)}
+            <tbody className="divide-y divide-neutral-800/70">
+              {filtered.map((s) => {
+                const left = Number(s.sessions_left_in_window) || 0;
+                                return (
+                  <React.Fragment key={s.symbol}>
+                    <tr className="bg-neutral-900 transition-colors hover:bg-neutral-800/60">
+                      <td className="relative sticky left-0 z-[1] bg-inherit py-3 pl-12 pr-4">
+                        {view === "live" && s.days_since_trigger != null && s.days_since_trigger <= 3 && (
+                          <span className="pointer-events-none absolute left-0 top-0 h-10 w-10 overflow-hidden" aria-label="New trigger">
+                            <span className="absolute -left-[28px] top-[7px] w-[90px] -rotate-45 bg-positive-500 py-px text-center text-2xs font-bold uppercase tracking-wide text-white shadow-sm">
+                              New
+                            </span>
                           </span>
-                          <span className="block text-[11px] text-neutral-500">{s.trigger_date}</span>
-                        </>
-                      ) : (
-                        <span className="text-neutral-400">{s.listing_date}</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-foreground">₹{s.entry}</td>
-                    <td className="px-3 py-2.5 text-right font-mono text-neutral-400">₹{s.stop_loss}</td>
-                    <td className={`px-3 py-2.5 text-right font-mono ${riskTone(s.risk_pct)}`}>{s.risk_pct}%</td>
-                    <td className="px-3 py-2.5 text-right font-mono text-neutral-300">₹{s.cmp}</td>
-                    <td className={`px-3 py-2.5 text-right font-mono ${returnTone(s.unrealized_return_pct)}`}>
-                      {fmtPct(s.unrealized_return_pct)}
-                    </td>
-                    <td className={`px-3 py-2.5 text-right font-mono ${returnTone(s.selected_horizon_return_pct)}`}>
-                      {s.selected_horizon_status === "pending"
-                        ? <span className="text-neutral-500">pending</span>
-                        : fmtPct(s.selected_horizon_return_pct)}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-negative-400">{fmtPct(s.max_drawdown_pct, false)}</td>
-                    <td className="px-3 py-2.5 text-right font-mono text-neutral-200">{s.confidence}</td>
-                    <td className="px-3 py-2.5 text-center">
-                      {view === "live" ? (
-                        <span className="rounded-md border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-[11px] font-semibold text-brand-300">
-                          {s.sessions_left_in_window}d left
-                        </span>
-                      ) : (
-                        <span className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${statusTone(s.setup_status)}`}>
-                          {s.setup_status === "expired" ? "ran its course" : s.setup_status}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-
-                  {expanded === s.symbol && (
-                    <tr className="border-t border-neutral-850 bg-neutral-950/60">
-                      <td colSpan={11} className="px-4 py-4">
-                        <div className="grid gap-4 lg:grid-cols-3">
-                          <div className="lg:col-span-2 space-y-3">
-                            <div>
-                              <span className="mb-1.5 block text-[11px] font-bold text-neutral-500">
-                                All Exit Horizons
-                              </span>
-                              <div className="grid grid-cols-5 gap-1.5">
-                                {HORIZONS.map((h) => {
-                                  const hz = s.horizons?.[`h${h}`];
-                                  return (
-                                    <div key={h} className="rounded-lg border border-neutral-850 bg-neutral-900/40 py-2 text-center">
-                                      <span className="block text-[11px] text-neutral-500">{h}d</span>
-                                      {hz?.status === "pending" ? (
-                                        <span className="block font-mono text-[11px] text-neutral-500">{hz.days_remaining}d left</span>
-                                      ) : (
-                                        <span className={`block font-mono text-[11px] font-bold ${returnTone(hz?.return_pct)}`}>
-                                          {fmtPct(hz?.return_pct)}
-                                        </span>
-                                      )}
-                                      {hz?.status === "stopped" && (
-                                        <span className="block text-[11px] text-negative-400">stopped</span>
-                                      )}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-[11px]">
-                              <div><span className="block text-neutral-500">Opening High</span><span className="font-mono text-neutral-200">₹{s.opening_high}</span></div>
-                              <div><span className="block text-neutral-500">Opening Low (stop)</span><span className="font-mono text-neutral-200">₹{s.opening_low}</span></div>
-                              <div><span className="block text-neutral-500">Best run-up (MFE)</span><span className="font-mono text-positive-400">{fmtPct(s.mfe_pct)}</span></div>
-                              <div><span className="block text-neutral-500">Worst dip (MAE)</span><span className="font-mono text-negative-400">{fmtPct(s.mae_pct)}</span></div>
-                              <div><span className="block text-neutral-500">Trigger</span><span className="font-mono text-neutral-200">{s.trigger_date}</span></div>
-                              <div><span className="block text-neutral-500">Sessions to entry</span><span className="font-mono text-neutral-200">{s.entry_session}</span></div>
-                              <div><span className="block text-neutral-500">Breakout</span><span className="font-mono text-neutral-200">{fmtPct(s.breakout_strength_pct)}</span></div>
-                              <div><span className="block text-neutral-500">Volume ratio</span><span className="font-mono text-neutral-200">{s.volume_ratio != null ? `${s.volume_ratio}x` : "—"}</span></div>
-                              {s.stop_hit && (
-                                <div className="col-span-2"><span className="block text-neutral-500">Stopped on</span>
-                                  <span className="font-mono text-negative-400">{s.stop_hit_date} (session {s.stop_hit_session})</span></div>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="space-y-3">
-                            <ExplainPanel
-                              rationale={buildRationale(s)}
-                              scores={s.confidence_breakdown}
-                              accent="blue"
-                              rows={[
-                                { label: "Signal", value: s.signal_strength },
-                                { label: "Issue Price", value: s.issue_price != null ? `₹${s.issue_price}` : "—" },
-                              ]}
-                            />
-                            <div className="grid grid-cols-3 gap-2">
-                              <button onClick={(e) => { e.stopPropagation(); window.open(`https://in.tradingview.com/chart/?symbol=NSE:${s.symbol}`, "_blank"); }}
-                                className="flex items-center justify-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900 px-2 py-2 text-[11px] text-neutral-400 transition-all hover:bg-neutral-850 hover:text-foreground"
-                                title="Open chart on TradingView">
-                                <ExternalLink size={11} /> Chart
-                              </button>
-                              <button onClick={(e) => handleOpenWatchlist(s, e)}
-                                className="flex items-center justify-center gap-1 rounded-xl border border-neutral-800 bg-neutral-900 px-2 py-2 text-[11px] text-neutral-400 transition-all hover:bg-neutral-850 hover:text-foreground">
-                                <Bookmark size={11} /> +Watch
-                              </button>
-                              <Link href={`/ai-copilot?prompt=Analyze+the+IPO+Vintage+breakout+for+${s.symbol}%2C+entry+%E2%82%B9${s.entry}+stop+%E2%82%B9${s.stop_loss}+%28risk+${s.risk_pct}%25%29.`}
-                                onClick={(e) => e.stopPropagation()}
-                                className="flex items-center justify-center gap-1 rounded-xl border border-brand-500/20 bg-brand-600/10 px-2 py-2 text-[11px] font-bold text-brand-300 transition-all hover:bg-brand-600 hover:text-white">
-                                <Sparkles size={11} /> AI
-                              </Link>
-                            </div>
+                        )}
+                        <div className="flex items-center gap-2">
+                          <div className="min-w-0">
+                            <span className="block font-semibold text-foreground">{s.symbol}</span>
+                            <span className="block max-w-[170px] truncate text-caption text-neutral-400">{s.company_name}</span>
                           </div>
                         </div>
                       </td>
+                      <td className="px-4 py-3">
+                        {view === "live" ? (
+                          <>
+                            <span className={`block font-medium ${freshTone(s.days_since_trigger)}`}>
+                              {freshLabel(s.days_since_trigger)}
+                            </span>
+                            <span className="block font-mono text-caption tabular-nums text-neutral-400">{s.trigger_date}</span>
+                          </>
+                        ) : (
+                          <span className="font-mono tabular-nums text-neutral-300">{s.listing_date}</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-foreground">₹{s.entry}</td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-neutral-400">₹{s.stop_loss}</td>
+                      <td className={`px-4 py-3 text-right font-mono tabular-nums ${riskTone(s.risk_pct)}`}>{s.risk_pct}%</td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-neutral-200">₹{s.cmp}</td>
+                      <td className={`px-4 py-3 text-right font-mono font-medium tabular-nums ${returnTone(s.unrealized_return_pct)}`}>
+                        {fmtPct(s.unrealized_return_pct)}
+                      </td>
+                      <td className={`px-4 py-3 text-right font-mono tabular-nums ${returnTone(s.selected_horizon_return_pct)}`}>
+                        {s.selected_horizon_status === "pending"
+                          ? <span className="font-sans text-neutral-400">pending</span>
+                          : fmtPct(s.selected_horizon_return_pct)}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono tabular-nums text-negative-400">{fmtPct(s.max_drawdown_pct, false)}</td>
+                      <td className="px-4 py-3">
+                        {view === "live" ? (
+                          <div className="mx-auto w-20">
+                            <span className={`block text-center text-caption font-medium ${left <= 5 ? "text-warning-400" : "text-neutral-200"}`}>
+                              {left}d left
+                            </span>
+                            <div className="mt-1 h-1 overflow-hidden rounded-full bg-neutral-800">
+                              <div
+                                className={`h-full rounded-full ${left <= 5 ? "bg-warning-500" : "bg-brand-500"}`}
+                                style={{ width: `${Math.max(0, Math.min(100, (left / 30) * 100))}%` }}
+                              />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="text-center">
+                            <span className={`inline-block rounded-md border px-2 py-0.5 text-caption font-medium ${statusTone(s.setup_status)}`}>
+                              {s.setup_status === "expired" ? "ran its course" : s.setup_status}
+                            </span>
+                          </div>
+                        )}
+                      </td>
                     </tr>
-                  )}
-                </React.Fragment>
-              ))}
+
+                  </React.Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>
