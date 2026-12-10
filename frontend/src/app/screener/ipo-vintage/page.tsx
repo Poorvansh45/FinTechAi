@@ -15,6 +15,9 @@ import { EquityCurveChart } from "@/components/screener/EquityCurveChart";
 import { EMPTY_RANGE } from "@/components/screener/filters";
 import { IPO_VINTAGE_TERMS, IPO_VINTAGE_FAQS } from "@/lib/screener/quantContent";
 
+/** Stocks priced below this get a "Risky" tag — low-priced, thinly traded names swing hardest. */
+const RISKY_PRICE = 200;
+
 const HORIZONS = [7, 15, 30, 60, 90] as const;
 /** Two completely separate views. "Live" is the opportunity list — setups whose
  *  trigger is recent enough to still act on. "Track record" is history only:
@@ -612,6 +615,15 @@ export default function IPOVintagePage() {
                             <span className="absolute -left-[28px] top-[7px] w-[90px] -rotate-45 bg-positive-500 py-px text-center text-2xs font-bold uppercase tracking-wide text-white shadow-sm">
                               New
                             </span>
+                          </span>
+                        )}
+                        {Number(s.cmp) > 0 && Number(s.cmp) < RISKY_PRICE && (
+                          <span
+                            title={`Trades below ₹${RISKY_PRICE} — low-priced stocks swing harder and are thinly traded`}
+                            className="absolute right-2 top-0 inline-flex items-center gap-0.5 rounded-b-md bg-warning-500 px-1.5 pb-0.5 pt-px text-2xs font-bold uppercase tracking-wide text-white shadow-sm"
+                          >
+                            <Bookmark size={9} className="fill-current" aria-hidden />
+                            Risky
                           </span>
                         )}
                         <div className="flex items-center gap-2">
