@@ -427,11 +427,14 @@ def _resolve_missing_isins(
 
 _RIGHTS_ENTITLEMENT_RE = re.compile(r"-RE\d*$", re.IGNORECASE)
 
-# A genuine IPO day lists a handful of stocks. When this many symbols all share
-# the same FIRST price bar, that date is when our OHLCV feed began tracking them
-# (a backfill / universe expansion), not when they listed — the median recent
-# first-bar date holds 1 symbol, the backfill dates hold 10-130.
-BULK_START_THRESHOLD = 10
+# A genuine IPO day lists a handful of stocks (the median recent first-bar date
+# holds 1 symbol; only a few days ever reach 6+). When this many symbols share
+# the SAME first price bar, the date is *suspicious*: it may be a backfill /
+# re-admission of old stocks rather than new listings. Suspicious does NOT mean
+# rejected — a real IPO can land on such a date (MILKYMIST did, with 10 others on
+# 2026-08-18). It means "prove it": each symbol on a suspicious date must pass a
+# positive Upstox check (`verify_fresh_listing`) before it counts as an IPO.
+CLUSTER_START_THRESHOLD = 5
 
 
 def _is_rights_entitlement(symbol: str) -> bool:
@@ -440,22 +443,184 @@ def _is_rights_entitlement(symbol: str) -> bool:
     return bool(_RIGHTS_ENTITLEMENT_RE.search(symbol or ""))
 
 
-def _bulk_start_dates(firsts: dict) -> set:
-    """First-bar dates shared by >= BULK_START_THRESHOLD symbols (data-ingestion
-    events, not listings)."""
+def _cluster_start_dates(firsts: dict) -> set:
+    """First-bar dates shared by >= CLUSTER_START_THRESHOLD symbols."""
     counts: dict = {}
     for ts in firsts.values():
         k = ts.normalize()
         counts[k] = counts.get(k, 0) + 1
-    return {k for k, n in counts.items() if n >= BULK_START_THRESHOLD}
+    return {k for k, n in counts.items() if n >= CLUSTER_START_THRESHOLD}
 
 
-def _not_a_listing_reason(sym: str, first_bar, bulk_dates: set) -> str | None:
-    if _is_rights_entitlement(sym):
-        return "rights_entitlement"
-    if first_bar.normalize() in bulk_dates:
-        return "bulk_data_start"
-    return None
+# NSE series that belong to the SME platform (Emerge): SM, ST (trade-for-trade) and
+# SZ. Upstox's own `security_type` appendix also tags them "SME".
+_SME_SERIES = {"SM", "ST", "SZ"}
+_BOARD_MAP_CACHE: dict[str, str] | None = None
+
+
+def _load_board_map() -> dict[str, str] | None:
+    """NSE trading_symbol -> "mainboard" | "sme", from the Upstox instrument master.
+
+    Returns None when the master cannot be fetched (callers then reuse a stored
+    classification or leave the symbol unverified — never assume mainboard).
+    Successful loads are cached for the process lifetime.
+    """
+    global _BOARD_MAP_CACHE
+    if _BOARD_MAP_CACHE is not None:
+        return _BOARD_MAP_CACHE
+    try:
+        from scripts.refresh_upstox_symbols import fetch_instrument_master
+
+        master = fetch_instrument_master()
+        nse = master[master["segment"] == "NSE_EQ"]
+        is_sme = nse["instrument_type"].isin(_SME_SERIES) | (
+            nse["security_type"].astype(str).str.upper() == "SME"
+        )
+        out: dict[str, str] = {}
+        for sym, sme in zip(nse["trading_symbol"].astype(str).str.upper(), is_sme):
+            # A symbol is SME only if every NSE row for it is SME.
+            out[sym] = "sme" if (sme and out.get(sym, "sme") == "sme") else "mainboard"
+        _BOARD_MAP_CACHE = out
+        return out
+    except Exception as e:
+        log.warning(f"[ipo_vintage] could not load board classification: {e}")
+        return None
+
+
+_IPO_TYPE_CACHE: dict[str, str] | None = None
+
+
+def _load_ipo_issue_types(token: str | None = None) -> dict[str, str] | None:
+    """ISIN -> "regular" | "sme" from Upstox's authenticated IPO API
+    (`GET /v2/ipos?status=listed`; each item carries `isin` and `issue_type`).
+
+    This is the only source that records an IPO's ORIGINAL category, so it catches
+    an SME company that later migrated to the mainboard (whose instrument-master
+    series now reads as plain EQ). Needs `UPSTOX_ACCESS_TOKEN`; returns None when
+    no token is configured or the call fails, in which case the board falls back
+    to the instrument-master series and is recorded as `board_source=instrument_master`.
+    """
+    global _IPO_TYPE_CACHE
+    if _IPO_TYPE_CACHE is not None:
+        return _IPO_TYPE_CACHE
+    import os
+
+    token = token or os.getenv("UPSTOX_ACCESS_TOKEN")
+    if not token:
+        return None
+    import requests
+
+    out: dict[str, str] = {}
+    try:
+        page = 1
+        while True:
+            resp = requests.get(
+                "https://api.upstox.com/v2/ipos",
+                params={"status": "listed", "page_number": page, "records": 30},
+                headers={"Accept": "application/json", "Authorization": f"Bearer {token}"},
+                timeout=30,
+            )
+            resp.raise_for_status()
+            body = resp.json()
+            for item in body.get("data") or []:
+                isin, kind = item.get("isin"), item.get("issue_type")
+                if isin and kind in ("regular", "sme"):
+                    out[str(isin).strip().upper()] = kind
+            total = ((body.get("meta_data") or {}).get("page") or {}).get("total_pages") or 1
+            if page >= total:
+                break
+            page += 1
+    except Exception as e:
+        log.warning(f"[ipo_vintage] Upstox IPO API unavailable: {e}")
+        return None
+    _IPO_TYPE_CACHE = out
+    return out
+
+
+def _resolve_board(sym, isin, board_map, ipo_types) -> tuple[str | None, str | None]:
+    """(board, source). The IPO API's original issue type wins over the master."""
+    kind = (ipo_types or {}).get((isin or "").strip().upper())
+    if kind == "regular":
+        return "mainboard", "ipo_api"
+    if kind == "sme":
+        return "sme", "ipo_api"
+    b = board_map.get(sym.upper()) if board_map is not None else None
+    return (b, "instrument_master") if b else (None, None)
+
+
+def _strict_candles(instrument_key: str, start_dt, end_dt) -> pd.DataFrame:
+    """Daily candles for one key, with failure kept distinguishable from "no data".
+
+    `fetch_upstox_range` swallows every error into an empty frame, which is fine
+    for downloading but useless for verification (an outage would read as "no
+    prior history"). Here: HTTP 400 `UDAPI100011` (the key does not exist on that
+    exchange, e.g. an NSE-only SME IPO has no BSE key) is a definitive empty;
+    every other failure raises.
+    """
+    import requests
+
+    from services.ohlc_downloader import _parse_upstox_candles, safe_get_upstox_candles
+
+    try:
+        resp = safe_get_upstox_candles(
+            instrument_key, start_dt.strftime("%Y-%m-%d"), end_dt.strftime("%Y-%m-%d")
+        )
+    except requests.HTTPError as e:
+        body = getattr(e.response, "text", "") or ""
+        if getattr(e.response, "status_code", None) == 400 and "UDAPI100011" in body:
+            return pd.DataFrame()
+        raise
+    data = resp.get("data") if isinstance(resp, dict) else None
+    candles = (data or {}).get("candles", []) if isinstance(data, dict) else []
+    return _parse_upstox_candles(candles or [])
+
+
+def verify_fresh_listing(
+    isin: str,
+    first_bar: pd.Timestamp,
+    symbol: str | None = None,
+    candle_fn=None,
+) -> tuple[bool | None, int, str | None]:
+    """Positive proof that `first_bar` is a genuine first-ever listing.
+
+    Returns (verdict, prior_bars, earliest_prior_date):
+      True  — Upstox answered for both exchanges and neither has ANY candle before
+              `first_bar` (BSE: a 7-day grace for simultaneous listings).
+      False — prior history exists on NSE or BSE: an older company whose recent
+              first bar is a data artefact (backfill, re-admission, ISIN change).
+      None  — could not be established (no ISIN, rate limit, outage). The caller
+              must treat this as "unverified", never as "fresh".
+
+    Verified against the live API: MILKYMIST (real IPO) has no NSE/BSE history;
+    LAKSHMIMIL and YOGI, which share its first-bar date, have BSE candles back to
+    2016.
+    """
+    key_isin = isin or ""
+    if not str(key_isin).startswith("INE") and symbol:
+        _, resolved = _resolve_missing_isins({symbol.upper()})
+        key_isin = resolved.get(symbol.upper(), "")
+    if not str(key_isin).startswith("INE"):
+        return None, 0, None
+
+    candle_fn = candle_fn or _strict_candles
+    start = first_bar - pd.Timedelta(days=3650)  # API rejects ranges over 10 years
+    checks = (
+        (f"NSE_EQ|{key_isin}", first_bar - pd.Timedelta(days=1)),
+        (f"BSE_EQ|{key_isin}", first_bar - pd.Timedelta(days=8)),
+    )
+    prior_bars, earliest = 0, None
+    try:
+        for key, end in checks:
+            df = candle_fn(key, start, end)
+            if df is not None and not df.empty:
+                prior_bars += len(df)
+                d0 = df["date"].iloc[0]
+                d0 = d0.strftime("%Y-%m-%d") if hasattr(d0, "strftime") else str(d0)
+                earliest = d0 if earliest is None else min(earliest, d0)
+    except Exception as e:
+        log.warning(f"[ipo_vintage] listing verification failed for {key_isin}: {e}")
+        return None, 0, None
+    return prior_bars == 0, prior_bars, earliest
 
 
 def check_bse_trading_prior_to(
@@ -556,7 +721,7 @@ async def discover_ipo_listings(db) -> int:
     window_start = min(firsts.values())
     earliest_real = window_start + pd.Timedelta(days=WINDOW_BUFFER_DAYS)
     age_cutoff = latest - pd.Timedelta(days=MAX_LISTING_AGE_DAYS)
-    bulk_dates = _bulk_start_dates(firsts)
+    cluster_dates = _cluster_start_dates(firsts)
 
     # Real company names and ISINs come from the universe CSV
     names: dict[str, str] = {}
@@ -585,7 +750,7 @@ async def discover_ipo_listings(db) -> int:
     candidates = [
         sym for sym, first_bar in firsts.items()
         if first_bar > earliest_real and first_bar >= age_cutoff
-        and not _not_a_listing_reason(sym, first_bar, bulk_dates)
+        and not _is_rights_entitlement(sym)
     ]
     missing_candidates = {
         sym.upper() for sym in candidates
@@ -599,6 +764,9 @@ async def discover_ipo_listings(db) -> int:
         for s, i in extra_isins.items():
             if s not in isins:
                 isins[s] = i
+
+    board_map = _load_board_map() if candidates else {}
+    ipo_types = _load_ipo_issue_types() if candidates else None
 
     col = db.get_collection("ipo_listings") if db is not None else None
     existing: dict[str, dict] = {}
@@ -615,22 +783,72 @@ async def discover_ipo_listings(db) -> int:
         if prev and prev.get("source") == "manual":
             continue  # never clobber a human-entered listing date
 
-        # Not a real listing (rights entitlement / feed backfill). Also demote a
-        # record an earlier run already stored, so it leaves the live scan.
-        reason = _not_a_listing_reason(sym, first_bar, bulk_dates)
-        if reason:
+        # Rights-entitlement tickers are never new listings. Also demote a record
+        # an earlier run already stored, so it leaves the live scan.
+        if _is_rights_entitlement(sym):
             if col is not None and prev and prev.get("is_fresh_ipo") is not False:
                 await col.update_one(
                     {"symbol": sym},
-                    {"$set": {"is_fresh_ipo": False, "excluded_reason": reason}},
+                    {"$set": {"symbol": sym, "is_fresh_ipo": False,
+                              "excluded_reason": "rights_entitlement"}},
                 )
             continue
 
         company = names.get(sym.upper(), sym)
         isin = isins.get(sym.upper(), "")
 
-        # Check existing classification or query Upstox for BSE history
-        if prev and prev.get("is_fresh_ipo") is not None:
+        # Mainboard only. SME (NSE Emerge) listings are never IPO Vintage setups.
+        # Original category from the IPO API when available, else the instrument
+        # master's series; if neither can say (or both are unreachable) fall back
+        # to a verdict stored by an earlier run, else leave the symbol out.
+        board, board_source = _resolve_board(sym, isin, board_map, ipo_types)
+        if board is None and prev:
+            board, board_source = prev.get("board"), prev.get("board_source")
+        if board != "mainboard":
+            reason = "sme_listing" if board == "sme" else "board_unverified"
+            if col is not None and prev and prev.get("is_fresh_ipo") is not False:
+                await col.update_one(
+                    {"symbol": sym},
+                    {"$set": {"symbol": sym, "is_fresh_ipo": False,
+                              "excluded_reason": reason,
+                              **({"board": "sme", "board_source": board_source}
+                                 if board == "sme" else {})}},
+                )
+            continue
+
+        listing_verified = False
+        excluded_reason = None
+
+        if first_bar.normalize() in cluster_dates:
+            # Suspicious first-bar date (many symbols share it). Needs positive
+            # proof from Upstox; a stored "fresh" flag from an earlier,
+            # unverified run is NOT trusted.
+            if prev and prev.get("listing_verified"):
+                is_fresh_ipo = prev.get("is_fresh_ipo", True)
+                bse_bars = prev.get("bse_prior_bars", 0)
+                bse_first_date = prev.get("bse_first_date")
+                listing_verified = True
+            else:
+                verdict, bse_bars, bse_first_date = verify_fresh_listing(
+                    isin, first_bar, symbol=sym
+                )
+                if verdict is None:
+                    # Could not verify. Keep it out of the lists, but don't
+                    # persist a verdict — it is re-checked on the next run.
+                    log.info(f"[ipo_vintage] {sym}: unverified cluster-date listing, skipped")
+                    if col is not None and prev and prev.get("is_fresh_ipo") is not False:
+                        await col.update_one(
+                            {"symbol": sym},
+                            {"$set": {"symbol": sym, "is_fresh_ipo": False,
+                                      "listing_verified": False,
+                                      "excluded_reason": "unverified_cluster_start"}},
+                        )
+                    continue
+                is_fresh_ipo = verdict
+                listing_verified = True
+                if not is_fresh_ipo:
+                    excluded_reason = "prior_trading_history"
+        elif prev and prev.get("is_fresh_ipo") is not None:
             is_fresh_ipo = prev.get("is_fresh_ipo", True)
             bse_bars = prev.get("bse_prior_bars", 0)
             bse_first_date = prev.get("bse_first_date")
@@ -648,6 +866,10 @@ async def discover_ipo_listings(db) -> int:
             "is_fresh_ipo": is_fresh_ipo,
             "bse_prior_bars": bse_bars,
             "bse_first_date": bse_first_date,
+            "listing_verified": listing_verified,
+            "board": board,
+            "board_source": board_source,
+            "excluded_reason": excluded_reason,
             "source": "auto",
         }
         if col is not None:
@@ -705,16 +927,25 @@ async def run_ipo_vintage_study(db) -> dict:
         return {}
     window_start = min(firsts.values())
     cutoff = window_start + pd.Timedelta(days=60)
-    bulk_dates = _bulk_start_dates(firsts)
+    cluster_dates = _cluster_start_dates(firsts)
+    board_map = _load_board_map()
 
     # Exclude listings known to be BSE-first
     bse_first_symbols: set[str] = set()
+    verified_fresh: set[str] = set()
     if db is not None:
         try:
             bse_first_symbols = {
                 d["symbol"]
                 async for d in db.get_collection("ipo_listings").find(
                     {"is_fresh_ipo": False}, {"_id": 0, "symbol": 1}
+                )
+            }
+            verified_fresh = {
+                d["symbol"]
+                async for d in db.get_collection("ipo_listings").find(
+                    {"is_fresh_ipo": True, "listing_verified": True},
+                    {"_id": 0, "symbol": 1},
                 )
             }
         except Exception:
@@ -726,7 +957,12 @@ async def run_ipo_vintage_study(db) -> dict:
     for sym, first_bar in firsts.items():
         if first_bar <= cutoff or sym in bse_first_symbols:
             continue
-        if _not_a_listing_reason(sym, first_bar, bulk_dates):
+        if _is_rights_entitlement(sym):
+            continue
+        if board_map is not None and board_map.get(sym.upper()) != "mainboard":
+            continue  # SME, or not in the master — mainboard IPOs only
+        # Cluster-date symbols only count once discovery has verified them.
+        if first_bar.normalize() in cluster_dates and sym not in verified_fresh:
             continue
         listings += 1
         try:
