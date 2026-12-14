@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthProvider";
 import { LightBeamButton } from "@/components/ui/light-beam-button";
 import { HeroPreview } from "@/components/landing/HeroPreview";
+import { AnnouncementBanner } from "@/components/landing/AnnouncementBanner";
 import {
   ArrowRight, Bot, Plug, Sparkles, Settings2, CheckCircle2, Lock,
   Globe, Briefcase, ScanLine, ChevronRight, BookOpen,
@@ -128,6 +129,8 @@ export default function HomePage() {
   };
 
   return (
+    <>
+    <AnnouncementBanner />
     <div className="space-y-16 pb-20 sm:space-y-24 overflow-x-hidden">
 
       {/* ── HERO ── */}
@@ -450,5 +453,6 @@ export default function HomePage() {
       </footer>
 
     </div>
+    </>
   );
 }

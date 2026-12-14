@@ -200,6 +200,10 @@ export default {
         '2xl': '0 24px 56px -12px rgb(0 0 0 / 0.28)',
       },
       keyframes: {
+        'banner-shift': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '200% 50%' },
+        },
         'accordion-down': {
           from: {
             height: '0',
@@ -218,6 +222,7 @@ export default {
         },
       },
       animation: {
+        'banner-shift': 'banner-shift 12s linear infinite',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
