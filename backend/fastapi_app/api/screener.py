@@ -15,6 +15,7 @@ Endpoints:
 
 import logging
 import math
+import asyncio
 import time
 import uuid
 from datetime import datetime, timezone
@@ -634,6 +635,23 @@ async def get_alpha_zone(
             if holding_period == 90 and eh < 75:
                 continue
         out.append(d)
+
+    # "Hot Pick" flag (previous close above EMA40), computed per request from the
+    # price history — the cached scan rows are not modified.
+    from engines.strategies.alpha_zone import is_hot_pick
+    from services.ohlc_downloader import load_stock_dataframe
+
+    def _flag_hot_picks() -> None:
+        for d in out:
+            try:
+                d["hot_pick"] = is_hot_pick(load_stock_dataframe(d.get("symbol", "")))
+            except Exception as e:
+                log.debug(f"[alpha-zone] hot_pick check failed for {d.get('symbol')}: {e}")
+                d["hot_pick"] = False
+
+    await asyncio.to_thread(_flag_hot_picks)  # price loads are blocking I/O
+    if freshness == "hot_pick":
+        out = [d for d in out if d["hot_pick"]]
 
     from engines.strategies.runner import _CACHE_META
 

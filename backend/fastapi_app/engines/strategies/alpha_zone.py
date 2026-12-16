@@ -168,3 +168,19 @@ def build_alphazone_result(
         "days_since_formation": ob.age_days,
         "zone_date": ob.formed_date,
     }
+
+
+HOT_PICK_EMA_SPAN = 40
+
+
+def is_hot_pick(df) -> bool:
+    """A shortlisted Alpha Zone stock is a "Hot Pick" when its last completed
+    daily close is above its 40-day EMA. Read-time only: nothing is stored, and
+    it never changes which stocks the scan shortlists."""
+    if df is None or df.empty or "Close" not in df.columns:
+        return False
+    close = df["Close"].dropna()
+    if len(close) < HOT_PICK_EMA_SPAN:
+        return False  # too little history for a meaningful EMA40
+    ema = close.ewm(span=HOT_PICK_EMA_SPAN, adjust=False).mean()
+    return bool(close.iloc[-1] > ema.iloc[-1])

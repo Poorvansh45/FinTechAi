@@ -247,6 +247,7 @@ export default function AlphaZonePage() {
           accent="cyan"
           options={[
             { value: "all", label: "All Freshness" },
+            { value: "hot_pick", label: "Hot Pick" },
             { value: "fresh", label: "Fresh (Unmitigated)" },
             { value: "retested", label: "Retested Once" },
           ]}
@@ -387,6 +388,16 @@ export default function AlphaZonePage() {
               className="group relative overflow-hidden rounded-xl border border-neutral-800 hover:border-brand-500/40 bg-neutral-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.01]"
             >
               
+              {s.hot_pick && (
+                <span
+                  title="Previous close is above the 40-day EMA"
+                  className="absolute left-6 top-0 inline-flex items-center gap-1 rounded-b-md bg-warning-500 px-2 pb-0.5 pt-px text-2xs font-bold uppercase tracking-wide text-white shadow-sm"
+                >
+                  <Bookmark size={9} className="fill-current" aria-hidden />
+                  Hot Pick
+                </span>
+              )}
+
               {/* Header */}
               <div className="flex justify-between items-start">
                 <div>
