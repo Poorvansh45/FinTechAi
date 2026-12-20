@@ -233,7 +233,7 @@ export default function AlphaZonePage() {
             <button
               onClick={runScan}
               disabled={loading}
-              className="w-full rounded-lg bg-brand-600 px-6 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-brand-500 active:scale-98 sm:w-auto"
+              className="w-full rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 active:scale-98 sm:w-auto"
             >
               {loading ? "Scanning Institutional Blocks…" : "Apply Filters"}
             </button>
@@ -367,7 +367,7 @@ export default function AlphaZonePage() {
           </p>
           <Link
             href="/screener"
-            className="mt-2 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
+            className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
           >
             Go to Overview &amp; Run Full Scan
           </Link>

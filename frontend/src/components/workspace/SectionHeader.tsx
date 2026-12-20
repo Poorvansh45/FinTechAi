@@ -10,7 +10,7 @@ export function SectionHeader({ icon: Icon, title, live }: { icon?: LucideIcon; 
       {live && (
         <span className="w-1.5 h-1.5 rounded-full bg-positive-400" />
       )}
-      <div className="flex-1 h-px bg-gradient-to-r from-foreground/[0.06] to-transparent" />
+      <div className="flex-1 h-px bg-border" />
     </div>
   );
 }

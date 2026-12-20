@@ -1,0 +1,36 @@
+# Routes
+
+All pages inherit root layout and Providers/AppLayout. Route groups do not appear in URLs.
+- `/analytics` → `frontend/src/app/(app)/analytics/page.tsx`; layout: Root + AuthGuard. 
+- `/dashboard` → `frontend/src/app/(app)/dashboard/page.tsx`; layout: Root + AuthGuard. Journal statistics; local demo-seeding code exists, so not evidence for marketing performance claims.
+- `/home` → `frontend/src/app/(app)/home/page.tsx`; layout: Root + AuthGuard. Protected tool directory.
+- `/journal/analyzer` → `frontend/src/app/(app)/journal/analyzer/page.tsx`; layout: Root + AuthGuard. 
+- `/journal/equity` → `frontend/src/app/(app)/journal/equity/page.tsx`; layout: Root + AuthGuard. 
+- `/journal` → `frontend/src/app/(app)/journal/page.tsx`; layout: Root + AuthGuard. Protected trade journal and review dashboard.
+- `/journal/setups/[id]` → `frontend/src/app/(app)/journal/setups/[id]/page.tsx`; layout: Root + AuthGuard. 
+- `/journal/setups` → `frontend/src/app/(app)/journal/setups/page.tsx`; layout: Root + AuthGuard. 
+- `/markets/macro` → `frontend/src/app/(app)/markets/macro/page.tsx`; layout: Root + AuthGuard. 
+- `/markets/movers` → `frontend/src/app/(app)/markets/movers/page.tsx`; layout: Root + AuthGuard. 
+- `/markets` → `frontend/src/app/(app)/markets/page.tsx`; layout: Root + AuthGuard. 
+- `/markets/pulse` → `frontend/src/app/(app)/markets/pulse/page.tsx`; layout: Root + AuthGuard. 
+- `/markets/sectors` → `frontend/src/app/(app)/markets/sectors/page.tsx`; layout: Root + AuthGuard. 
+- `/portfolio` → `frontend/src/app/(app)/portfolio/page.tsx`; layout: Root + AuthGuard. Protected portfolio analysis/building; risk metrics and optimizer.
+- `/settings` → `frontend/src/app/(app)/settings/page.tsx`; layout: Root + AuthGuard. 
+- `/workspace/history` → `frontend/src/app/(app)/workspace/history/page.tsx`; layout: Root + AuthGuard. 
+- `/about` → `frontend/src/app/about/page.tsx`; layout: Root. 
+- `/ai-copilot` → `frontend/src/app/ai-copilot/page.tsx`; layout: Root. AI research chat with sign-in gate.
+- `/auth` → `frontend/src/app/auth/page.tsx`; layout: Root. 
+- `/login` → `frontend/src/app/login/page.tsx`; layout: Root. 
+- `/onboarding` → `frontend/src/app/onboarding/page.tsx`; layout: Root. 
+- `/` → `frontend/src/app/page.tsx`; layout: Root. Public landing: illustrative workspace, modules, process, draft plans, sign-in. Roadmap removed.
+- `/screener/alpha-zone` → `frontend/src/app/screener/alpha-zone/page.tsx`; layout: Root + screener tabs. 
+- `/screener/fvg` → `frontend/src/app/screener/fvg/page.tsx`; layout: Root + screener tabs. 
+- `/screener/ipo-vintage` → `frontend/src/app/screener/ipo-vintage/page.tsx`; layout: Root + screener tabs. 
+- `/screener/launchpad` → `frontend/src/app/screener/launchpad/page.tsx`; layout: Root + screener tabs. 
+- `/screener/local-ohlc` → `frontend/src/app/screener/local-ohlc/page.tsx`; layout: Root + screener tabs. 
+- `/screener` → `frontend/src/app/screener/page.tsx`; layout: Root + screener tabs. Overview, admin-only full scan, LaunchPad/Alpha Zone/IPO Vintage links.
+- `/screener/smc` → `frontend/src/app/screener/smc/page.tsx`; layout: Root + screener tabs. 
+- `/screener/technical` → `frontend/src/app/screener/technical/page.tsx`; layout: Root + screener tabs. RSI, EMA distance, MACD and volume filters; backend required.
+- `/screener/volume` → `frontend/src/app/screener/volume/page.tsx`; layout: Root + screener tabs. 
+- `/screener/watchlists` → `frontend/src/app/screener/watchlists/page.tsx`; layout: Root + screener tabs. 
+- `/sector-xpert` → `frontend/src/app/sector-xpert/page.tsx`; layout: Root. Beta placeholder: data pipelines offline; not a launch-ready feature.

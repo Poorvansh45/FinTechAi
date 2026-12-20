@@ -36,6 +36,7 @@ const API_HEX_TOKENS: Record<string, string> = {
   "#f59e0b": "warning-400", "#fbbf24": "warning-400",
   "#94a3b8": "neutral-400",
   "#818cf8": "brand-400", "#8b5cf6": "brand-400", "#a78bfa": "brand-400",
+  "#c084fc": "brand-300", "#6d5dfb": "brand-500", "#ec4899": "brand-400",
 }
 
 /**

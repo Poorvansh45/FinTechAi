@@ -185,7 +185,7 @@ export default function AddToWatchlistModal({
                       <button
                         type="submit"
                         disabled={!newWatchlistName.trim() || addingTo !== null}
-                        className="flex-1 py-2 px-4 rounded-xl bg-brand-600 text-white hover:bg-brand-500 transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
+                        className="flex-1 py-2 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
                       >
                         {addingTo === 'new' ? (
                           <div className="w-4 h-4 border-2 border-foreground border-t-transparent rounded-full animate-spin" />

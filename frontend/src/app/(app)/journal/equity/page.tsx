@@ -162,8 +162,8 @@ export default function EquityJournalPage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <button
             onClick={() => setShowBuy(true)}
-            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition-all hover:scale-[1.03] active:scale-95"
-            style={{ background: 'rgb(var(--brand-600))', boxShadow: 'none' }}
+            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.03] active:scale-95"
+            style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))', boxShadow: 'none' }}
           >
             <Plus className="h-4 w-4" /> Record Buy
           </button>
@@ -244,7 +244,7 @@ export default function EquityJournalPage() {
                 body="Record your first purchase to start tracking cost basis, allocation and unrealised return over time."
                 action={
                   <button onClick={() => setShowBuy(true)}
-                    className="mt-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500">
+                    className="mt-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90">
                     Record a Buy
                   </button>
                 }
@@ -691,7 +691,7 @@ function BuyModal({ holdings, onClose, onSaved }: { holdings: Holding[]; onClose
         <div className="flex justify-end gap-2 pt-1">
           <button onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-400 transition-colors hover:text-foreground">Cancel</button>
           <button onClick={submit} disabled={!valid}
-            className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-40">
+            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40">
             Save Buy
           </button>
         </div>
@@ -762,7 +762,7 @@ function IpoModal({ onClose, onSaved }: { onClose: () => void; onSaved: () => vo
         <div className="flex justify-end gap-2 pt-1">
           <button onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-400 transition-colors hover:text-foreground">Cancel</button>
           <button onClick={submit} disabled={!valid}
-            className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-40">
+            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40">
             Save IPO
           </button>
         </div>
@@ -863,7 +863,7 @@ function PriceModal({ holding, onClose, onSaved }: { holding: Holding; onClose: 
         </div>
         <div className="flex justify-end gap-2 pt-1">
           <button onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-400 transition-colors hover:text-foreground">Cancel</button>
-          <button onClick={submit} className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500">
+          <button onClick={submit} className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90">
             Save
           </button>
         </div>
@@ -916,7 +916,7 @@ function NoteModal({ holdings, onClose, onSaved }: { holdings: Holding[]; onClos
         <div className="flex justify-end gap-2 pt-1">
           <button onClick={onClose} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-400 transition-colors hover:text-foreground">Cancel</button>
           <button onClick={submit} disabled={!valid}
-            className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-40">
+            className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40">
             Save Note
           </button>
         </div>

@@ -52,8 +52,8 @@ export const metadata: Metadata = {
 // ThemeProvider re-syncs this tag when the user picks a theme explicitly.
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F6F5F1' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0E13' },
+    { media: '(prefers-color-scheme: light)', color: '#F6F8FA' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0B0D' },
   ],
   colorScheme: 'light dark',
 };

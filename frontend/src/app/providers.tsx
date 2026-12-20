@@ -13,16 +13,13 @@ const AppLayout = dynamic(
 );
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  // Light and dark are both first-class. First visit follows the operating
-  // system; an explicit choice is persisted under `nivro-theme`. next-themes
-  // injects a blocking script that sets the class before first paint, so there
-  // is no flash of the wrong theme. (The storage key is new on purpose — the
-  // previous build forced dark, and a stale `theme` value must not override
-  // the OS preference.)
+  // Start new visitors in the approved charcoal theme. Existing light/dark/
+  // system preferences remain persisted under the same key, and next-themes
+  // applies the chosen class before first paint.
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="dark"
       enableSystem
       storageKey="nivro-theme"
       disableTransitionOnChange

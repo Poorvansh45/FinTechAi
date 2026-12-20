@@ -75,7 +75,7 @@ export default function AppHomePage() {
           {today && <span className="text-caption text-neutral-400">{today}</span>}
           <Link
             href="/dashboard"
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-brand-600 px-4 text-label font-medium text-white transition-colors hover:bg-brand-700"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-label font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <LayoutDashboard className="h-4 w-4" aria-hidden />
             Open dashboard

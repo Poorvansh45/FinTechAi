@@ -250,7 +250,7 @@ export default function AICopilotPage() {
         </p>
         <Link
           href="/auth"
-          className="mt-5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors"
+          className="mt-5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold transition-colors"
         >
           Sign in
         </Link>

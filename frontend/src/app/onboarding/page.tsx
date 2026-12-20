@@ -415,8 +415,8 @@ function PortfolioResult({
       <div className="flex gap-3">
         <button
           onClick={() => router.push('/portfolio')}
-          className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold text-white transition-all"
-          style={{ background: 'rgb(var(--brand-600))' }}
+          className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-[13px] font-bold text-primary-foreground transition-all"
+          style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' }}
         >
           <Briefcase className="w-4 h-4" />
           Go to Portfolio Dashboard
@@ -762,9 +762,9 @@ export default function OnboardingPage() {
               disabled={!canProceed}
               whileHover={{ scale: canProceed ? 1.02 : 1 }}
               whileTap={{ scale: canProceed ? 0.97 : 1 }}
-              className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-[12px] font-bold text-white
+              className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-[12px] font-bold text-primary-foreground
                 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-              style={{ background: 'rgb(var(--brand-600))' }}
+              style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' }}
             >
               {step === TOTAL_STEPS - 1 ? (
                 <><Sparkles className="w-4 h-4" /> Generate Portfolio</>

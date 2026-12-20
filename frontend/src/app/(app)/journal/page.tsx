@@ -209,8 +209,8 @@ export default function JournalDashboardPage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <button
             onClick={() => setShowCapture(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white hover:scale-[1.03] active:scale-95 transition-all"
-            style={{ background: 'rgb(var(--brand-600))', boxShadow: 'none' }}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-primary-foreground hover:scale-[1.03] active:scale-95 transition-all"
+            style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))', boxShadow: 'none' }}
           >
             <Plus className="w-4 h-4" /> Add Trade
           </button>

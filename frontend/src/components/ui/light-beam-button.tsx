@@ -16,8 +16,8 @@ interface LightBeamButtonProps {
  */
 export function LightBeamButton({ href, onClick, children, className, style }: LightBeamButtonProps) {
   const classes = cn(
-    'inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-600 px-6 text-sm font-medium text-white',
-    'transition-colors hover:bg-brand-700',
+    'inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground',
+    'transition-colors hover:bg-primary/90',
     className,
   );
 

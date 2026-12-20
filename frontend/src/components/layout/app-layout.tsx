@@ -49,7 +49,6 @@ const LANDING_LINKS = [
   { href: '#product', label: 'Product' },
   { href: '#platform', label: 'Platform' },
   { href: '#pricing', label: 'Pricing' },
-  { href: '#roadmap', label: 'Roadmap' },
 ];
 
 const isActivePath = (pathname: string, href: string) =>
@@ -230,7 +229,7 @@ function MobileNav({
                   <Link
                     href="/auth?mode=signin"
                     onClick={(e) => { close(); onAuthNavigate('/auth?mode=signin')(e); }}
-                    className={cn(row, 'justify-center bg-brand-600 text-white hover:bg-brand-500')}
+                    className={cn(row, 'justify-center bg-primary text-primary-foreground hover:bg-primary/90')}
                   >
                     Sign in
                   </Link>
@@ -345,7 +344,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only fixed left-3 top-3 z-[100] rounded-md bg-brand-600 px-3 py-2 text-body font-medium text-white focus:not-sr-only"
+        className="sr-only fixed left-3 top-3 z-[100] rounded-md bg-primary px-3 py-2 text-body font-medium text-primary-foreground focus:not-sr-only"
       >
         Skip to content
       </a>
@@ -431,7 +430,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <Link
                       href="/auth?mode=signin"
                       onClick={handleAuthNavigation('/auth?mode=signin')}
-                      className="inline-flex h-9 items-center rounded-lg bg-brand-600 px-3.5 text-body font-medium text-white transition-colors hover:bg-brand-500"
+                      className="inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-body font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       Sign in
                     </Link>

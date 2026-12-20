@@ -214,7 +214,7 @@ export default function LocalOHLCScanner() {
           <button
             onClick={handleSync}
             disabled={syncing || files.length === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-positive-600 hover:bg-positive-700 disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition-all shadow-lg shadow-positive-950/20"
+            className="flex items-center gap-2 px-4 py-2 bg-positive-600 hover:bg-positive-700 disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition-all shadow-lg shadow-none"
           >
             {syncing ? (
               <>

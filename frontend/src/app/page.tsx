@@ -1,6 +1,5 @@
 "use client";
 
-import { withAlpha } from "@/lib/utils";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -10,51 +9,9 @@ import { LightBeamButton } from "@/components/ui/light-beam-button";
 import { HeroPreview } from "@/components/landing/HeroPreview";
 import { AnnouncementBanner } from "@/components/landing/AnnouncementBanner";
 import {
-  ArrowRight, Bot, Plug, Sparkles, Settings2, CheckCircle2, Lock,
+  ArrowRight, Sparkles, CheckCircle2,
   Globe, Briefcase, ScanLine, ChevronRight, BookOpen,
 } from "lucide-react";
-
-// Roadmap items (not yet available)
-const UPCOMING = [
-  {
-    icon: Plug,
-    title: "MT5 Integration",
-    tag: "Coming Soon",
-    desc: "Connect a MetaTrader 5 account to fetch executed trades into the journal.",
-    bullets: ["Fetch trades from MT5", "Reduce manual entry"],
-    color: "rgb(var(--brand-400))",
-  },
-  {
-    icon: Sparkles,
-    title: "Smart Auto Journaling",
-    tag: "In Development",
-    desc: "Suggest setup tags and entry notes for imported trades, for you to confirm or edit.",
-    bullets: ["Suggested setup tags", "Session detection", "Duplicate trade filtering"],
-    color: "rgb(var(--positive-400))",
-  },
-  {
-    icon: Bot,
-    title: "AI Trade Assistant",
-    tag: "Planned",
-    desc: "Review trades as you log them and point out patterns worth a second look.",
-    bullets: ["Risk-to-reward observations", "Recurring mistake patterns"],
-    color: "rgb(var(--brand-400))",
-  },
-  {
-    icon: Settings2,
-    title: "Custom Strategy Builder",
-    tag: "Planned",
-    desc: "Define your own setup rules and risk parameters, then track results per strategy.",
-    bullets: ["Entry and exit rules", "Per-strategy analytics"],
-    color: "rgb(var(--warning-400))",
-  },
-];
-
-const TAG_COLORS: Record<string, { bg: string; text: string }> = {
-  "Coming Soon":    { bg: "rgb(var(--brand-500) / 0.15)",  text: "rgb(var(--brand-300))" },
-  "In Development": { bg: "rgb(var(--positive-500) / 0.12)",   text: "rgb(var(--positive-400))" },
-  "Planned":        { bg: "rgb(var(--warning-500) / 0.12)",  text: "rgb(var(--warning-400))" },
-};
 
 // Each card links to the real route it describes.
 const MODULES = [
@@ -140,14 +97,14 @@ export default function HomePage() {
         className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pt-10"
       >
         <div className="max-w-xl space-y-6 lg:max-w-none">
-          <p className="font-mono text-label uppercase tracking-wide text-brand-400">
+          <p className="font-mono text-label uppercase tracking-wide text-neutral-400">
             A setup is not a decision.
           </p>
 
           <h1 className="text-display text-foreground">
             Find the setup.
             <br />
-            Examine the <span className="text-brand-400">context.</span>
+            Examine the <span className="text-neutral-400">context.</span>
           </h1>
 
           <p className="max-w-lg text-body leading-relaxed text-neutral-300 sm:text-lg">
@@ -359,55 +316,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── ROADMAP ── */}
-      <section id="roadmap" className="anchor-offset mx-auto max-w-4xl space-y-8 px-4 sm:px-6">
-        <div className="max-w-2xl space-y-2">
-          <h2 className="text-title text-foreground">Roadmap</h2>
-          <p className="text-body text-neutral-400">
-            What is planned next. None of these features are available yet.
-          </p>
-        </div>
-
-        <ul className="space-y-4">
-          {UPCOMING.map((f) => {
-            const tagStyle = TAG_COLORS[f.tag] ?? { bg: "rgb(var(--brand-500) / 0.1)", text: "rgb(var(--brand-300))" };
-            return (
-              <li key={f.title} className="rounded-lg border border-neutral-800 bg-neutral-900 p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md"
-                      style={{ background: withAlpha(f.color, 0.1), color: f.color }}
-                    >
-                      <f.icon className="h-[18px] w-[18px]" />
-                    </span>
-                    <h3 className="text-subheading text-foreground">{f.title}</h3>
-                  </div>
-                  <span
-                    className="shrink-0 rounded px-2 py-0.5 text-caption font-medium"
-                    style={{ background: tagStyle.bg, color: tagStyle.text }}
-                  >
-                    {f.tag}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-400">{f.desc}</p>
-                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
-                  {f.bullets.map((b) => (
-                    <li key={b} className="flex items-center gap-1.5 text-sm text-neutral-300">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" style={{ color: f.color }} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 flex items-center gap-1.5 border-t border-neutral-800 pt-3 text-caption text-neutral-400">
-                  <Lock className="h-3 w-3" /> Not yet available
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
       {/* ── FINAL CTA ── */}
       <section className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-8 text-center sm:p-12">
@@ -440,7 +348,6 @@ export default function HomePage() {
               <Link href="#product" className="transition-colors hover:text-foreground">Product</Link>
               <Link href="#platform" className="transition-colors hover:text-foreground">Platform</Link>
               <Link href="#pricing" className="transition-colors hover:text-foreground">Pricing</Link>
-              <Link href="#roadmap" className="transition-colors hover:text-foreground">Roadmap</Link>
             </nav>
           </div>
           <p className="text-caption leading-normal text-neutral-400">

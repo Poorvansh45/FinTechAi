@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQUITY | A Fintech Manifesto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&amp;family=Manrope:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --paper: #e8e6e1;
+            --accent: #d4c5a2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--paper);
+            font-family: 'Manrope', sans-serif;
+            selection-background-color: var(--accent);
+            selection-color: var(--bg);
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .font-serif {
+            font-family: 'Fraunces', serif;
+            font-optical-sizing: auto;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.04;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .writing-v {
+            writing-mode: vertical-rl;
+        }
+
+        .mix-diff {
+            mix-blend-mode: difference;
+        }
+
+        .text-gradient-white {
+            background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0.3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .transition-editorial {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-row:hover .row-title {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="grain" data-sd-id="1"></div>
+    
+    <div class="relative min-h-screen bg-[#0a0a0c]" data-sd-id="2">
+        
+        <!-- 1. STICKY NAVIGATION -->
+        <nav class="fixed top-0 left-0 w-full z-40 mix-diff px-8 py-6 flex justify-between items-baseline border-b border-white/5" data-sd-id="3">
+            <div class="flex items-baseline gap-4" data-sd-id="4">
+                <a href="#" id="nav-brand" class="font-serif text-xl font-bold tracking-tight" data-sd-id="5">EQUITY</a>
+                <span class="text-[10px] tracking-[0.2em] font-medium opacity-60 uppercase" data-sd-id="6">Institutional Core</span>
+            </div>
+            <div class="text-[10px] tracking-[0.2em] font-medium opacity-80 uppercase" data-sd-id="7">
+                Volume 01 &nbsp;/&nbsp; Issue 2024 &nbsp;/&nbsp; Global Markets
+            </div>
+        </nav>
+
+        <!-- 2. HERO COVER SECTION -->
+        <section class="min-h-screen flex flex-col justify-center px-8 relative pt-24 overflow-hidden" data-sd-id="8">
+            <div class="absolute left-8 top-1/2 -translate-y-1/2 flex items-center gap-12" data-sd-id="9">
+                <span class="writing-v text-[10px] tracking-[0.4em] uppercase opacity-30" data-sd-id="10">The Financial Manifesto</span>
+                <div class="w-px h-64 bg-white/10" data-sd-id="11"></div>
+            </div>
+            
+            <div class="max-w-[90vw] mx-auto w-full reveal" data-sd-id="12">
+                <div class="border-t border-white/10 pt-12" data-sd-id="13">
+                    <h1 class="font-serif leading-[0.8] flex flex-col" data-sd-id="14">
+                        <span class="text-[13vw] italic" data-sd-id="15">The New Era</span>
+                        <span class="text-[14vw] text-[#d4c5a2] font-light -mt-[2vw]" data-sd-id="16">Of Autonomy</span>
+                        <span class="text-[13vw] text-right self-end -mt-[2vw]" data-sd-id="17">Finance Rebuilt.</span>
+                    </h1>
+                </div>
+                <div class="flex justify-between items-end mt-16" data-sd-id="18">
+                    <p class="max-w-md text-sm tracking-wide opacity-50 uppercase leading-relaxed" data-sd-id="19">
+                        Redefining the architecture of global wealth through transparency and technological absolute.
+                    </p>
+                    <div class="flex gap-4" data-sd-id="20">
+                        <iconify-icon icon="lucide:arrow-down" class="text-2xl animate-bounce opacity-40"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTRO PARAGRAPH -->
+        <section class="py-32 px-8 flex justify-center text-center" data-sd-id="21">
+            <div class="max-w-4xl reveal" data-sd-id="22">
+                <p class="font-serif text-3xl md:text-5xl leading-[1.3] text-[#e8e6e1]" data-sd-id="23">
+                    The legacy systems of the past are crumbling under the weight of their own <span class="italic text-[#d4c5a2]" data-sd-id="24">opacity</span>. We believe wealth shouldn't be a black box. It should be a <span class="font-bold" data-sd-id="25">fluid, accessible reality</span> for the modern sovereign individual. 
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. TWO-COLUMN ESSAY SECTION -->
+        <section class="py-32 px-8 grid grid-cols-12 gap-12 border-t border-white/5" data-sd-id="26">
+            <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-32 h-fit" data-sd-id="27">
+                <h2 class="font-serif text-6xl leading-none mb-6" data-sd-id="28">The Great<br>Democratization</h2>
+                <div class="flex flex-col gap-4 text-[10px] tracking-[0.2em] uppercase opacity-50" data-sd-id="29">
+                    <span data-sd-id="30">Published by Equity Labs</span>
+                    <span data-sd-id="31">Authored by S. Vance</span>
+                    <span data-sd-id="32">Est. Read Time: 12 Mins</span>
+                </div>
+            </div>
+            <div class="col-span-12 lg:col-span-7 lg:col-start-6" data-sd-id="33">
+                <div class="prose prose-invert max-w-none font-light leading-relaxed space-y-8 text-lg opacity-80" data-sd-id="34">
+                    <p data-sd-id="35">Financial technology has long promised a revolution that it failed to deliver. While interfaces became prettier, the underlying plumbing remained stagnant—tangled in a web of intermediary layers and antiquated protocols that prioritize institutional friction over user agency.</p>
+                    <blockquote class="border-l border-[#d4c5a2] pl-8 py-4" data-sd-id="36">
+                        <p class="font-serif italic text-4xl text-[#d4c5a2] leading-tight" data-sd-id="37">
+                            "True innovation doesn't just digitize old systems; it renders them obsolete."
+                        </p>
+                    </blockquote>
+                    <p data-sd-id="38">The transition from analog gatekeepers to algorithmic certainty is not just a technological shift—it is a moral imperative. By removing the rent-seeking middleman, we unlock capital that has been dormant for decades. Real-time settlement, programmable assets, and universal access are the pillars of this new foundational layer.</p>
+                    <p data-sd-id="39">We are moving toward a world where your net worth is as liquid as your messages, where borders are irrelevant to your portfolio, and where security is guaranteed by mathematics rather than handshakes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VERTICAL NARRATIVE LIST -->
+        <section class="py-32 flex flex-col" data-sd-id="40">
+            <div class="px-8 mb-12" data-sd-id="41">
+                <h3 class="text-[10px] tracking-[0.5em] uppercase opacity-30" data-sd-id="42">Platform Capacities</h3>
+            </div>
+            <div class="flex flex-col" data-sd-id="43">
+                <div class="hover-row group transition-editorial border-t border-white/10 px-8 py-12 flex flex-col md:grid md:grid-cols-12 items-baseline gap-8 cursor-default hover:bg-white/[0.03]" data-sd-id="44">
+                    <div class="col-span-3" data-sd-id="45">
+                        <h4 class="row-title font-serif italic text-4xl transition-editorial" data-sd-id="46">Instant Liquid Settlement</h4>
+                    </div>
+                    <div class="col-span-7" data-sd-id="47">
+                        <p class="text-2xl font-light opacity-60 leading-snug" data-sd-id="48">Assets move at the speed of light. T+0 is no longer a dream; it's our standard protocol for all cross-border transactions.</p>
+                    </div>
+                    <div class="col-span-2 text-right" data-sd-id="49">
+                        <span class="text-[10px] tracking-[0.2em] uppercase opacity-40" data-sd-id="50">Core 01</span>
+                    </div>
+                </div>
+
+                <div class="hover-row group transition-editorial border-t border-white/10 px-8 py-12 flex flex-col md:grid md:grid-cols-12 items-baseline gap-8 cursor-default hover:bg-white/[0.03]" data-sd-id="51">
+                    <div class="col-span-3" data-sd-id="52">
+                        <h4 class="row-title font-serif italic text-4xl transition-editorial" data-sd-id="53">Autonomous Insights</h4>
+                    </div>
+                    <div class="col-span-7" data-sd-id="54">
+                        <p class="text-2xl font-light opacity-60 leading-snug" data-sd-id="55">Neural network engines that analyze global sentiment and fundamental data to provide predictive wealth strategies in real-time.</p>
+                    </div>
+                    <div class="col-span-2 text-right" data-sd-id="56">
+                        <span class="text-[10px] tracking-[0.2em] uppercase opacity-40" data-sd-id="57">Core 02</span>
+                    </div>
+                </div>
+
+                <div class="hover-row group transition-editorial border-t border-white/10 px-8 py-12 flex flex-col md:grid md:grid-cols-12 items-baseline gap-8 cursor-default hover:bg-white/[0.03]" data-sd-id="58">
+                    <div class="col-span-3" data-sd-id="59">
+                        <h4 class="row-title font-serif italic text-4xl transition-editorial" data-sd-id="60">Sovereign Security</h4>
+                    </div>
+                    <div class="col-span-7" data-sd-id="61">
+                        <p class="text-2xl font-light opacity-60 leading-snug" data-sd-id="62">Non-custodial architecture that ensures only you hold the keys to your financial destiny. Absolute privacy by default.</p>
+                    </div>
+                    <div class="col-span-2 text-right" data-sd-id="63">
+                        <span class="text-[10px] tracking-[0.2em] uppercase opacity-40" data-sd-id="64">Core 03</span>
+                    </div>
+                </div>
+                <div class="border-t border-white/10" data-sd-id="65"></div>
+            </div>
+        </section>
+
+        <!-- 6. MANIFESTO GRID -->
+        <section class="bg-[#e8e6e1] text-[#0a0a0c] py-32 px-8" data-sd-id="66">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8" data-sd-id="67">
+                <div class="relative flex flex-col pt-12 border-t border-[#0a0a0c]/10" data-sd-id="68">
+                    <span class="font-serif text-[8rem] absolute -top-8 -left-4 opacity-5 pointer-events-none" data-sd-id="69">01</span>
+                    <h5 class="text-[12px] tracking-[0.3em] font-bold uppercase mb-8" data-sd-id="70">Financial Sovereignty</h5>
+                    <p class="text-lg leading-relaxed" data-sd-id="71">The individual is the ultimate arbiter of their wealth. No institution should have the power to gatekeep or confiscate personal capital without consent.</p>
+                </div>
+                <div class="relative flex flex-col pt-12 border-t border-[#0a0a0c]/10" data-sd-id="72">
+                    <span class="font-serif text-[8rem] absolute -top-8 -left-4 opacity-5 pointer-events-none" data-sd-id="73">02</span>
+                    <h5 class="text-[12px] tracking-[0.3em] font-bold uppercase mb-8" data-sd-id="74">Radical Transparency</h5>
+                    <p class="text-lg leading-relaxed" data-sd-id="75">All systemic operations must be verifiable. We replace trust in people with the unyielding truth of open-source mathematical proofs.</p>
+                </div>
+                <div class="relative flex flex-col pt-12 border-t border-[#0a0a0c]/10" data-sd-id="76">
+                    <span class="font-serif text-[8rem] absolute -top-8 -left-4 opacity-5 pointer-events-none" data-sd-id="77">03</span>
+                    <h5 class="text-[12px] tracking-[0.3em] font-bold uppercase mb-8" data-sd-id="78">Human-Centered Code</h5>
+                    <p class="text-lg leading-relaxed" data-sd-id="79">Technology exists to liberate, not to automate. We design interfaces that amplify human intent rather than obscuring it with complexity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EDITORIAL TESTIMONIALS -->
+        <section class="py-32 px-8 flex flex-col items-center" data-sd-id="80">
+            <div class="max-w-5xl space-y-32" data-sd-id="81">
+                <div class="text-center reveal" data-sd-id="82">
+                    <p class="font-serif text-4xl md:text-6xl italic leading-tight text-gradient-white" data-sd-id="83">
+                        "The interface is so quiet, yet the power it wields over my global assets is unparalleled. This is how finance was meant to feel."
+                    </p>
+                    <span class="block mt-8 text-[10px] tracking-[0.4em] uppercase opacity-40" data-sd-id="84">— Julian Thorne, Capital Architect</span>
+                </div>
+                <div class="text-center reveal" style="animation-delay: 0.3s" data-sd-id="85">
+                    <p class="font-serif text-4xl md:text-6xl italic leading-tight text-gradient-white" data-sd-id="86">
+                        "Finally, a platform that respects the intelligence of the investor. No fluff, no noise—just pure, unadulterated access to markets."
+                    </p>
+                    <span class="block mt-8 text-[10px] tracking-[0.4em] uppercase opacity-40" data-sd-id="87">— Elena Rosse, Sovereign Fund Lead</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CALL TO ACTION CARD -->
+        <section class="py-32 px-8 flex justify-center" data-sd-id="88">
+            <div class="w-full max-w-4xl border border-white/10 p-12 backdrop-blur-sm bg-white/[0.02] reveal" data-sd-id="89">
+                <div class="flex justify-between items-start mb-16 border-b border-white/10 pb-8" data-sd-id="90">
+                    <div class="space-y-1" data-sd-id="91">
+                        <span class="text-[10px] tracking-widest uppercase opacity-40" data-sd-id="92">Platform Status</span>
+                        <p class="text-sm font-medium" data-sd-id="93">Available Now (v2.4.1)</p>
+                    </div>
+                    <div class="space-y-1 text-right" data-sd-id="94">
+                        <span class="text-[10px] tracking-widest uppercase opacity-40" data-sd-id="95">Onboarding</span>
+                        <p class="text-sm font-medium" data-sd-id="96">Whitelist Open</p>
+                    </div>
+                </div>
+                <h6 class="font-serif text-4xl mb-12" data-sd-id="97">Secure your position in the new economy.</h6>
+                <a href="#" id="cta-button" class="block w-full text-center py-6 bg-white text-[#0a0a0c] text-[12px] tracking-[0.5em] font-bold uppercase transition-all duration-500 hover:bg-[#d4c5a2] hover:tracking-[0.6em]" data-sd-id="98">
+                    Request Access
+                </a>
+            </div>
+        </section>
+
+        <!-- 9. FINAL STATEMENT -->
+        <section class="py-48 px-8 flex justify-center items-center text-center" data-sd-id="99">
+            <h2 class="font-serif text-[9vw] leading-[0.8] reveal" data-sd-id="100">
+                FINANCE<br>
+                <span class="italic text-[#d4c5a2]" data-sd-id="101">REIMAGINED.</span>
+            </h2>
+        </section>
+
+        <!-- 10. FOOTER -->
+        <footer class="border-t border-white/10 px-8 py-12" data-sd-id="102">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8" data-sd-id="103">
+                <div class="flex flex-col items-center md:items-start" data-sd-id="104">
+                    <span class="font-serif text-2xl font-bold" data-sd-id="105">EQUITY</span>
+                    <span class="text-[10px] tracking-widest uppercase opacity-40 mt-1" data-sd-id="106">© 2024 Equity Financial Labs Ltd.</span>
+                </div>
+                <div class="flex gap-8" data-sd-id="107">
+                    <a href="#" id="footer-link-1" class="text-[10px] tracking-widest uppercase opacity-60 hover:text-[#d4c5a2] transition-colors" data-sd-id="108">The Manifesto</a>
+                    <a href="#" id="footer-link-2" class="text-[10px] tracking-widest uppercase opacity-60 hover:text-[#d4c5a2] transition-colors" data-sd-id="109">Protocols</a>
+                    <a href="#" id="footer-link-3" class="text-[10px] tracking-widest uppercase opacity-60 hover:text-[#d4c5a2] transition-colors" data-sd-id="110">Security</a>
+                    <a href="#" id="footer-link-4" class="text-[10px] tracking-widest uppercase opacity-60 hover:text-[#d4c5a2] transition-colors" data-sd-id="111">Terminal</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Subtle scroll animation effect
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(div => {
+            observer.observe(div);
+        });
+    </script>
+
+
+</body></html>

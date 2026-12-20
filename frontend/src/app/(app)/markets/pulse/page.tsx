@@ -116,7 +116,7 @@ function TerminalCard({
       style={{ background: CARD, borderColor: glow ? `${withAlpha(glow, 0.13)}` : BORDER }}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-xl"
-        style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--brand-600) / 0.25), transparent)' }} />
+        style={{ background: 'rgb(var(--border))' }} />
       {children}
     </div>
   );
@@ -130,11 +130,11 @@ function SectionLabel({
   return (
     <div className="flex items-center gap-2 mb-4">
       <div className="w-0.5 h-4 rounded-full flex-shrink-0"
-        style={{ background: `linear-gradient(to bottom, ${color}, transparent)` }} />
+        style={{ background: color }} />
       <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color }} />
       <span className="text-[11px] font-bold text-neutral-400">{title}</span>
       {sub && <span className="text-[11px] text-neutral-500 ml-1">· {sub}</span>}
-      <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgb(var(--foreground) / 0.04), transparent)' }} />
+      <div className="flex-1 h-px" style={{ background: 'rgb(var(--border))' }} />
       {live && (
         <span className="flex items-center gap-1 text-[11px] font-bold flex-shrink-0" style={{ color: EMERALD }}>
           <span className="w-1.5 h-1.5 rounded-full" style={{ background: EMERALD }} />
@@ -875,7 +875,7 @@ function MoneyFlowCard({ d, max }: { d: { sector: string; flow: number; directio
       whileHover={{ scale: 1.025, y: -3, boxShadow: `0 12px 40px ${withAlpha(color, 0.09)}` }}>
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none rounded-xl opacity-0 hover:opacity-100 transition-opacity duration-500"
-        style={{ background: `radial-gradient(circle at 50% 0%, ${withAlpha(color, 0.03)}, transparent)` }} />
+        style={{ background: 'transparent' }} />
       <div className="relative">
         <div className="flex items-start justify-between mb-2">
           <span className="text-[11px] font-bold text-neutral-400">{d.sector}</span>

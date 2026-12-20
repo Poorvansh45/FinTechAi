@@ -7,7 +7,7 @@ import {
   Sparkles, RotateCcw, AlertCircle, ChevronUp, ChevronDown,
   Info, Maximize2, Star, Layers3, Activity, Radar, Search
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn, themeColors } from '@/lib/utils';
 import Link from 'next/link';
 import { authHeader } from "@/lib/api/authToken";
 
@@ -120,7 +120,7 @@ function SectionHeader({ title, icon: Icon, gradient = 'bg-brand-500', count }: 
       {count !== undefined && (
         <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-foreground/[0.04] text-neutral-400 border border-foreground/[0.05]">{count}</span>
       )}
-      <div className="flex-1 h-px bg-gradient-to-r from-foreground/[0.04] to-transparent" />
+      <div className="flex-1 h-px bg-border" />
     </div>
   );
 }
@@ -381,7 +381,7 @@ export default function TopMoversPro() {
                   <AlertCircle className="w-10 h-10 text-negative-400" />
                   <span className="text-sm text-negative-300 font-bold">Failed to load live data</span>
                   <span className="text-xs text-neutral-500">{error}</span>
-                  <button onClick={loadMoversData} className="px-4 py-1.5 mt-2 rounded bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 transition-colors">
+                  <button onClick={loadMoversData} className="px-4 py-1.5 mt-2 rounded bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90 transition-colors">
                     Retry Scan
                   </button>
                 </div>
@@ -634,7 +634,7 @@ export default function TopMoversPro() {
                             animate={{ width: `${Math.min(100, Math.max(10, Math.abs(theme.flow) * 7))}%` }}
                             transition={{ duration: 0.8, ease: 'easeOut' as const }}
                             className="h-full rounded-full"
-                            style={{ backgroundColor: theme.color }}
+                            style={{ backgroundColor: themeColors(theme.color) }}
                           />
                         </div>
                       </div>
@@ -754,7 +754,7 @@ export default function TopMoversPro() {
                   className={cn(
                     'relative rounded-xl p-4 bg-neutral-900 transition-all duration-300',
                     hasGoldHighlight
-                      ? 'border border-warning-500/40 bg-gradient-to-b from-warning-500/[0.03] to-transparent'
+                      ? 'border border-warning-500/40 bg-card'
                       : 'border border-foreground/[0.07] hover:border-brand-500/20'
                   )}
                 >
@@ -842,7 +842,7 @@ export default function TopMoversPro() {
       {!showSummary && (
         <button
           onClick={() => setShowSummary(true)}
-          className="fixed bottom-6 right-6 z-40 bg-brand-600 hover:bg-brand-700 text-white font-bold p-3.5 rounded-full shadow-lg transition-transform flex items-center justify-center"
+          className="fixed bottom-6 right-6 z-40 bg-primary hover:bg-primary/90 text-primary-foreground font-bold p-3.5 rounded-full shadow-lg transition-transform flex items-center justify-center"
         >
           <Sparkles className="w-4.5 h-4.5" />
         </button>

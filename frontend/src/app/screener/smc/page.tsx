@@ -139,7 +139,7 @@ function ZoneProximityTab() {
             <span>%</span>
           </div>
           <button onClick={run} disabled={loading}
-            className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium transition-colors disabled:opacity-50">
+            className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium transition-colors disabled:opacity-50">
             {loading ? "Loading…" : "Refresh"}
           </button>
         </div>
@@ -371,7 +371,7 @@ export default function SMCPage() {
               className="w-28 bg-neutral-800 text-foreground rounded-lg px-3 py-1.5 text-sm border border-neutral-700 focus:outline-none focus:border-brand-500"
             />
             <button onClick={run} disabled={loading}
-              className="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm transition-colors disabled:opacity-50">
+              className="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm transition-colors disabled:opacity-50">
               Apply
             </button>
           </div>

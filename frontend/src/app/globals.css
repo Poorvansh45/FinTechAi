@@ -8,8 +8,8 @@
    Colours are stored as space-separated RGB channels so Tailwind can apply
    opacity modifiers (`bg-brand-500/10`, `border-border/60`). Two themes:
 
-     :root  → light  ("paper": warm off-white page, white cards, ink text)
-     .dark  → dark   ("ink":   charcoal-navy page, raised surfaces, soft text)
+     :root  → light  ("paper": cool off-white page, white cards, ink text)
+     .dark  → dark   ("ink":   charcoal page, raised surfaces, soft text)
 
    Both are designed independently — values are not simple inversions. The
    NEUTRAL scale is role-based (same role, different value per theme):
@@ -22,34 +22,34 @@
   :root {
     color-scheme: light;
 
-    /* neutral — warm paper */
-    --neutral-50: 15 14 12;
-    --neutral-100: 24 23 20;
-    --neutral-200: 33 31 27;
-    --neutral-250: 43 40 36;
-    --neutral-300: 54 51 45;
-    --neutral-400: 72 68 61;
-    --neutral-500: 94 89 81;
-    --neutral-600: 113 107 97;
-    --neutral-650: 189 184 173;
-    --neutral-700: 214 210 200;
-    --neutral-800: 233 230 223;
-    --neutral-850: 244 242 237;
+    /* neutral — cool paper */
+    --neutral-50: 17 21 27;
+    --neutral-100: 24 29 36;
+    --neutral-200: 34 40 49;
+    --neutral-250: 44 51 61;
+    --neutral-300: 56 65 77;
+    --neutral-400: 79 89 103;
+    --neutral-500: 97 108 122;
+    --neutral-600: 101 112 126;
+    --neutral-650: 184 193 204;
+    --neutral-700: 210 217 226;
+    --neutral-800: 226 231 237;
+    --neutral-850: 238 242 246;
     --neutral-900: 255 255 255;
-    --neutral-950: 246 245 241;
+    --neutral-950: 246 248 250;
 
-    /* brand — ink indigo (the single interactive accent) */
-    --brand-50: 18 23 63;
-    --brand-100: 24 30 82;
-    --brand-200: 32 39 107;
-    --brand-300: 44 53 144;
-    --brand-400: 57 68 170;
-    --brand-500: 85 96 214;
-    --brand-600: 70 80 198;
-    --brand-700: 58 67 168;
-    --brand-800: 217 220 249;
-    --brand-900: 232 234 251;
-    --brand-950: 243 244 253;
+    /* brand — steel blue (the single interactive accent) */
+    --brand-50: 18 43 75;
+    --brand-100: 22 52 90;
+    --brand-200: 27 64 109;
+    --brand-300: 32 78 132;
+    --brand-400: 38 91 151;
+    --brand-500: 49 106 174;
+    --brand-600: 41 95 159;
+    --brand-700: 33 78 133;
+    --brand-800: 212 228 248;
+    --brand-900: 231 240 252;
+    --brand-950: 243 247 253;
 
     /* positive — gains, success */
     --positive-50: 5 58 40;
@@ -97,8 +97,8 @@
     --card-foreground: var(--neutral-100);
     --popover: var(--neutral-900);
     --popover-foreground: var(--neutral-100);
-    --primary: var(--brand-600);
-    --primary-foreground: 255 255 255;
+    --primary: var(--neutral-100);
+    --primary-foreground: var(--neutral-950);
     --secondary: var(--neutral-850);
     --secondary-foreground: var(--neutral-200);
     --muted: var(--neutral-850);
@@ -133,69 +133,69 @@
   .dark {
     color-scheme: dark;
 
-    /* neutral — charcoal navy */
-    --neutral-50: 245 247 250;
-    --neutral-100: 232 235 241;
-    --neutral-200: 218 223 232;
-    --neutral-250: 203 209 220;
-    --neutral-300: 185 192 206;
-    --neutral-400: 161 170 187;
-    --neutral-500: 138 148 170;
-    --neutral-600: 122 133 158;
-    --neutral-650: 67 77 95;
-    --neutral-700: 45 53 65;
-    --neutral-800: 30 36 46;
-    --neutral-850: 23 28 36;
-    --neutral-900: 18 22 29;
-    --neutral-950: 11 14 19;
+    /* neutral — charcoal */
+    --neutral-50: 244 245 247;
+    --neutral-100: 232 234 237;
+    --neutral-200: 217 221 226;
+    --neutral-250: 201 207 215;
+    --neutral-300: 182 190 200;
+    --neutral-400: 155 162 172;
+    --neutral-500: 139 147 159;
+    --neutral-600: 125 134 147;
+    --neutral-650: 65 73 85;
+    --neutral-700: 47 54 64;
+    --neutral-800: 34 38 44;
+    --neutral-850: 22 26 30;
+    --neutral-900: 16 18 21;
+    --neutral-950: 10 11 13;
 
-    --brand-50: 238 240 254;
-    --brand-100: 224 227 253;
-    --brand-200: 200 205 251;
-    --brand-300: 169 176 248;
-    --brand-400: 141 150 243;
-    --brand-500: 116 128 236;
-    --brand-600: 86 99 210;
-    --brand-700: 70 80 184;
-    --brand-800: 54 62 147;
-    --brand-900: 39 45 107;
-    --brand-950: 23 27 68;
+    --brand-50: 232 242 255;
+    --brand-100: 214 231 254;
+    --brand-200: 184 213 253;
+    --brand-300: 143 187 249;
+    --brand-400: 110 168 254;
+    --brand-500: 88 148 227;
+    --brand-600: 49 106 174;
+    --brand-700: 41 88 143;
+    --brand-800: 32 65 103;
+    --brand-900: 23 44 68;
+    --brand-950: 16 28 43;
 
-    --positive-50: 236 251 243;
-    --positive-100: 210 245 226;
-    --positive-200: 168 234 200;
-    --positive-300: 120 220 170;
-    --positive-400: 74 201 140;
-    --positive-500: 45 178 122;
-    --positive-600: 26 128 90;
-    --positive-700: 22 106 73;
-    --positive-800: 19 86 64;
-    --positive-900: 15 68 51;
-    --positive-950: 8 43 32;
+    --positive-50: 233 251 243;
+    --positive-100: 204 245 226;
+    --positive-200: 157 234 202;
+    --positive-300: 108 222 178;
+    --positive-400: 52 211 153;
+    --positive-500: 43 184 133;
+    --positive-600: 22 131 94;
+    --positive-700: 18 108 79;
+    --positive-800: 16 86 64;
+    --positive-900: 13 62 47;
+    --positive-950: 9 37 29;
 
-    --negative-50: 254 241 240;
-    --negative-100: 253 222 220;
-    --negative-200: 250 188 184;
-    --negative-300: 245 154 148;
-    --negative-400: 238 116 110;
-    --negative-500: 224 79 73;
-    --negative-600: 199 59 53;
-    --negative-700: 162 47 42;
-    --negative-800: 127 38 34;
-    --negative-900: 95 30 27;
-    --negative-950: 58 16 14;
+    --negative-50: 254 240 242;
+    --negative-100: 252 219 223;
+    --negative-200: 249 184 192;
+    --negative-300: 246 150 162;
+    --negative-400: 242 107 119;
+    --negative-500: 225 81 96;
+    --negative-600: 185 54 67;
+    --negative-700: 150 43 54;
+    --negative-800: 116 34 43;
+    --negative-900: 81 25 31;
+    --negative-950: 47 16 20;
 
-    --warning-50: 255 248 235;
-    --warning-100: 253 235 200;
-    --warning-200: 251 216 143;
-    --warning-300: 247 194 92;
-    --warning-400: 238 169 50;
-    --warning-500: 217 142 18;
-    --warning-600: 184 112 8;
-    --warning-700: 143 85 9;
-    --warning-800: 110 65 11;
-    --warning-900: 83 50 9;
-    --warning-950: 46 26 4;
+    --warning-50: 253 247 234;
+    --warning-100: 249 234 204;
+    --warning-200: 243 215 166;
+    --warning-300: 236 197 128;
+    --warning-400: 229 181 103;
+    --warning-500: 207 156 71;
+    --warning-600: 166 118 43;
+    --warning-700: 133 92 31;
+    --warning-800: 101 68 24;
+    --warning-900: 72 48 19;
+    --warning-950: 42 28 13;
 
     /* In dark, floating surfaces sit one step above cards so they separate. */
     --popover: var(--neutral-850);
@@ -322,7 +322,7 @@
   .kpi-card {
     background: rgb(var(--card));
     border: 1px solid rgb(var(--border));
-    border-radius: calc(var(--radius) + 4px);
+    border-radius: var(--radius);
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .glass-card:hover,

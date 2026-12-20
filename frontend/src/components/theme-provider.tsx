@@ -6,7 +6,7 @@ import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 type ThemeProviderProps = React.ComponentProps<typeof NextThemesProvider>;
 
 // Page-background colours, kept in sync with --neutral-950 in globals.css.
-const THEME_COLOR = { light: "#F6F5F1", dark: "#0B0E13" } as const;
+const THEME_COLOR = { light: "#F6F8FA", dark: "#0A0B0D" } as const;
 
 /**
  * Keeps <meta name="theme-color"> matching the *effective* theme. The static

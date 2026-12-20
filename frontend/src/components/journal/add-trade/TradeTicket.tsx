@@ -351,7 +351,7 @@ function KpiMetric({
   return (
     <div className="kpi-card px-3 py-2.5 flex flex-col gap-0.5 group relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: `linear-gradient(90deg, transparent, ${withAlpha(color, 0.53)}, transparent)` }} />
+        style={{ background: 'rgb(var(--border))' }} />
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-bold text-neutral-500">{label}</span>
         <Icon className="w-3 h-3" style={{ color }} />
@@ -831,7 +831,7 @@ const scopedCSS = `
   width: 28px; height: 28px; border-radius: 8px;
   background: rgb(var(--brand-600));
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 14px rgb(var(--brand-500) / 0.3);
+  box-shadow: none;
 }
 .tt-topbar-title { font-size: 13px; font-weight: 800; color: rgb(var(--neutral-100)); }
 .tt-topbar-sub { font-size: 11px; color: rgb(var(--neutral-600)); font-weight: 500; }
@@ -860,10 +860,10 @@ const scopedCSS = `
 .tt-btn-save:hover:not(:disabled) { background: rgb(var(--brand-500) / 0.14); }
 .tt-btn-save:disabled, .tt-btn-create:disabled { opacity: 0.4; cursor: not-allowed; }
 .tt-btn-create {
-  border: none; background: rgb(var(--brand-600));
-  color: #fff; font-weight: 800; box-shadow: 0 0 20px rgb(var(--brand-500) / 0.3);
+  border: 1px solid rgb(var(--primary)); background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground)); font-weight: 800; box-shadow: none;
 }
-.tt-btn-create:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 20px rgb(var(--brand-500) / 0.4); }
+.tt-btn-create:hover:not(:disabled) { opacity: 0.9; }
 .tt-btn-create:disabled { box-shadow: none; }
 
 /* ── Scrollable area ── */
@@ -933,8 +933,8 @@ const scopedCSS = `
   border-radius: 8px; border: 1px solid; font-size: 11px; font-weight: 800;
   letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s;
 }
-.tt-dir-buy { border-color: rgb(var(--positive-500) / 0.4); background: rgb(var(--positive-500) / 0.12); color: rgb(var(--positive-400)); box-shadow: 0 0 16px rgb(var(--positive-500) / 0.12); }
-.tt-dir-sell { border-color: rgb(var(--negative-500) / 0.4); background: rgb(var(--negative-500) / 0.12); color: rgb(var(--negative-400)); box-shadow: 0 0 16px rgb(var(--negative-500) / 0.12); }
+.tt-dir-buy { border-color: rgb(var(--positive-500) / 0.4); background: rgb(var(--positive-500) / 0.12); color: rgb(var(--positive-400)); box-shadow: none; }
+.tt-dir-sell { border-color: rgb(var(--negative-500) / 0.4); background: rgb(var(--negative-500) / 0.12); color: rgb(var(--negative-400)); box-shadow: none; }
 .tt-dir-off { border-color: rgb(var(--foreground) / 0.06); background: rgb(var(--foreground) / 0.02); color: rgb(var(--neutral-600)); }
 .tt-dir-off:hover { border-color: rgb(var(--foreground) / 0.12); color: rgb(var(--neutral-400)); }
 
@@ -1081,7 +1081,7 @@ const scopedCSS = `
 .confidence-range::-webkit-slider-thumb {
   -webkit-appearance: none; width: 16px; height: 16px;
   border-radius: 50%; background: rgb(var(--brand-600));
-  box-shadow: 0 0 8px rgb(var(--brand-500) / 0.5);
+  box-shadow: none;
   cursor: pointer; border: 2px solid rgb(var(--foreground) / 0.2);
 }
 

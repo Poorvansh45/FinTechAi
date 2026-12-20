@@ -70,7 +70,7 @@ export function WelcomeScreen({
           className={cn(
             "w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all",
             input.trim() && !disabled
-              ? "bg-brand-600 hover:bg-brand-700 text-white active:scale-95"
+              ? "bg-primary hover:bg-primary/90 text-primary-foreground active:scale-95"
               : "bg-foreground/5 text-neutral-500 cursor-not-allowed",
           )}
         >

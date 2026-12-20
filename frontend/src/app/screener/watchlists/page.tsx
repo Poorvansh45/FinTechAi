@@ -461,12 +461,12 @@ export default function WatchlistsPage() {
               <button
                 type="submit"
                 disabled={creating || !newName.trim()}
-                className="p-2 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 transition-colors flex-shrink-0"
+                className="p-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors flex-shrink-0"
               >
                 {creating ? (
                   <div className="w-4 h-4 border-2 border-foreground/30 border-t-foreground rounded-full animate-spin" />
                 ) : (
-                  <PlusIcon className="w-4 h-4 text-white" />
+                  <PlusIcon className="w-4 h-4" />
                 )}
               </button>
             </form>

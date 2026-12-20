@@ -42,8 +42,8 @@ function DimensionBar({ label, value, color, bgColor }: DimensionBarProps) {
             width: isNull ? '0%' : `${pct}%`,
             background: isNull
               ? 'rgb(var(--neutral-500) / 0.3)'
-              : `linear-gradient(90deg, ${bgColor}, ${color})`,
-            boxShadow: isNull ? 'none' : `0 0 8px ${withAlpha(color, 0.33)}`,
+              : color,
+            boxShadow: 'none',
           }}
         />
       </div>

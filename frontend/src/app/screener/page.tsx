@@ -166,7 +166,7 @@ export default function ScreenerOverviewPage() {
               onClick={handleTriggerScan}
               disabled={triggering || status === "RUNNING" || !isAdmin}
               title={!isAdmin ? "Only admin (poorvanshnandwar145@gmail.com) can trigger market scans" : undefined}
-              className="flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-lg hover:shadow-brand-500/20 active:scale-98 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-brand-600 disabled:hover:to-brand-600 w-full md:w-auto"
+              className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-none active:scale-98 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-brand-600 disabled:hover:to-brand-600 w-full md:w-auto"
             >
               {!isAdmin ? (
                 <>
@@ -241,10 +241,10 @@ export default function ScreenerOverviewPage() {
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
           {/* Card 1: LaunchPad */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 hover:shadow-brand-900/10">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
             
             <div className="flex items-start justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-brand-500/5 group-hover:scale-110 transition-transform">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">
                 <Rocket size={24} className="animate-bounce" style={{ animationDuration: '3s' }} />
               </div>
               <span className="px-3 py-1 rounded-md text-[11px] font-semibold bg-brand-500/10 border border-brand-500/20 text-brand-300">
@@ -289,7 +289,7 @@ export default function ScreenerOverviewPage() {
             <div className="mt-6 flex items-center justify-end">
               <Link 
                 href="/screener/launchpad" 
-                className="w-full text-center bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md group-hover:shadow-brand-500/10 active:scale-99"
+                className="w-full text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md shadow-none active:scale-99"
               >
                 Scan LaunchPad Opportunities
               </Link>
@@ -297,10 +297,10 @@ export default function ScreenerOverviewPage() {
           </div>
 
           {/* Card 2: Alpha Zone */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 hover:shadow-brand-900/10">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
             
             <div className="flex items-start justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-brand-500/5 group-hover:scale-110 transition-transform">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">
                 <Shield size={24} />
               </div>
               <span className="px-3 py-1 rounded-md text-[11px] font-semibold bg-brand-500/10 border border-brand-500/20 text-brand-300">
@@ -345,7 +345,7 @@ export default function ScreenerOverviewPage() {
             <div className="mt-6 flex items-center justify-end">
               <Link
                 href="/screener/alpha-zone"
-                className="w-full text-center bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md group-hover:shadow-brand-500/10 active:scale-99"
+                className="w-full text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md shadow-none active:scale-99"
               >
                 Scan Alpha Zone Opportunities
               </Link>
@@ -353,10 +353,10 @@ export default function ScreenerOverviewPage() {
           </div>
 
           {/* Card 3: IPO Vintage */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 hover:shadow-brand-900/10">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
 
             <div className="flex items-start justify-between">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-brand-500/5 group-hover:scale-110 transition-transform">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">
                 <Landmark size={24} />
               </div>
               <span className="px-3 py-1 rounded-md text-[11px] font-semibold bg-brand-500/10 border border-brand-500/20 text-brand-300">
@@ -402,7 +402,7 @@ export default function ScreenerOverviewPage() {
             <div className="mt-6 flex items-center justify-end">
               <Link
                 href="/screener/ipo-vintage"
-                className="w-full text-center bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md group-hover:shadow-brand-500/10 active:scale-99"
+                className="w-full text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md shadow-none active:scale-99"
               >
                 Scan IPO Vintage Opportunities
               </Link>

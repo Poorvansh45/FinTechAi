@@ -475,7 +475,7 @@ export default function IPOVintagePage() {
             onClick={() => { setView("live"); setSortBy("days_since_trigger"); setSortKey("date"); setSortDir("asc"); setExpanded(null); }}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all ${
               view === "live"
-                ? "bg-brand-600 text-white shadow"
+                ? "bg-primary text-primary-foreground shadow"
                 : "text-neutral-400 hover:text-neutral-200"
             }`}
           >
@@ -563,7 +563,7 @@ export default function IPOVintagePage() {
           <p className="text-neutral-500 text-xs max-w-sm">
             Listings are auto-detected from price history — run a full scan to populate this scanner.
           </p>
-          <Link href="/screener" className="mt-2 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
+          <Link href="/screener" className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
             Go to Overview &amp; Run Full Scan
           </Link>
         </div>

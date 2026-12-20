@@ -350,7 +350,7 @@ function AuthPageContent() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2.5 py-2.5 rounded-md font-medium text-sm text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                    className="w-full flex items-center justify-center gap-2.5 py-2.5 rounded-md font-medium text-sm text-primary-foreground bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                   >
                     {isSubmitting ? (
                       <>

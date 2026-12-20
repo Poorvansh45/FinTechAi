@@ -62,7 +62,7 @@ export default function SavedFiltersPanel({ scanner, currentFilters, onLoad }: P
         <FolderOpen size={11} />
         <span>Presets</span>
         {presets.length > 0 && (
-          <span className="bg-brand-600 text-white text-[11px] px-1.5 py-0.5 rounded-md">{presets.length}</span>
+          <span className="bg-primary text-primary-foreground text-[11px] px-1.5 py-0.5 rounded-md">{presets.length}</span>
         )}
         {open ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
       </button>
@@ -90,7 +90,7 @@ export default function SavedFiltersPanel({ scanner, currentFilters, onLoad }: P
               <button
                 onClick={handleSave}
                 disabled={!newName.trim() || saving}
-                className="flex items-center gap-1 bg-brand-600 hover:bg-brand-700 text-white text-xs px-3 py-1.5 rounded-lg transition-all disabled:opacity-50"
+                className="flex items-center gap-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs px-3 py-1.5 rounded-lg transition-all disabled:opacity-50"
               >
                 <Save size={10} />
                 {savedMsg ? "Saved!" : "Save"}

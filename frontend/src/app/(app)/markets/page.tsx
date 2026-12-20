@@ -80,7 +80,7 @@ function SectionHeader({ title, icon: Icon, gradient = 'bg-brand-500', live }: {
       <div className={`w-0.5 h-4 rounded-full ${gradient} flex-shrink-0`} />
       <Icon className="w-3.5 h-3.5 text-neutral-400 flex-shrink-0" />
       <h2 className="text-[11px] font-bold text-neutral-400">{title}</h2>
-      <div className="flex-1 h-px bg-gradient-to-r from-foreground/[0.04] to-transparent" />
+      <div className="flex-1 h-px bg-border" />
       {live && (
         <span className="flex items-center gap-1 text-[11px] font-bold text-positive-400 flex-shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-positive-400" />Live
@@ -996,7 +996,7 @@ export default function MissionControlPage() {
         {/* Page Header */}
         <motion.div {...fadeUp(0)} className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/20 border border-brand-500/20">
+            <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-none border border-brand-500/20">
               <Target className="w-4 h-4 text-white" />
             </div>
             <div>

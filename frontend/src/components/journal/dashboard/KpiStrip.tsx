@@ -83,7 +83,7 @@ function KpiItem({ metric, loading, size = 'md' }: { metric: KpiMetric | null; l
     <div className={`kpi-card ${pad} flex flex-col group relative overflow-hidden`}>
       {/* Top accent */}
       <div className="absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: `linear-gradient(90deg, transparent, ${withAlpha(color, 0.53)}, transparent)` }} />
+        style={{ background: 'rgb(var(--border))' }} />
 
       {/* Label row */}
       <div className="flex items-center justify-between gap-2">

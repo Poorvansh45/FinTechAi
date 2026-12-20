@@ -109,7 +109,7 @@ export default function DashboardPage(){
           <h1 className="text-lg sm:text-xl font-bold">Dashboard</h1>
           <p className="text-xs text-muted-foreground">{now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
         </div>
-        <Link href="/journal" className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-bold text-white" style={{background:'rgb(var(--brand-600))',boxShadow:'none'}}>
+        <Link href="/journal" className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-sm font-bold text-primary-foreground" style={{background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))',boxShadow:'none'}}>
           <Plus className="w-4 h-4"/> New Trade
         </Link>
       </div>
@@ -141,7 +141,7 @@ export default function DashboardPage(){
             <div className="flex items-center gap-1 p-1 rounded-xl" style={{background:'rgb(var(--foreground) / 0.04)',border:'1px solid rgb(var(--foreground) / 0.06)'}}>
               {PERIODS.map(p=>(
                 <button key={p} onClick={()=>setPeriod(p)} className="px-2.5 py-1 rounded-lg text-xs font-medium transition-all"
-                  style={period===p?{background:'rgb(var(--brand-600))',color:'white'}:{color:'rgb(var(--muted-foreground))'}}>
+                  style={period===p?{background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))'}:{color:'rgb(var(--muted-foreground))'}}>
                   {p}
                 </button>
               ))}

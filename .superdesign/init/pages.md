@@ -1,0 +1,302 @@
+# Key page dependency trees
+
+All local imports traced recursively. Repeated nodes within a tree are marked; their subtree is expanded on first encounter. External packages omitted. Shared layout trees are listed separately below.
+
+## `frontend/src/app/page.tsx`
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+- frontend/src/components/ui/light-beam-button.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/landing/HeroPreview.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/landing/AnnouncementBanner.tsx
+
+## `frontend/src/app/(app)/home/page.tsx`
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+- frontend/src/components/layout/UserMenu.tsx
+  - frontend/src/context/AuthProvider.tsx (already expanded)
+  - frontend/src/hooks/use-toast.ts (already expanded)
+  - frontend/src/lib/auth/types.ts
+  - frontend/src/components/ui/dropdown-menu.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/layout/nav-config.ts
+- frontend/src/lib/utils.ts (already expanded)
+
+## `frontend/src/app/screener/page.tsx`
+- frontend/src/services/screenerService.ts
+  - frontend/src/config/env.ts
+    - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts
+      - frontend/src/config/env.ts (already expanded)
+- frontend/src/components/screener/ScanStepper.tsx
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+
+## `frontend/src/app/screener/technical/page.tsx`
+- frontend/src/services/screenerService.ts
+  - frontend/src/config/env.ts
+    - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts
+      - frontend/src/config/env.ts (already expanded)
+- frontend/src/components/watchlists/AddToWatchlistModal.tsx
+  - frontend/src/services/watchlistService.ts
+    - frontend/src/config/env.ts (already expanded)
+    - frontend/src/lib/api/authToken.ts (already expanded)
+- frontend/src/components/screener/SavedFiltersPanel.tsx
+  - frontend/src/hooks/useScreenerUtils.ts
+- frontend/src/hooks/useScreenerUtils.ts (already expanded)
+- frontend/src/app/screener/context.ts
+- frontend/src/components/screener/filters/index.ts
+  - frontend/src/components/screener/filters/RangeFilter.tsx
+    - frontend/src/components/screener/filters/DualRangeSlider.tsx
+      - frontend/src/components/screener/filters/types.ts
+    - frontend/src/components/screener/filters/types.ts (already expanded)
+  - frontend/src/components/screener/filters/DualRangeSlider.tsx (already expanded)
+  - frontend/src/components/screener/filters/FilterPanel.tsx
+    - frontend/src/components/screener/filters/types.ts (already expanded)
+  - frontend/src/components/screener/filters/types.ts (already expanded)
+  - frontend/src/components/screener/filters/presets.ts
+    - frontend/src/components/screener/filters/types.ts (already expanded)
+
+## `frontend/src/app/(app)/markets/page.tsx`
+- frontend/src/lib/utils.ts
+- frontend/src/lib/api/authToken.ts
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+
+## `frontend/src/app/(app)/portfolio/page.tsx`
+- frontend/src/lib/utils.ts
+- frontend/src/lib/api/client.ts
+  - frontend/src/config/env.ts
+    - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/auth/token-service.ts
+- frontend/src/lib/api/fastapi.ts
+  - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts
+      - frontend/src/config/env.ts (already expanded)
+
+## `frontend/src/app/(app)/journal/page.tsx`
+- frontend/src/lib/journal/storage.ts
+  - frontend/src/lib/journal/types.ts
+- frontend/src/lib/journal/types.ts (already expanded)
+- frontend/src/components/journal/add-trade/TradeTicket.tsx
+  - frontend/src/hooks/use-trade-capture.ts
+    - frontend/src/lib/journal/storage.ts (already expanded)
+    - frontend/src/lib/journal/types.ts (already expanded)
+    - frontend/src/services/trade-capture-calculations.ts
+      - frontend/src/types/trade-capture.ts
+        - frontend/src/lib/journal/types.ts (already expanded)
+    - frontend/src/types/trade-capture.ts (already expanded)
+  - frontend/src/lib/utils.ts
+  - frontend/src/services/trade-capture-calculations.ts (already expanded)
+  - frontend/src/lib/journal/types.ts (already expanded)
+  - frontend/src/types/trade-capture.ts (already expanded)
+- frontend/src/components/workspace/TradeTable.tsx
+  - frontend/src/lib/journal/types.ts (already expanded)
+- frontend/src/components/workspace/TradeInsightPanel.tsx
+  - frontend/src/lib/journal/types.ts (already expanded)
+  - frontend/src/lib/journal/insights.ts
+    - frontend/src/lib/journal/types.ts (already expanded)
+  - frontend/src/components/workspace/SectionHeader.tsx
+- frontend/src/components/workspace/LiveIndicator.tsx
+- frontend/src/components/journal/AIJournalAnalyzer.tsx
+  - frontend/src/components/ui/card.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/ui/button.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/ui/label.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/journal/types.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts
+      - frontend/src/config/env.ts
+        - frontend/src/config/env.ts (already expanded)
+- frontend/src/lib/api/journalApi.ts
+  - frontend/src/lib/journal/storage.ts (already expanded)
+  - frontend/src/lib/journal/types.ts (already expanded)
+  - frontend/src/lib/journal/behavior-analytics.ts
+    - frontend/src/lib/journal/types.ts (already expanded)
+- frontend/src/components/journal/dashboard/KpiStrip.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/EquityCurveChart.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/PerformanceCalendar.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/TradesBreakdownCard.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/LongShortCard.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/BestSetupsCard.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/TopSymbolsCard.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/AIPerformanceCenter.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/TraderScoreCard.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/ImprovementCenter.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/RecentTradesTable.tsx
+  - frontend/src/lib/api/journalApi.ts (already expanded)
+- frontend/src/components/journal/dashboard/EmptyState.tsx
+
+## `frontend/src/app/ai-copilot/page.tsx`
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+- frontend/src/lib/api/copilot.ts
+  - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts (already expanded)
+- frontend/src/lib/copilot/sessions.ts
+  - frontend/src/lib/api/copilot.ts (already expanded)
+- frontend/src/lib/copilot/types.ts
+- frontend/src/components/copilot/ChatSidebar.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/lib/api/copilot.ts (already expanded)
+  - frontend/src/lib/copilot/sessions.ts (already expanded)
+- frontend/src/components/copilot/MessageList.tsx
+  - frontend/src/lib/copilot/types.ts (already expanded)
+  - frontend/src/components/copilot/UserMessage.tsx
+  - frontend/src/components/copilot/AssistantMessage.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+    - frontend/src/lib/copilot/types.ts (already expanded)
+    - frontend/src/components/copilot/AgentBadge.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+      - frontend/src/lib/copilot/agentMeta.ts
+    - frontend/src/components/copilot/ToolBadges.tsx
+      - frontend/src/lib/copilot/agentMeta.ts (already expanded)
+    - frontend/src/components/copilot/Sources.tsx
+      - frontend/src/lib/copilot/agentMeta.ts (already expanded)
+    - frontend/src/components/copilot/FollowUps.tsx
+    - frontend/src/components/copilot/MarkdownContent.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/copilot/ThinkingStages.tsx
+- frontend/src/components/copilot/ChatInput.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/copilot/WelcomeScreen.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/copilot/SuggestedPrompts.tsx
+
+## `frontend/src/app/auth/page.tsx`
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+- frontend/src/hooks/use-toast.ts (already expanded)
+- frontend/src/lib/api/authApi.ts (already expanded)
+- frontend/src/lib/utils.ts (already expanded)
+
+## `frontend/src/app/sector-xpert/page.tsx`
+
+## `frontend/src/app/layout.tsx`
+- frontend/src/app/globals.css
+- frontend/src/app/providers.tsx
+  - frontend/src/components/theme-provider.tsx
+  - frontend/src/context/AuthProvider.tsx
+    - frontend/src/lib/api/authApi.ts
+      - frontend/src/config/env.ts
+        - frontend/src/config/env.ts (already expanded)
+    - frontend/src/lib/api/authToken.ts
+      - frontend/src/lib/api/authApi.ts (already expanded)
+    - frontend/src/hooks/use-toast.ts
+      - frontend/src/components/ui/toast.tsx
+        - frontend/src/lib/utils.ts
+  - frontend/src/components/auth/SessionGate.tsx
+    - frontend/src/context/AuthProvider.tsx (already expanded)
+  - frontend/src/components/ui/toaster.tsx
+    - frontend/src/hooks/use-toast.ts (already expanded)
+    - frontend/src/components/ui/toast.tsx (already expanded)
+  - frontend/src/components/common/OfflineBanner.tsx
+    - frontend/src/hooks/useOnlineStatus.ts
+  - frontend/src/components/layout/app-layout.tsx
+    - frontend/src/context/AuthProvider.tsx (already expanded)
+    - frontend/src/hooks/use-toast.ts (already expanded)
+    - frontend/src/lib/utils.ts (already expanded)
+    - frontend/src/components/theme-toggle.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+      - frontend/src/components/ui/dropdown-menu.tsx
+        - frontend/src/lib/utils.ts (already expanded)
+    - frontend/src/components/ui/dropdown-menu.tsx (already expanded)
+    - frontend/src/components/ui/popover.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+    - frontend/src/components/ui/sheet.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+    - frontend/src/components/layout/nav-config.ts
+    - frontend/src/components/layout/UserMenu.tsx
+      - frontend/src/context/AuthProvider.tsx (already expanded)
+      - frontend/src/hooks/use-toast.ts (already expanded)
+      - frontend/src/lib/auth/types.ts
+      - frontend/src/components/ui/dropdown-menu.tsx (already expanded)
+    - frontend/src/components/layout/MarketSelector.tsx
+      - frontend/src/lib/utils.ts (already expanded)
+      - frontend/src/components/ui/dropdown-menu.tsx (already expanded)
+
+## `frontend/src/components/layout/app-layout.tsx`
+- frontend/src/context/AuthProvider.tsx
+  - frontend/src/lib/api/authApi.ts
+    - frontend/src/config/env.ts
+      - frontend/src/config/env.ts (already expanded)
+  - frontend/src/lib/api/authToken.ts
+    - frontend/src/lib/api/authApi.ts (already expanded)
+  - frontend/src/hooks/use-toast.ts
+    - frontend/src/components/ui/toast.tsx
+      - frontend/src/lib/utils.ts
+- frontend/src/hooks/use-toast.ts (already expanded)
+- frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/theme-toggle.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/ui/dropdown-menu.tsx
+    - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/ui/dropdown-menu.tsx (already expanded)
+- frontend/src/components/ui/popover.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/ui/sheet.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+- frontend/src/components/layout/nav-config.ts
+- frontend/src/components/layout/UserMenu.tsx
+  - frontend/src/context/AuthProvider.tsx (already expanded)
+  - frontend/src/hooks/use-toast.ts (already expanded)
+  - frontend/src/lib/auth/types.ts
+  - frontend/src/components/ui/dropdown-menu.tsx (already expanded)
+- frontend/src/components/layout/MarketSelector.tsx
+  - frontend/src/lib/utils.ts (already expanded)
+  - frontend/src/components/ui/dropdown-menu.tsx (already expanded)

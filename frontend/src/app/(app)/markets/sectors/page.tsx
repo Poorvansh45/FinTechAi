@@ -59,7 +59,7 @@ function SectionHeader({ title, icon: Icon, gradient = 'bg-brand-500' }: {
       <div className={`w-0.5 h-4 rounded-full ${gradient} flex-shrink-0`} />
       <Icon className="w-3.5 h-3.5 text-neutral-400 flex-shrink-0" />
       <h2 className="text-[11px] font-bold text-neutral-400">{title}</h2>
-      <div className="flex-1 h-px bg-gradient-to-r from-foreground/[0.04] to-transparent" />
+      <div className="flex-1 h-px bg-border" />
     </div>
   );
 }
@@ -453,7 +453,7 @@ export default function SectorRotation() {
 
           {/* SIGNATURE SECTION: Hot Sector Card (Polished with Breathing Space) */}
           <motion.div {...fadeUp(0.18)}>
-            <div className="rounded-xl border border-warning-500/25 bg-gradient-to-br from-warning-500/[0.07] to-neutral-900 p-6 md:p-7 relative overflow-hidden hover:border-warning-500/40 transition-all duration-300">
+            <div className="rounded-xl border border-warning-500/25 bg-card p-6 md:p-7 relative overflow-hidden hover:border-warning-500/40 transition-all duration-300">
               {/* Ambient fire background glow */}
               
               <div className="flex items-center gap-2 text-[11px] font-bold text-warning-400 select-none mb-4">

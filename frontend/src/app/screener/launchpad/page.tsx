@@ -239,7 +239,7 @@ export default function LaunchPadPage() {
             <button
               onClick={runScan}
               disabled={loading}
-              className="h-9 w-full rounded-lg bg-brand-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-60 sm:w-auto"
+              className="h-9 w-full rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
             >
               {loading ? "Scanning Universe…" : "Re-Run Scanner"}
             </button>
@@ -366,7 +366,7 @@ export default function LaunchPadPage() {
           </p>
           <Link
             href="/screener"
-            className="mt-2 inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
+            className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
           >
             Go to Overview &amp; Run Full Scan
           </Link>

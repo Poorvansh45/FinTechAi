@@ -28,8 +28,8 @@ export function GridCard({
 				</div>
 				<div
 					className={cn(
-						'absolute -inset-[10%] opacity-0 blur-[50px] transition-opacity duration-150 group-hover:opacity-10',
-						'bg-[conic-gradient(#F35066_0deg,#F35066_117deg,#9071F9_180deg,#5182FC_240deg,#F35066_360deg)]',
+						'absolute -inset-[10%] opacity-0 transition-opacity duration-150 group-hover:opacity-10',
+						'bg-brand-500',
 					)}
 				/>
 			</div>

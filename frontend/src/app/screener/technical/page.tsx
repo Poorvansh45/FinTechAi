@@ -249,7 +249,7 @@ export default function ScreenerPage() {
           <div className="flex items-center gap-2">
             <h2 className="font-semibold text-sm text-foreground">Filter Conditions</h2>
             {activeCount > 0 && (
-              <span className="bg-brand-600 text-white text-xs px-2 py-0.5 rounded-md">{activeCount} active</span>
+              <span className="bg-primary text-primary-foreground text-xs px-2 py-0.5 rounded-md">{activeCount} active</span>
             )}
           </div>
           <button type="button" onClick={handleClear} className="text-xs text-neutral-500 hover:text-foreground transition-colors">
@@ -309,7 +309,7 @@ export default function ScreenerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 sm:px-8 py-2 rounded-xl transition-all disabled:opacity-50 text-sm flex items-center justify-center gap-2"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 sm:px-8 py-2 rounded-xl transition-all disabled:opacity-50 text-sm flex items-center justify-center gap-2"
           >
             {loading
               ? <><span className="w-3.5 h-3.5 border-2 border-foreground/30 border-t-foreground rounded-full animate-spin" />Scanning…</>
@@ -452,7 +452,7 @@ export default function ScreenerPage() {
                 else                             p = page - 2 + i;
                 return (
                   <button key={p} onClick={() => setPage(p)}
-                    className={`w-7 h-7 sm:w-8 sm:h-8 text-xs rounded-lg ${p === page ? "bg-brand-600 text-white" : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700"}`}>
+                    className={`w-7 h-7 sm:w-8 sm:h-8 text-xs rounded-lg ${p === page ? "bg-primary text-primary-foreground" : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700"}`}>
                     {p}
                   </button>
                 );

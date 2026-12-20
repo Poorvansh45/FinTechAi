@@ -78,7 +78,7 @@ function SectionHeader({ title, icon: Icon, gradient = 'bg-brand-500', live }: {
       <div className={`w-0.5 h-4 rounded-full ${gradient} flex-shrink-0`} />
       <Icon className="w-3.5 h-3.5 text-neutral-400 flex-shrink-0" />
       <h2 className="text-[11px] font-bold text-neutral-400">{title}</h2>
-      <div className="flex-1 h-px bg-gradient-to-r from-foreground/[0.04] to-transparent" />
+      <div className="flex-1 h-px bg-border" />
       {live && (
         <span className="flex items-center gap-1 text-[11px] font-bold text-positive-400 flex-shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-positive-400" />Live
@@ -505,7 +505,7 @@ export default function MacroIntel() {
                             <polygon
                               points={`${x},${y - 6} ${x - 5.5},${y + 4} ${x + 5.5},${y + 4}`}
                               fill={color}
-                              stroke="#000"
+                              stroke="rgb(var(--background))"
                               strokeWidth="1"
                               filter={node.risk === 'high' ? 'url(#glow-red)' : node.risk === 'elevated' ? 'url(#glow-orange)' : undefined}
                             />
@@ -516,13 +516,13 @@ export default function MacroIntel() {
                               width={9}
                               height={9}
                               fill={color}
-                              stroke="#000"
+                              stroke="rgb(var(--background))"
                               strokeWidth="1"
                               filter={node.risk === 'high' ? 'url(#glow-red)' : node.risk === 'elevated' ? 'url(#glow-orange)' : undefined}
                             />
                           ) : node.shape === 'nuclear' ? (
                             <g>
-                              <circle cx={x} cy={y} r="4.5" fill={color} stroke="#000" strokeWidth="0.75" />
+                              <circle cx={x} cy={y} r="4.5" fill={color} stroke="rgb(var(--background))" strokeWidth="0.75" />
                               <line x1={x - 6.5} y1={y} x2={x + 6.5} y2={y} stroke={color} strokeWidth="1.2" />
                               <line x1={x} y1={y - 6.5} x2={x} y2={y + 6.5} stroke={color} strokeWidth="1.2" />
                             </g>
@@ -532,7 +532,7 @@ export default function MacroIntel() {
                               cy={y}
                               r={isSelected ? 5.5 : 4.5}
                               fill={color}
-                              stroke="#000"
+                              stroke="rgb(var(--background))"
                               strokeWidth="1"
                               filter={node.risk === 'high' ? 'url(#glow-red)' : node.risk === 'elevated' ? 'url(#glow-orange)' : undefined}
                             />
@@ -1160,7 +1160,7 @@ export default function MacroIntel() {
           SECTION 9: AI STRATEGIC OUTLOOK (Large bottom card)
           ─────────────────────────────────────────────────────────────────────── */}
       <motion.div {...fadeUp(0.45)}>
-        <GlassCard hover={false} className="border-brand-500/15 bg-gradient-to-br from-brand-500/[0.03] to-brand-500/[0.02]">
+        <GlassCard hover={false} className="border-brand-500/15 bg-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Left summary details (col-span-4) */}

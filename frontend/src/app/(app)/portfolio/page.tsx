@@ -240,8 +240,8 @@ function DashboardPanel({
     title: string; eyebrow?: string; children: ReactNode; className?: string; icon?: ElementType;
 }) {
     return (
-        <div className={`relative overflow-hidden rounded-xl border shadow-xl backdrop-blur border-foreground/[0.07] bg-neutral-950/75 shadow-black/30 ${className}`}>
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/45 to-transparent" />
+        <div className={`relative overflow-hidden rounded-xl border border-border bg-card ${className}`}>
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-border" />
             <div className="relative z-10 p-4 md:p-5">
                 <div className="mb-4 flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -357,10 +357,10 @@ function LandingScreen({ onAnalyze, onBuild }: { onAnalyze: () => void; onBuild:
                 <motion.button custom={0} variants={cardVariants} initial="hidden" animate="visible"
                     onClick={onAnalyze}
                     className="group relative text-left p-8 rounded-xl border border-foreground/[0.06] overflow-hidden transition-all duration-300 cursor-pointer"
-                    style={{ background: 'linear-gradient(135deg, rgb(var(--card) / 0.8) 0%, rgb(var(--brand-950) / 0.6) 100%)', backdropFilter: 'blur(20px)' }}
+                    style={{ background: 'rgb(var(--card))' }}
                     whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.99 }}>
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                        style={{ background: 'radial-gradient(ellipse at top left, rgb(var(--brand-500) / 0.12) 0%, transparent 60%)' }} />
+                        style={{ background: 'transparent' }} />
                     <div className="relative z-10">
                         <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110"
                             style={{ background: 'rgb(var(--brand-600))', border: '1px solid rgb(var(--brand-500) / 0.3)' }}>
@@ -386,7 +386,7 @@ function LandingScreen({ onAnalyze, onBuild }: { onAnalyze: () => void; onBuild:
                 <motion.button custom={1} variants={cardVariants} initial="hidden" animate="visible"
                     onClick={onBuild}
                     className="group relative text-left p-8 rounded-xl border border-foreground/[0.06] overflow-hidden transition-all duration-300 cursor-pointer"
-                    style={{ background: 'linear-gradient(135deg, rgb(var(--card) / 0.8) 0%, rgb(var(--positive-950) / 0.4) 100%)', backdropFilter: 'blur(20px)' }}
+                    style={{ background: 'rgb(var(--card))' }}
                     whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.99 }}>
                     <div className="relative z-10">
                         <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
@@ -669,8 +669,8 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                     </div>
 
                     <motion.button onClick={runAnalysis} disabled={!isValid || loading}
-                        className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${isValid && !loading ? 'text-white shadow-lg shadow-brand-500/25' : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'}`}
-                        style={isValid && !loading ? { background: 'rgb(var(--brand-600))' } : {}}
+                        className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${isValid && !loading ? 'text-primary-foreground shadow-lg shadow-none' : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'}`}
+                        style={isValid && !loading ? { background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' } : {}}
                         whileHover={isValid && !loading ? { scale: 1.03 } : {}} whileTap={isValid && !loading ? { scale: 0.97 } : {}}>
                         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
                         {loading ? 'Analyzing…' : analysis ? 'Sync Portfolio' : 'Run Analysis'}
@@ -756,7 +756,7 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                         className="relative overflow-hidden rounded-xl border border-foreground/[0.06] p-4 group"
                         style={{ background: 'rgb(var(--card) / 0.75)', backdropFilter: 'blur(20px)' }}>
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity"
-                            style={{ background: `linear-gradient(90deg, transparent, ${card.color}, transparent)` }} />
+                            style={{ background: 'rgb(var(--border))' }} />
                         <div className="flex items-start justify-between mb-2">
                             <span className="text-[11px] font-bold text-neutral-500">{card.label}</span>
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
@@ -865,7 +865,7 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                                                     </div>
                                                     <div className="relative h-1 rounded-full bg-foreground/[0.05] overflow-hidden">
                                                         <div className="h-full rounded-full transition-all duration-200"
-                                                            style={{ width: `${stock.allocation}%`, background: `linear-gradient(90deg, ${withAlpha(color, 0.56)}, ${color})` }} />
+                                                            style={{ width: `${stock.allocation}%`, background: color }} />
                                                         <input type="range" min={1} max={80} value={stock.allocation}
                                                             onChange={e => updateAllocation(stock.ticker, parseInt(e.target.value))}
                                                             className="absolute inset-0 w-full opacity-0 cursor-pointer" />
@@ -1021,7 +1021,7 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                                 </div>
                                 <div className="flex items-center gap-1 text-[11px]">
                                     {['1D', '1W', '1M', '3M', '6M', '1Y', 'All'].map(r => (
-                                        <span key={r} className={`px-2 py-1 rounded-lg font-bold ${r === 'All' ? 'bg-brand-600 text-white' : 'text-neutral-500 hover:text-neutral-300 cursor-pointer'}`}>
+                                        <span key={r} className={`px-2 py-1 rounded-lg font-bold ${r === 'All' ? 'bg-primary text-primary-foreground' : 'text-neutral-500 hover:text-neutral-300 cursor-pointer'}`}>
                                             {r}
                                         </span>
                                     ))}
@@ -1335,8 +1335,8 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                                         <div className="flex items-center gap-1 mb-3 text-[11px]">
                                             <span className="text-positive-400 font-bold">▲ Potential Improvement</span>
                                         </div>
-                                        <button className="w-full py-2 rounded-xl text-[11px] font-bold text-white"
-                                            style={{ background: 'rgb(var(--brand-600))' }}>
+                                        <button className="w-full py-2 rounded-xl text-[11px] font-bold text-primary-foreground"
+                                            style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' }}>
                                             View Rebalance Plan
                                         </button>
                                     </>
@@ -1522,8 +1522,8 @@ function PortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => void; onR
                             {totalAllocation === 100 && (
                                 <motion.button onClick={runAnalysis}
                                     whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                                    className="px-6 py-2.5 rounded-xl text-sm font-bold text-white"
-                                    style={{ background: 'rgb(var(--brand-600))' }}>
+                                    className="px-6 py-2.5 rounded-xl text-sm font-bold text-primary-foreground"
+                                    style={{ background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' }}>
                                     <Zap className="w-4 h-4 inline mr-1.5" /> Run Analysis Now
                                 </motion.button>
                             )}
@@ -1911,8 +1911,8 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                     </button>
                     <motion.button onClick={runAnalysis} disabled={!holdings.length}
                         whileHover={holdings.length ? { scale: 1.02 } : {}} whileTap={holdings.length ? { scale: 0.98 } : {}}
-                        className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-500/25 transition disabled:cursor-not-allowed disabled:text-neutral-500 disabled:bg-neutral-800"
-                        style={holdings.length ? { background: 'rgb(var(--brand-600))' } : {}}>
+                        className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-primary-foreground shadow-lg shadow-none transition disabled:cursor-not-allowed disabled:text-neutral-500 disabled:bg-neutral-800"
+                        style={holdings.length ? { background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' } : {}}>
                         <Zap className="h-4 w-4" /> Run AI Analysis
                     </motion.button>
                 </div>
@@ -2002,7 +2002,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                                                 <button type="button" key={stock.ticker} onMouseEnter={() => setActiveStockIndex(index)} onMouseDown={() => selectStock(stock)}
                                                     className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left outline-none transition-all ${active ? 'text-foreground ring-1 ring-brand-400/30 bg-brand-500/16' : 'hover:bg-foreground/[0.055]'}`}>
                                                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold shadow-inner"
-                                                        style={{ background: `${withAlpha(color, 0.09)}`, color: active ? '#fff' : color, border: `1px solid ${withAlpha(color, 0.27)}` }}>
+                                                        style={{ background: `${withAlpha(color, 0.09)}`, color: active ? 'rgb(var(--foreground))' : color, border: `1px solid ${withAlpha(color, 0.27)}` }}>
                                                         {stock.ticker.slice(0, 3)}
                                                     </span>
                                                     <span className="min-w-0 flex-1">
@@ -2010,7 +2010,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                                                         <span className={`block truncate text-[11px] font-semibold ${active ? 'text-neutral-300' : 'text-neutral-500'}`}>{highlightedMatch(stock.name, query)}</span>
                                                     </span>
                                                     <span className="rounded-md border px-2 py-1 text-[11px] font-bold"
-                                                        style={{ background: `${withAlpha(color, 0.09)}`, color: active ? '#fff' : color, borderColor: `${withAlpha(color, 0.21)}` }}>
+                                                        style={{ background: `${withAlpha(color, 0.09)}`, color: active ? 'rgb(var(--foreground))' : color, borderColor: `${withAlpha(color, 0.21)}` }}>
                                                         {stock.sector}
                                                     </span>
                                                 </button>
@@ -2097,7 +2097,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                                                                     <button key={item.sector} type="button" onMouseEnter={() => setActiveSectorIndex(flatIdx)} onMouseDown={() => chooseSector(item.sector)}
                                                                         className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all ${active ? 'border-brand-400/35 text-foreground bg-brand-500/16' : 'border-transparent hover:border-neutral-700 hover:bg-foreground/[0.05]'}`}>
                                                                         <span className="flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-bold"
-                                                                            style={{ background: `${withAlpha(item.color, 0.09)}`, color: active ? '#fff' : item.color, border: `1px solid ${withAlpha(item.color, 0.21)}` }}>
+                                                                            style={{ background: `${withAlpha(item.color, 0.09)}`, color: active ? 'rgb(var(--foreground))' : item.color, border: `1px solid ${withAlpha(item.color, 0.21)}` }}>
                                                                             {item.icon}
                                                                         </span>
                                                                         <span className={`text-xs font-bold ${active ? 'text-foreground' : 'text-neutral-100'}`}>{item.sector}</span>
@@ -2135,7 +2135,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                                         <motion.div key={h.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }}
                                             className="group relative overflow-hidden rounded-xl border p-3 shadow-sm transition hover:shadow-xl border-foreground/[0.06] bg-foreground/[0.03] hover:border-brand-500/30">
                                             <div className="absolute inset-x-0 top-0 h-px opacity-0 transition group-hover:opacity-100"
-                                                style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }} />
+                                                style={{ background: 'rgb(var(--border))' }} />
                                             <div className="flex items-start gap-3">
                                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold"
                                                     style={{ background: `${withAlpha(color, 0.09)}`, color, border: `1px solid ${withAlpha(color, 0.21)}` }}>
@@ -2174,7 +2174,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                                                     <span>Allocation</span><span>{h.allocation.toFixed(1)}%</span>
                                                 </div>
                                                 <div className="h-1.5 overflow-hidden rounded-full bg-foreground/[0.06]">
-                                                    <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${withAlpha(color, 0.53)}, ${color})` }}
+                                                    <motion.div className="h-full rounded-full" style={{ background: color }}
                                                         initial={{ width: 0 }} animate={{ width: `${h.allocation}%` }} />
                                                 </div>
                                             </div>
@@ -2200,7 +2200,7 @@ function ManualPortfolioBuilderScreen({ onBack, onRestart }: { onBack: () => voi
                             <motion.div key={item.label} custom={index} variants={cardVariants} initial="hidden" animate="visible"
                                 className="group relative overflow-hidden rounded-xl border p-4 shadow-lg transition border-foreground/[0.07] bg-neutral-950/75 shadow-black/30">
                                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition group-hover:opacity-100"
-                                    style={{ background: `linear-gradient(90deg, transparent, ${item.color}, transparent)` }} />
+                                    style={{ background: 'rgb(var(--border))' }} />
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="min-w-0">
                                         <div className="text-[11px] font-bold text-neutral-500">{item.label}</div>
@@ -2706,8 +2706,8 @@ function OnboardingScreen({ onBack, onComplete }: { onBack: () => void; onComple
                 </button>
                 <motion.button onClick={handleNext} disabled={!canNext}
                     whileHover={canNext ? { scale: 1.03 } : {}} whileTap={canNext ? { scale: 0.97 } : {}}
-                    className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${canNext ? 'text-white' : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'}`}
-                    style={canNext ? { background: 'rgb(var(--brand-600))' } : {}}>
+                    className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all ${canNext ? 'text-primary-foreground' : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'}`}
+                    style={canNext ? { background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))' } : {}}>
                     {isMonthlyStep ? <><Sparkles className="w-4 h-4" /> Build My Portfolio</> : <>Continue <ArrowRight className="w-4 h-4" /></>}
                 </motion.button>
             </div>
@@ -2791,7 +2791,7 @@ function AIBuildingScreen({ answers, onDone }: { answers: OnboardingAnswers; onD
 
                 <div className="w-64 h-1.5 rounded-full bg-foreground/[0.06] overflow-hidden">
                     <motion.div className="h-full rounded-full"
-                        style={{ background: 'linear-gradient(90deg, rgb(var(--brand-600)), rgb(var(--brand-600)), rgb(var(--brand-500)))' }}
+                        style={{ background: 'rgb(var(--brand-400))' }}
                         animate={{ width: `${Math.min(progress, 100)}%` }} transition={{ duration: 0.3 }} />
                 </div>
                 <div className="text-[11px] text-neutral-500 mt-2">{Math.min(Math.round(progress), 100)}% complete</div>

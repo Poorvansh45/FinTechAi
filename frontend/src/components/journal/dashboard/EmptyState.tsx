@@ -37,9 +37,9 @@ export function EmptyState({ onAddTrade }: Props) {
       {/* CTA */}
       <button
         onClick={onAddTrade}
-        className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white transition-all active:scale-95 mb-10"
+        className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-primary-foreground transition-all active:scale-95 mb-10"
         style={{
-          background: 'rgb(var(--brand-600))',
+          background: 'rgb(var(--primary))', color: 'rgb(var(--primary-foreground))',
           boxShadow: 'none',
         }}
       >

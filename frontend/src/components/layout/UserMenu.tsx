@@ -28,7 +28,7 @@ export function ProfileAvatar({ name, size = 28 }: { name: string; size?: number
     <span
       aria-hidden
       style={{ width: size, height: size }}
-      className="inline-flex flex-shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white"
+      className="inline-flex flex-shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
     >
       {profileInitial(name)}
     </span>
@@ -45,7 +45,7 @@ export function UserMenu() {
     return (
       <Link
         href="/auth?mode=signin"
-        className="inline-flex h-9 items-center rounded-lg bg-brand-600 px-3.5 text-body font-medium text-white transition-colors hover:bg-brand-500"
+        className="inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-body font-medium text-primary-foreground transition-colors hover:bg-primary/90"
       >
         Sign in
       </Link>
