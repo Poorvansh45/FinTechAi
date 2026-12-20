@@ -184,3 +184,28 @@ def is_hot_pick(df) -> bool:
         return False  # too little history for a meaningful EMA40
     ema = close.ewm(span=HOT_PICK_EMA_SPAN, adjust=False).mean()
     return bool(close.iloc[-1] > ema.iloc[-1])
+
+
+# (symbol, scanned price) -> verdict. A new scan changes the price, so the entry
+# is recomputed; filter changes on the page are then served without any loading.
+_HOT_PICK_MEMO: dict[tuple, bool] = {}
+
+
+def hot_pick_flags(rows: list[dict]) -> dict[str, bool]:
+    """Hot Pick verdict for each shortlisted row, loading only those symbols."""
+    from services.ohlc_downloader import _use_mongo, load_stock_dataframe
+
+    keys = {r["symbol"]: (r["symbol"], r.get("ltp")) for r in rows if r.get("symbol")}
+    missing = [sym for sym, key in keys.items() if key not in _HOT_PICK_MEMO]
+    if missing:
+        if _use_mongo():
+            # One query for exactly these symbols. Per-symbol loads would each
+            # read ahead 50 neighbours, far too slow for a web request.
+            from services.ohlcv_store import get_many
+
+            frames = get_many(missing)
+        else:
+            frames = {sym: load_stock_dataframe(sym) for sym in missing}
+        for sym in missing:
+            _HOT_PICK_MEMO[keys[sym]] = is_hot_pick(frames.get(sym))
+    return {sym: _HOT_PICK_MEMO[key] for sym, key in keys.items()}

@@ -638,18 +638,15 @@ async def get_alpha_zone(
 
     # "Hot Pick" flag (previous close above EMA40), computed per request from the
     # price history — the cached scan rows are not modified.
-    from engines.strategies.alpha_zone import is_hot_pick
-    from services.ohlc_downloader import load_stock_dataframe
+    from engines.strategies.alpha_zone import hot_pick_flags
 
-    def _flag_hot_picks() -> None:
-        for d in out:
-            try:
-                d["hot_pick"] = is_hot_pick(load_stock_dataframe(d.get("symbol", "")))
-            except Exception as e:
-                log.debug(f"[alpha-zone] hot_pick check failed for {d.get('symbol')}: {e}")
-                d["hot_pick"] = False
-
-    await asyncio.to_thread(_flag_hot_picks)  # price loads are blocking I/O
+    try:
+        flags = await asyncio.to_thread(hot_pick_flags, out)  # blocking I/O
+    except Exception as e:  # the badge must never break the list itself
+        log.warning(f"[alpha-zone] hot_pick check failed: {e}")
+        flags = {}
+    for d in out:
+        d["hot_pick"] = flags.get(d.get("symbol"), False)
     if freshness == "hot_pick":
         out = [d for d in out if d["hot_pick"]]
 
