@@ -349,7 +349,7 @@ function LandingScreen({ onAnalyze, onBuild }: { onAnalyze: () => void; onBuild:
                 </h1>
                 <p className="text-neutral-400 text-base max-w-lg mx-auto leading-relaxed">
                     Whether you already have investments or you&apos;re starting from scratch,
-                    Nivro helps you build, analyze and improve your portfolio.
+                    scanXlab helps you build, analyze and improve your portfolio.
                 </p>
             </motion.div>
 

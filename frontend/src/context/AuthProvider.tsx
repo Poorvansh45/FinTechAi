@@ -19,6 +19,7 @@ import {
 } from '@/lib/api/authApi';
 import { setCachedAuthToken } from '@/lib/api/authToken';
 import { useToast } from '@/hooks/use-toast';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -55,11 +56,8 @@ function AuthLoadingScreen() {
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background select-none"
     >
       <div className="flex flex-col items-center">
-        <div className="h-[64px] w-[64px] overflow-hidden rounded-xl ring-1 ring-foreground/10">
-          <img src="/logo.png" alt="" className="h-full w-full object-contain" />
-        </div>
-
-        <h1 className="mt-5 text-title font-semibold tracking-tight text-foreground">Nivro</h1>
+        <h1 className="sr-only">scanXlab</h1>
+        <BrandLogo variant="lockup" className="h-10" priority />
         <p className="mt-1 text-caption text-neutral-400">A setup is not a decision.</p>
 
         <p className="mt-8 text-label text-neutral-300">Preparing your workspace</p>

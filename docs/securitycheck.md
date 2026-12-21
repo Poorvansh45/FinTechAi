@@ -1,4 +1,4 @@
-# Security Check — Nivro vs. "5 Security Checks Before You Launch Your App"
+# Security Check — scanXlab vs. "5 Security Checks Before You Launch Your App"
 
 **Audit date:** 2026-08-08
 **Codebase audited:** branch `akarsh-feature` @ `5b7f6d3`, working tree clean
@@ -568,7 +568,7 @@ Security documentation that is wrong is worse than absent: it produces false con
 
 ### Prompt 4 — Deep Security Audit for Complex Logic *(based on Trail of Bits Skills)*
 
-> The PDF asks you to declare your app's profile. Accurate declaration for Nivro: **custom email/password auth + complex server logic. No payments, no smart contracts.**
+> The PDF asks you to declare your app's profile. Accurate declaration for scanXlab: **custom email/password auth + complex server logic. No payments, no smart contracts.**
 
 #### Authentication & Authorization
 

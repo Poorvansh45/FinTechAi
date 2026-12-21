@@ -15,7 +15,7 @@ IBM Plex Sans body and IBM Plex Mono figures (next/font). Title 24px/32px; body 
 import type {Config} from 'tailwindcss';
 
 /**
- * Nivro design tokens
+ * scanXlab design tokens
  * ───────────────────
  * Every colour below resolves to a CSS variable defined in `src/app/globals.css`
  * (`:root` = light, `.dark` = dark), so one class — `bg-neutral-900`,
@@ -256,7 +256,7 @@ export default {
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   NIVRO DESIGN TOKENS
+   SCANXLAB DESIGN TOKENS
    ───────────────────────────────────────────────────────────────────────────
    Colours are stored as space-separated RGB channels so Tailwind can apply
    opacity modifiers (`bg-brand-500/10`, `border-border/60`). Two themes:
@@ -907,7 +907,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ||
     'http://localhost:9002'
   ),
-  title: 'Nivro — Trading research workspace',
+  title: 'scanXlab — Trading research workspace',
   description:
     'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
   icons: {
@@ -916,14 +916,14 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Trading research workspace',
     description:
       'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
     images: ['/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Trading research workspace',
     description:
       'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
     images: ['/logo.png'],

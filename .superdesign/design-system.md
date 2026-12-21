@@ -8,4 +8,4 @@ IBM Plex Sans body and IBM Plex Mono figures (next/font). Title 24px/32px; body 
 
 
 ## Reference adaptation
-The selected Equity Editorial Launch draft informs composition and typography hierarchy, not product claims. Preserve Nivro branding and approved steel-blue colours. Any display serif must be scoped to the landing page; application UI remains IBM Plex.
+The selected Equity Editorial Launch draft informs composition and typography hierarchy, not product claims. Preserve scanXlab branding and approved steel-blue colours. Any display serif must be scoped to the landing page; application UI remains IBM Plex.

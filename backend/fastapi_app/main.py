@@ -28,7 +28,7 @@ log = logging.getLogger("finai_edge")
 # ── Lifespan ──────────────────────────────────────────────────────────────────
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    log.info("Starting Nivro FastAPI v2…")
+    log.info("Starting scanXlab FastAPI v2…")
     log.info(f"  Environment: {settings.environment}")
     log.info(
         f"  Groww API:   {'✓' if settings.groww_available else '✗ (using yfinance)'}"
@@ -123,7 +123,7 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             log.warning(f"  Local OHLC:  ✗ {e}")
 
-    log.info("  Nivro ready 🚀  http://localhost:8000/docs")
+    log.info("  scanXlab ready 🚀  http://localhost:8000/docs")
 
     yield
 
@@ -142,7 +142,7 @@ async def lifespan(app: FastAPI):
 
 # ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="Nivro — Portfolio Intelligence API",
+    title="scanXlab — Portfolio Intelligence API",
     description=(
         "AI-powered portfolio analytics, scanner pipelines, SMC, FVG, Momentum, Watchlists.\n\n"
         "- `/api/v2/portfolio`  — Holdings analysis, MPT, health\n"

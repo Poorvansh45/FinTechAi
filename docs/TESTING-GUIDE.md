@@ -1,4 +1,4 @@
-# Nivro — Manual Testing Guide
+# scanXlab — Manual Testing Guide
 
 For you to verify the backend cleanup done in this session (ruff lint pass, dead-code
 removal) and to have a repeatable checklist for future changes. Everything here uses

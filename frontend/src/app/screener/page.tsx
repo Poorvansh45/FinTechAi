@@ -366,11 +366,11 @@ export default function ScreenerOverviewPage() {
 
             <div className="mt-6 space-y-2">
               <h3 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                IPO Vintage
+                Vintage
               </h3>
               <p className="text-sm text-neutral-400">
-                Watches recently-listed IPOs for the first close above their own listing-day close, then
-                tracks a fixed calendar of time-based exits — no price target, no ML.
+                Tracks recently listed IPOs for a close above their listing-day close, with fixed
+                time-based exits.
               </p>
             </div>
 
@@ -404,7 +404,7 @@ export default function ScreenerOverviewPage() {
                 href="/screener/ipo-vintage"
                 className="w-full text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-6 py-3.5 rounded-xl transition-all shadow-md shadow-none active:scale-99"
               >
-                Scan IPO Vintage Opportunities
+                Scan Vintage Opportunities
               </Link>
             </div>
           </div>

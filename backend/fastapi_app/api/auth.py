@@ -13,7 +13,7 @@ service already used to *verify* tokens (utils/auth.py) — existing sessions
 issued while Express was still live keep working unchanged.
 
 Accounts are still provisioned by backend/scripts/seedUsers.js — this router
-only ever reads/updates the users collection, never creates accounts. Nivro
+only ever reads/updates the users collection, never creates accounts. scanXlab
 is a closed private beta; there is deliberately no /register route here
 either.
 """
@@ -152,7 +152,7 @@ class UsernameBody(BaseModel):
 
 
 # ── Routes ────────────────────────────────────────────────────────────────────
-# No /register: Nivro is a closed private beta — accounts are seeded via
+# No /register: scanXlab is a closed private beta — accounts are seeded via
 # backend/scripts/seedUsers.js, never self-registered.
 
 
@@ -178,7 +178,7 @@ async def login(body: LoginBody, request: Request, response: Response):
         _record_login_failure(ip)
         raise HTTPException(
             status_code=403,
-            detail="This account is not active. Nivro is currently invite-only.",
+            detail="This account is not active. scanXlab is currently invite-only.",
         )
 
     token = _issue_jwt(str(doc["_id"]))

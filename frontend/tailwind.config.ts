@@ -1,7 +1,7 @@
 import type {Config} from 'tailwindcss';
 
 /**
- * Nivro design tokens
+ * scanXlab design tokens
  * ───────────────────
  * Every colour below resolves to a CSS variable defined in `src/app/globals.css`
  * (`:root` = light, `.dark` = dark), so one class — `bg-neutral-900`,

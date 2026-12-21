@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
+import { IntroSplash } from '@/components/brand/IntroSplash';
 import { Providers } from './providers';
 
 // IBM Plex: a grotesque UI face with a technical, "financial document" feel,
@@ -25,26 +26,26 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ||
     'http://localhost:9002'
   ),
-  title: 'Nivro — Trading research workspace',
+  title: 'scanXlab — Stock market research & technical analysis',
   description:
-    'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
+    'scanXlab is a stock market research platform: scan and screen markets, run technical analysis, and review portfolio risk in one structured workspace.',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Stock market research & technical analysis',
     description:
-      'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
-    images: ['/logo.png'],
+      'scanXlab is a stock market research platform: scan and screen markets, run technical analysis, and review portfolio risk in one structured workspace.',
+    images: ['/og-image.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Stock market research & technical analysis',
     description:
-      'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
-    images: ['/logo.png'],
+      'scanXlab is a stock market research platform: scan and screen markets, run technical analysis, and review portfolio risk in one structured workspace.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -63,7 +64,12 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Flags returning sessions so the intro never flashes (see IntroSplash). */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('scanxlab-intro-seen'))document.documentElement.setAttribute('data-intro-seen','1')}catch(e){}" }} />
+      </head>
       <body className="font-sans antialiased">
+        <IntroSplash />
         <Providers>{children}</Providers>
       </body>
     </html>

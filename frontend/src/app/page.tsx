@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthProvider";
 import { LightBeamButton } from "@/components/ui/light-beam-button";
 import { HeroPreview } from "@/components/landing/HeroPreview";
 import { AnnouncementBanner } from "@/components/landing/AnnouncementBanner";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
   ArrowRight, Sparkles, CheckCircle2,
   Globe, Briefcase, ScanLine, ChevronRight, BookOpen,
@@ -94,7 +95,7 @@ export default function HomePage() {
       <motion.section
         animate={{ opacity: isExiting ? 0 : 1 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pt-10"
+        className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10"
       >
         <div className="max-w-xl space-y-6 lg:max-w-none">
           <p className="font-mono text-label uppercase tracking-wide text-neutral-400">
@@ -102,9 +103,9 @@ export default function HomePage() {
           </p>
 
           <h1 className="text-display text-foreground">
-            Find the setup.
+            Scan the market.
             <br />
-            Examine the <span className="text-neutral-400">context.</span>
+            Examine the <span className="text-neutral-400">setup.</span>
           </h1>
 
           <p className="max-w-lg text-body leading-relaxed text-neutral-300 sm:text-lg">
@@ -138,6 +139,19 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+
+          <dl className="grid grid-cols-3 gap-4 border-t border-neutral-800 pt-6">
+            {[
+              ["2,400+", "NSE stocks in the scan universe"],
+              ["Daily", "End-of-day scan after market close"],
+              ["Rule-based", "Setups you can verify, not black-box signals"],
+            ].map(([value, label]) => (
+              <div key={value} className="space-y-1">
+                <dt className="text-subheading font-semibold text-foreground">{value}</dt>
+                <dd className="text-caption leading-snug text-neutral-400">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <HeroPreview />
@@ -182,7 +196,7 @@ export default function HomePage() {
         <div className="max-w-2xl space-y-2">
           <h2 className="text-title text-foreground">Finding a setup is where research starts</h2>
           <p className="text-body text-neutral-400">
-            Nivro is built around checking an idea before acting on it.
+            scanXlab is built around checking an idea before acting on it.
           </p>
         </div>
 
@@ -343,7 +357,7 @@ export default function HomePage() {
       <footer className="border-t border-neutral-800 pb-2 pt-10 text-sm text-neutral-400">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-            <span className="font-semibold text-foreground">Nivro</span>
+            <BrandLogo variant="lockup" className="h-6" />
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link href="#product" className="transition-colors hover:text-foreground">Product</Link>
               <Link href="#platform" className="transition-colors hover:text-foreground">Platform</Link>
@@ -352,10 +366,10 @@ export default function HomePage() {
           </div>
           <p className="text-caption leading-normal text-neutral-400">
             Risk warning: trading financial instruments involves substantial risk of loss and is not
-            suitable for every investor. Nivro provides research tools and AI-assisted analysis. Nothing
+            suitable for every investor. scanXlab provides research tools and AI-assisted analysis. Nothing
             here is investment advice, and a scanner result is a candidate to investigate, not a signal.
           </p>
-          <p className="text-caption text-neutral-500">&copy; {new Date().getFullYear()} Nivro. All rights reserved.</p>
+          <p className="text-caption text-neutral-500">&copy; {new Date().getFullYear()} scanXlab. All rights reserved.</p>
         </div>
       </footer>
 

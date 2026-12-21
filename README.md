@@ -1,4 +1,4 @@
-# Nivro
+# scanXlab
 
 **AI-Powered Financial Intelligence Platform**
 
@@ -8,7 +8,7 @@ A full-stack investment analytics platform for Indian equity markets — portfol
 
 ## 1. Overview
 
-Nivro helps retail investors and active traders analyze portfolios, screen the market, and journal trades, with AI-assisted insights layered on top of quantitative analytics.
+scanXlab helps retail investors and active traders analyze portfolios, screen the market, and journal trades, with AI-assisted insights layered on top of quantitative analytics.
 
 - **Portfolio analytics** — holdings P&L, sector exposure, risk metrics (Sharpe, Sortino, VaR, drawdown), health scoring, and rebalance suggestions computed with Modern Portfolio Theory.
 - **Market screeners** — Technical, Smart Money Concepts, Volume Surge, Fair Value Gap/LaunchPad, IPO Vintage, and the proprietary Alpha Zone, over the full ~2,200-symbol NSE universe, computed by a staged scan pipeline and refreshed on a daily schedule. See [§3](#3-the-screener-pipeline--deep-dive) for the architecture.
@@ -322,7 +322,7 @@ Everything else — real bugs, not style — was fixed in the code: an undefined
 
 The platform ran as three coordinated services (frontend, Express, FastAPI) since Express was the only thing that could sign a JWT. `backend/fastapi_app/api/auth.py` now does that itself, so local dev is down to two terminals and there's one fewer service to keep in sync in production.
 
-**What moved, and what didn't.** Login (bcrypt against the `users` collection), logout, `/me`, username updates, and the `/token` cookie→bearer bridge are now native FastAPI routes at the exact same paths Express used to serve (`/api/auth/login`, `/logout`, `/me`, `/username`, `/token`) — the frontend needed only a base-URL change (`NEXT_PUBLIC_API_URL` now points at FastAPI's port), not a rewrite. Account *provisioning* did not move: `backend/scripts/seedUsers.js` and `scripts/setPassword.js` are still the only way to create an account, since Nivro has no public registration either way. Two other Express routes — `/api/portfolio/analyze` (a Python-subprocess-backed MPT calculation) and `/api/markets/overview` + `/news` (Finnhub-backed) — turned out to already be unused by the frontend (it had fully migrated to FastAPI's own, more complete portfolio/market endpoints previously), so they weren't ported; nothing currently calls them.
+**What moved, and what didn't.** Login (bcrypt against the `users` collection), logout, `/me`, username updates, and the `/token` cookie→bearer bridge are now native FastAPI routes at the exact same paths Express used to serve (`/api/auth/login`, `/logout`, `/me`, `/username`, `/token`) — the frontend needed only a base-URL change (`NEXT_PUBLIC_API_URL` now points at FastAPI's port), not a rewrite. Account *provisioning* did not move: `backend/scripts/seedUsers.js` and `scripts/setPassword.js` are still the only way to create an account, since scanXlab has no public registration either way. Two other Express routes — `/api/portfolio/analyze` (a Python-subprocess-backed MPT calculation) and `/api/markets/overview` + `/news` (Finnhub-backed) — turned out to already be unused by the frontend (it had fully migrated to FastAPI's own, more complete portfolio/market endpoints previously), so they weren't ported; nothing currently calls them.
 
 **Compatibility, deliberately preserved:**
 - Same JWT shape: `{"id": userId}`, HS256, signed with the same `JWT_SECRET`. A token issued by the old Express service is still accepted by FastAPI today, and vice versa were Express ever restarted — nobody is forced to re-authenticate.

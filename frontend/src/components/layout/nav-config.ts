@@ -79,10 +79,10 @@ export const NAV_MODULES: NavModule[] = [
   },
   {
     id: 'ai-copilot',
-    label: 'Nivro Copilot',
+    label: 'scanXlab Copilot',
     href: '/ai-copilot',
     items: [
-      { href: '/ai-copilot', label: 'Nivro Copilot', icon: Brain, desc: 'Your all-in-one AI financial analyst', badge: 'AI' }
+      { href: '/ai-copilot', label: 'scanXlab Copilot', icon: Brain, desc: 'Your all-in-one AI financial analyst', badge: 'AI' }
     ],
   },
 ];

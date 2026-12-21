@@ -2,7 +2,7 @@
 /**
  * Private-beta account seeder.
  * =============================
- * Nivro is a closed beta: there is no /register route, so every account is
+ * scanXlab is a closed beta: there is no /register route, so every account is
  * created here. Run it as often as you like — it is idempotent.
  *
  *   node backend/scripts/seedUsers.js            # apply

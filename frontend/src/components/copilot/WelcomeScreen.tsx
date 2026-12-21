@@ -32,7 +32,7 @@ export function WelcomeScreen({
         <span className="relative flex h-1.5 w-1.5">
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-500" />
         </span>
-        <span>Nivro Copilot</span>
+        <span>scanXlab Copilot</span>
       </div>
 
       {/* Headline */}
@@ -104,7 +104,7 @@ export function WelcomeScreen({
       {/* Disclaimer */}
       <div className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-500 select-none pt-2">
         <ShieldAlert className="w-3.5 h-3.5 text-neutral-500" />
-        <span>Nivro Copilot can make mistakes. Verify important information.</span>
+        <span>scanXlab Copilot can make mistakes. Verify important information.</span>
       </div>
     </div>
   );

@@ -5,14 +5,6 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { cn } from "@/lib/utils";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const OPTIONS = [
   { value: "light", label: "Light", icon: Sun },
@@ -35,45 +27,28 @@ function useThemeState() {
 }
 
 /**
- * Header theme control. The icon shows the theme that is actually in effect
- * (sun / moon); the menu shows which preference is selected, including
- * "System" (follows the operating system).
+ * Header theme control: one click switches between dark and light. The icon
+ * shows the theme in effect (sun / moon). The three-way control with "System"
+ * still lives in ThemeSegmented (mobile drawer, settings).
  */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { selected, resolved, setTheme } = useThemeState();
-  const Icon = resolved === "dark" ? Moon : Sun;
-  const selectedLabel = OPTIONS.find((o) => o.value === selected)?.label ?? "System";
+  const { resolved, setTheme } = useThemeState();
+  const isDark = resolved === "dark";
+  const Icon = isDark ? Moon : Sun;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={`Theme: ${selectedLabel}. Open theme menu`}
-          className={cn(
-            "inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors",
-            "hover:bg-foreground/[0.06] hover:text-foreground",
-            "data-[state=open]:bg-foreground/[0.06] data-[state=open]:text-foreground",
-            className
-          )}
-        >
-          <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuLabel className="px-2 py-1.5 text-label text-muted-foreground">
-          Appearance
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={selected} onValueChange={setTheme}>
-          {OPTIONS.map(({ value, label, icon: OptionIcon }) => (
-            <DropdownMenuRadioItem key={value} value={value} className="gap-2 text-body">
-              <OptionIcon className="h-4 w-4 text-muted-foreground" aria-hidden />
-              {label}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className={cn(
+        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors",
+        "hover:bg-foreground/[0.06] hover:text-foreground",
+        className
+      )}
+    >
+      <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
+    </button>
   );
 }
 

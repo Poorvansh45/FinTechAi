@@ -1,5 +1,5 @@
 /**
- * Nivro — Frontend Environment Configuration
+ * scanXlab — Frontend Environment Configuration
  * ================================================
  * Single source of truth for all frontend configuration.
  *
@@ -33,7 +33,7 @@ function resolvePublicEnv(value: string | undefined, varName: string, devFallbac
 
   if (IS_PROD) {
     console.warn(
-      `[Nivro] Missing ${varName} in production — falling back to "${devFallback}". ` +
+      `[scanXlab] Missing ${varName} in production — falling back to "${devFallback}". ` +
       `Set ${varName} in the frontend deployment environment (it is inlined at build time).`,
     );
   }

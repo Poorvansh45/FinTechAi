@@ -5,17 +5,17 @@ export default function AboutPage() {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold"
           style={{ background: "rgb(var(--brand-500) / 0.1)", border: "1px solid rgb(var(--brand-500) / 0.25)", color: "rgb(var(--brand-300))" }}>
-          About Nivro
+          About scanXlab
         </div>
         <h1 className="text-3xl font-bold gradient-text">Built for Serious Traders</h1>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Nivro is a personal trading performance system designed to help traders
+          scanXlab is a personal trading performance system designed to help traders
           build discipline, track their edge, and improve through data-driven insights.
         </p>
       </div>
 
       <div className="glass-card p-6 space-y-4">
-        <h2 className="text-base font-bold">Why Nivro?</h2>
+        <h2 className="text-base font-bold">Why scanXlab?</h2>
         {[
           [BookOpen, "Journal Everything", "Log trades with a 9-step wizard capturing execution, psychology, session, and chart screenshots."],
           [BarChart3, "Understand Your Edge", "Real analytics: profit factor, expectancy, max drawdown, session breakdown — not just win rate."],
@@ -55,7 +55,7 @@ export default function AboutPage() {
       </div>
 
       <div className="text-center text-xs text-muted-foreground">
-        Nivro · Built with ❤️ for retail traders · 2026
+        scanXlab · Built with ❤️ for retail traders · 2026
       </div>
     </div>
   );

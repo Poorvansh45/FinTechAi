@@ -23,7 +23,7 @@ export const AGENT_META: Record<string, AgentMeta> = {
   market: { label: 'Market Analyst', color: 'text-brand-300', border: 'border-brand-500/25 bg-brand-500/10', Icon: LineChart },
   planning: { label: 'Planning Agent', color: 'text-warning-300', border: 'border-warning-500/25 bg-warning-500/10', Icon: PiggyBank },
   education: { label: 'Education Agent', color: 'text-positive-300', border: 'border-positive-500/25 bg-positive-500/10', Icon: GraduationCap },
-  none: { label: 'Nivro Copilot', color: 'text-neutral-300', border: 'border-foreground/10 bg-foreground/5', Icon: Bot },
+  none: { label: 'scanXlab Copilot', color: 'text-neutral-300', border: 'border-foreground/10 bg-foreground/5', Icon: Bot },
 };
 
 export function agentMeta(agent?: string): AgentMeta {
@@ -89,7 +89,7 @@ export function sourcesFor(agent?: string, tools: string[] = []): string[] {
   }
   if (sources.size === 0) {
     // No tools ran (e.g. education) — the model reasoned directly.
-    sources.add('Nivro Copilot');
+    sources.add('scanXlab Copilot');
   }
   return [...sources];
 }

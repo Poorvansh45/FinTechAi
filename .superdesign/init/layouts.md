@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL ||
     'http://localhost:9002'
   ),
-  title: 'Nivro — Trading research workspace',
+  title: 'scanXlab — Trading research workspace',
   description:
     'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
   icons: {
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Trading research workspace',
     description:
       'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
     images: ['/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nivro — Trading research workspace',
+    title: 'scanXlab — Trading research workspace',
     description:
       'Monitor markets, screen for SMC zones, and review portfolio risk in one workspace, with AI-assisted analysis when useful.',
     images: ['/logo.png'],
@@ -535,7 +535,7 @@ function MobileNav({
       >
         <div className="flex h-14 flex-shrink-0 items-center gap-2.5 border-b border-border px-4">
           <img src="/logo.png" alt="" className="h-7 w-7 rounded-md" />
-          <SheetTitle className="text-subheading font-semibold text-foreground">Nivro</SheetTitle>
+          <SheetTitle className="text-subheading font-semibold text-foreground">scanXlab</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
         </div>
 
@@ -698,10 +698,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           )}
         >
           {/* Brand */}
-          <Link href="/" aria-label="Nivro home" className="flex flex-shrink-0 items-center gap-2.5 rounded-md">
+          <Link href="/" aria-label="scanXlab home" className="flex flex-shrink-0 items-center gap-2.5 rounded-md">
             <img src="/logo.png" alt="" className="h-8 w-8 rounded-lg" />
             <span className="hidden flex-col sm:flex">
-              <span className="text-subheading font-semibold leading-5 tracking-tight text-foreground">Nivro</span>
+              <span className="text-subheading font-semibold leading-5 tracking-tight text-foreground">scanXlab</span>
               <span className="mt-0.5 text-2xs font-medium leading-4 text-muted-foreground">Markets &amp; Wealth</span>
             </span>
           </Link>
@@ -1157,10 +1157,10 @@ export const NAV_MODULES: NavModule[] = [
   },
   {
     id: 'ai-copilot',
-    label: 'Nivro Copilot',
+    label: 'scanXlab Copilot',
     href: '/ai-copilot',
     items: [
-      { href: '/ai-copilot', label: 'Nivro Copilot', icon: Brain, desc: 'Your all-in-one AI financial analyst', badge: 'AI' }
+      { href: '/ai-copilot', label: 'scanXlab Copilot', icon: Brain, desc: 'Your all-in-one AI financial analyst', badge: 'AI' }
     ],
   },
 ];

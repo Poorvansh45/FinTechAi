@@ -35,7 +35,7 @@ const loginLimiter = rateLimit({
 
 // Public routes
 //
-// There is deliberately NO /register route. Nivro is a closed private beta:
+// There is deliberately NO /register route. scanXlab is a closed private beta:
 // accounts are seeded by `scripts/seedUsers.js` and nobody can self-register.
 // The route is removed rather than merely guarded so it cannot regress behind a
 // misconfigured flag.

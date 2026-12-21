@@ -9,7 +9,7 @@ export function AnnouncementBanner() {
       <p className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-1.5 text-center text-caption font-medium tracking-wide text-foreground sm:px-6 sm:text-label">
         <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
         <span>
-          A New Look. A Better Nivro.{" "}
+          A New Look. A Better scanXlab.{" "}
           <span className="text-neutral-400">Something Exciting Is Coming Soon!</span>
         </span>
       </p>

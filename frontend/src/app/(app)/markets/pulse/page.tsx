@@ -1366,7 +1366,7 @@ export default function MarketPulsePage() {
         {/* Footer */}
         <motion.div {...fadeUp(11)} className="text-center py-6 mt-2">
           <p className="text-[11px] text-neutral-500">
-            Nivro Market Pulse · Yahoo Finance API · RSI + Regime AI · {loading ? 'Refreshing…' : '90s auto-refresh'} · Prices delayed 15min
+            scanXlab Market Pulse · Yahoo Finance API · RSI + Regime AI · {loading ? 'Refreshing…' : '90s auto-refresh'} · Prices delayed 15min
           </p>
         </motion.div>
       </div>

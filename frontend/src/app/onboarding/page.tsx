@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Nivro — AI Portfolio Onboarding
+ * scanXlab — AI Portfolio Onboarding
  * ======================================
  * Step-by-step AI wealth advisor flow.
  * Calls FastAPI /api/v2/ai/generate-portfolio (Gemini or rule-based fallback).

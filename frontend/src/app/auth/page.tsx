@@ -116,7 +116,7 @@ function AuthPageContent() {
   const router = useRouter();
   const { toast } = useToast();
 
-  // Nivro is a closed private beta — accounts are seeded server-side and
+  // scanXlab is a closed private beta — accounts are seeded server-side and
   // there is no /api/auth/register route. Sign-in is the only mode; `isSignup`
   // stays for the sign-up-only JSX branches below, which now never render.
   const mode = 'signin' as const;
@@ -183,7 +183,7 @@ function AuthPageContent() {
       // rather than leaving the user retrying a password that is actually fine.
       const isNotInvited = err instanceof AuthApiError && err.status === 403;
       const msg = isNotInvited
-        ? 'Nivro is currently invite-only and this account is not active.'
+        ? 'scanXlab is currently invite-only and this account is not active.'
         : err instanceof AuthApiError
           ? err.message
           : 'Something went wrong. Please try again.';
@@ -251,15 +251,6 @@ function AuthPageContent() {
         {/* ═══ RIGHT PANEL: Authentication Form ═════ */}
         <div className="w-full lg:w-[440px] lg:shrink-0 flex flex-col items-center justify-center relative z-10 py-1">
           
-          {/* Mobile-only Branding Header */}
-          <div className="lg:hidden flex items-center gap-2.5 mb-6">
-            <img src="/logo.png" alt="Nivro Logo" className="w-7 h-7 object-contain" />
-            <div className="leading-none">
-              <div className="text-body font-semibold tracking-tight text-foreground">Nivro</div>
-              <div className="text-caption text-neutral-400 mt-0.5">Markets &amp; Wealth</div>
-            </div>
-          </div>
-
           {/* Premium Authentication Form Card (Size kept around 440px maximum) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { Bell, ChevronDown, Home, LogOut, Menu } from 'lucide-react';
@@ -199,8 +200,8 @@ function MobileNav({
         }}
       >
         <div className="flex h-14 flex-shrink-0 items-center gap-2.5 border-b border-border px-4">
-          <img src="/logo.png" alt="" className="h-7 w-7 rounded-md" />
-          <SheetTitle className="text-subheading font-semibold text-foreground">Nivro</SheetTitle>
+          <BrandLogo variant="lockup" className="h-6" />
+          <SheetTitle className="sr-only">scanXlab</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
         </div>
 
@@ -363,12 +364,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           )}
         >
           {/* Brand */}
-          <Link href="/" aria-label="Nivro home" className="flex flex-shrink-0 items-center gap-2.5 rounded-md">
-            <img src="/logo.png" alt="" className="h-8 w-8 rounded-lg" />
-            <span className="hidden flex-col sm:flex">
-              <span className="text-subheading font-semibold leading-5 tracking-tight text-foreground">Nivro</span>
-              <span className="mt-0.5 text-2xs font-medium leading-4 text-muted-foreground">Markets &amp; Wealth</span>
-            </span>
+          <Link href="/" aria-label="scanXlab home" className="flex flex-shrink-0 items-center rounded-md">
+            <BrandLogo variant="lockup" className="h-6 sm:h-7" priority />
           </Link>
 
           {/* Primary navigation */}

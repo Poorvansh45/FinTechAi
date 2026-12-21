@@ -171,7 +171,7 @@ test('production 4xx messages are unchanged — API contract preserved (M-2)', (
   for (const [status, message] of [
     [400, 'At most 30 tickers are supported per request.'],
     [401, 'Invalid email or password'],
-    [403, 'This account is not active. Nivro is currently invite-only.'],
+    [403, 'This account is not active. scanXlab is currently invite-only.'],
     [409, 'This username is already taken'],
   ]) {
     const err = new Error(message);

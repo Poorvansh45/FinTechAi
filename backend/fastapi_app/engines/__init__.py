@@ -1,5 +1,5 @@
 """
-Nivro — Reusable Scanner Engines
+scanXlab — Reusable Scanner Engines
 =====================================
 Clean, layered engines that every scanner/strategy reuses:
 

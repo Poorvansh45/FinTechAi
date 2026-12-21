@@ -353,7 +353,7 @@ async def generate_portfolio(req: OnboardingRequest):
                 )
 
             prompt = (
-                f"You are Nivro, a premier automated wealth advisory system.\n"
+                f"You are scanXlab, a premier automated wealth advisory system.\n"
                 f"Design a highly optimized, diversified portfolio for the following client onboarding request:\n"
                 f"- Primary Financial Goal: {req.goal.replace('_', ' ').title()}\n"
                 f"- Investment Horizon: {req.horizon}\n"

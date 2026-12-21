@@ -2,7 +2,7 @@
 Deny-by-default authentication guard.
 =====================================
 
-Nivro runs as a closed private beta, so the API must be shut by default and
+scanXlab runs as a closed private beta, so the API must be shut by default and
 opened deliberately — not the other way round. Before this guard existed, 23 of
 58 routes (every scanner: technical, launchpad, alpha-zone, fvg, smc,
 volume-surge, ipo-vintage …) served their full payload to anyone who knew the

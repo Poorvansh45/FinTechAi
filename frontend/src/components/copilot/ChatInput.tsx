@@ -103,7 +103,7 @@ export function ChatInput({
       {/* Footer: counter + disclaimer */}
       <div className="flex items-center justify-between mt-2 px-2">
         <span className="text-[11px] text-neutral-500 select-none">
-          Nivro Copilot can make mistakes. Verify important information.
+          scanXlab Copilot can make mistakes. Verify important information.
         </span>
         <span className={cn("text-[11px] tabular-nums", over ? "text-negative-400" : "text-neutral-500")}>
           {value.length}/{MAX_CHARS}

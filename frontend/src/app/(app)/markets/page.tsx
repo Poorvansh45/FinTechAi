@@ -898,7 +898,7 @@ function AIMarketSummary({ data }: { data: MissionData | null }) {
                 <div className="text-[14px] font-bold text-foreground">AI Market Summary</div>
                 <div className="text-[11px] text-neutral-500 flex items-center gap-1.5 mt-0.5">
                   <Wifi className="w-2.5 h-2.5 text-positive-400" />
-                  Live · Nivro Intelligence Engine
+                  Live · scanXlab Intelligence Engine
                 </div>
               </div>
             </div>
@@ -946,7 +946,7 @@ function AIMarketSummary({ data }: { data: MissionData | null }) {
 
           {/* Footer */}
           <div className="mt-4 pt-3 border-t border-foreground/[0.05] flex items-center justify-between">
-            <span className="text-[11px] text-neutral-500">Updated every 60s · Powered by Nivro</span>
+            <span className="text-[11px] text-neutral-500">Updated every 60s · Powered by scanXlab</span>
             <span className="text-[11px] font-bold text-brand-400">
               Tomorrow: {fg >= 58 ? 'Cautiously Bullish' : fg >= 45 ? 'Neutral ↗' : 'Risk Management Priority'}
             </span>
@@ -1063,7 +1063,7 @@ export default function MissionControlPage() {
         {/* Footer */}
         <motion.div {...fadeUp(0.3)} className="text-center pb-4">
           <p className="text-[11px] text-neutral-500">
-            Nivro Intelligence Engine · Yahoo Finance · {loading ? 'Refreshing…' : '60s auto-refresh'} · Prices may be delayed 15min
+            scanXlab Intelligence Engine · Yahoo Finance · {loading ? 'Refreshing…' : '60s auto-refresh'} · Prices may be delayed 15min
           </p>
         </motion.div>
       </div>
