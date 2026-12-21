@@ -40,14 +40,21 @@ export function IntroSplash() {
     const done = () => setOpen(false);
     const t = setTimeout(done, SHOW_MS);
     window.addEventListener('keydown', done, { once: true });
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     return () => {
       clearTimeout(t);
       window.removeEventListener('keydown', done);
-      document.body.style.overflow = prev;
     };
   }, []);
+
+  // Lock page scroll only while the intro is on screen, and ALWAYS release it
+  // when it closes (timer, click, key, or unmount). Releasing in the effect
+  // above would never run on close, leaving the page unscrollable.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
 
   return (
     <AnimatePresence>
