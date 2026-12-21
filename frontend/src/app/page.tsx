@@ -63,10 +63,33 @@ const STEPS = [
 const SECONDARY_BTN =
   "flex h-11 items-center justify-center gap-2 rounded-md border border-neutral-700 px-6 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5";
 
+// Christmas offer, as a discount on the list price.
+const MONTHLY_DISCOUNT = 0.1;
+const YEARLY_DISCOUNT = 0.15;
+const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+/** Price block for a paid plan: list price struck through, offer price shown. */
+function PlanPrice({ monthly, yearly }: { monthly: number; yearly: boolean }) {
+  const perMonth = Math.round(monthly * (1 - (yearly ? YEARLY_DISCOUNT : MONTHLY_DISCOUNT)));
+  return (
+    <div>
+      <div className="flex items-baseline gap-1.5">
+        <span className="text-title text-foreground">{inr(perMonth)}</span>
+        <span className="text-caption text-neutral-500 line-through">{inr(monthly)}</span>
+        <span className="text-caption text-neutral-400">per month</span>
+      </div>
+      <p className="mt-1 min-h-4 text-caption text-neutral-400">
+        {yearly ? `Billed ${inr(perMonth * 12)} yearly` : "Billed monthly"}
+      </p>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const { isAuthenticated } = useAuth();
   const router = useRouter();
   const [isExiting, setIsExiting] = useState(false);
+  const [yearly, setYearly] = useState(false);
 
   useEffect(() => {
     router.prefetch("/auth");
@@ -222,6 +245,31 @@ export default function HomePage() {
           </p>
         </div>
 
+        <div className="flex flex-wrap items-center gap-3">
+          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-lg border border-neutral-800 bg-neutral-900 p-0.5">
+            {[
+              { v: false, label: "Monthly" },
+              { v: true, label: "Yearly" },
+            ].map(({ v, label }) => (
+              <button
+                key={label}
+                type="button"
+                role="radio"
+                aria-checked={yearly === v}
+                onClick={() => setYearly(v)}
+                className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors ${
+                  yearly === v ? "bg-foreground text-background" : "text-neutral-400 hover:text-foreground"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-brand-500/40 bg-brand-500/10 px-2.5 py-1 text-caption font-medium text-brand-300">
+            🎄 Christmas Offer · {Math.round(MONTHLY_DISCOUNT * 100)}% OFF monthly · {Math.round(YEARLY_DISCOUNT * 100)}% OFF yearly
+          </span>
+        </div>
+
         <div className="grid items-stretch gap-4 md:grid-cols-3">
           {/* Starter */}
           <div className="flex flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900 p-6">
@@ -230,9 +278,12 @@ export default function HomePage() {
                 <h3 className="text-subheading text-foreground">Starter</h3>
                 <p className="mt-1 text-sm text-neutral-400">For building a consistent journaling habit.</p>
               </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-title text-foreground">$0</span>
-                <span className="text-caption text-neutral-400">per month</span>
+              <div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-title text-foreground">₹0</span>
+                  <span className="text-caption text-neutral-400">per month</span>
+                </div>
+                <p className="mt-1 min-h-4 text-caption text-neutral-400">Free to start</p>
               </div>
               <ul className="space-y-2.5">
                 {[
@@ -252,7 +303,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className={`${SECONDARY_BTN} mt-6 w-full`}
             >
-              Sign In
+              Get Started
             </Link>
           </div>
 
@@ -268,10 +319,7 @@ export default function HomePage() {
                 </div>
                 <p className="mt-1 text-sm text-neutral-400">For active traders who want research tools and AI review.</p>
               </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-title text-foreground">$49</span>
-                <span className="text-caption text-neutral-400">per month</span>
-              </div>
+              <PlanPrice monthly={999} yearly={yearly} />
               <ul className="space-y-2.5">
                 {[
                   "Everything in Starter",
@@ -291,7 +339,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className="mt-6 w-full"
             >
-              Sign In
+              Get Started
             </LightBeamButton>
           </div>
 
@@ -302,10 +350,7 @@ export default function HomePage() {
                 <h3 className="text-subheading text-foreground">Elite</h3>
                 <p className="mt-1 text-sm text-neutral-400">For systematic researchers managing multiple accounts.</p>
               </div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-title text-foreground">$99</span>
-                <span className="text-caption text-neutral-400">per month</span>
-              </div>
+              <PlanPrice monthly={1499} yearly={yearly} />
               <ul className="space-y-2.5">
                 {[
                   "Everything in Pro",
@@ -324,7 +369,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className={`${SECONDARY_BTN} mt-6 w-full`}
             >
-              Sign In
+              Get Started
             </Link>
           </div>
         </div>

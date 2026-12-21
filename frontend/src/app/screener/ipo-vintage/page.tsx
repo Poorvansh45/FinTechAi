@@ -455,7 +455,7 @@ export default function IPOVintagePage() {
             </span>
             <span className="text-xs font-bold text-brand-400">Proprietary Strategy</span>
           </div>
-          <h1 className="text-title text-foreground">IPO Vintage</h1>
+          <h1 className="text-title text-foreground">Vintage</h1>
           <p className="text-sm text-neutral-400 max-w-2xl">
             Recent IPO listings, tracked from their debut session, with post-listing performance
             across standard holding periods.
@@ -559,7 +559,7 @@ export default function IPOVintagePage() {
       ) : filtered.length === 0 && cacheEmpty ? (
         <div className="flex flex-col items-center py-20 text-center space-y-3 bg-neutral-900/20 border border-neutral-800/60 rounded-xl">
           <Landmark size={40} className="text-neutral-600" />
-          <p className="text-neutral-400 font-semibold text-base">No IPO Vintage setups yet</p>
+          <p className="text-neutral-400 font-semibold text-base">No Vintage setups yet</p>
           <p className="text-neutral-500 text-xs max-w-sm">
             Listings are auto-detected from price history — run a full scan to populate this scanner.
           </p>
@@ -697,7 +697,7 @@ export default function IPOVintagePage() {
           onClose={() => setIsModalOpen(false)}
           symbol={selectedStock.symbol}
           companyName={selectedStock.company_name}
-          sourceModule="IPO Vintage Scanner"
+          sourceModule="Vintage Scanner"
           currentPrice={selectedStock.price}
         />
       )}

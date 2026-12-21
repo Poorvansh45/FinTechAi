@@ -20,7 +20,7 @@ const SCANNER_TABS: ScannerTab[] = [
   { href: "/screener",             label: "Overview",           icon: LayoutDashboard },
   { href: "/screener/launchpad",   label: "LaunchPad",          icon: Rocket },
   { href: "/screener/alpha-zone",  label: "Alpha Zone",         icon: Target },
-  { href: "/screener/ipo-vintage", label: "IPO Vintage",        icon: Landmark },
+  { href: "/screener/ipo-vintage", label: "Vintage",            icon: Landmark },
   { href: "/screener/technical",   label: "Technical",          icon: CandlestickChart },
   { href: "/screener/volume",      label: "Volume",             icon: BarChart3 },
   { href: "/screener/watchlists",  label: "Watchlists",         icon: Bookmark },

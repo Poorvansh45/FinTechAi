@@ -369,8 +369,8 @@ export default function ScreenerOverviewPage() {
                 Vintage
               </h3>
               <p className="text-sm text-neutral-400">
-                Tracks recently listed IPOs for a close above their listing-day close, with fixed
-                time-based exits.
+                Follows newly listed stocks after their debut and tracks structured, time-based
+                exits.
               </p>
             </div>
 
@@ -381,7 +381,7 @@ export default function ScreenerOverviewPage() {
               </div>
               <div className="space-y-1">
                 <span className="text-neutral-500">Entry Trigger</span>
-                <span className="block font-semibold text-brand-400">Close &gt; Listing Close</span>
+                <span className="block font-semibold text-brand-400">Breakout confirmation</span>
               </div>
               <div className="space-y-1">
                 <span className="text-neutral-500">Core Signal</span>

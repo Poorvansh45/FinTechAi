@@ -10,7 +10,7 @@ const STAGES: { key: StageKey; label: string; hint: string }[] = [
   { key: "technical",    label: "Technical Analysis",  hint: "FVG, SMC, momentum, volume surge" },
   { key: "launchpad",    label: "LaunchPad",           hint: "Fair Value Gap continuation setups" },
   { key: "alpha_zone",   label: "Alpha Zone",          hint: "Institutional order block setups" },
-  { key: "ipo_vintage",  label: "IPO Vintage",         hint: "Recent IPO listings and post-listing performance" },
+  { key: "ipo_vintage",  label: "Vintage",             hint: "Recent IPO listings and post-listing performance" },
 ];
 
 type StepStatus = "done" | "active" | "pending" | "failed";
