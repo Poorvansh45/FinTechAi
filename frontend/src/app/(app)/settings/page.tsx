@@ -44,18 +44,18 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 animate-fadeIn sm:px-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6 px-4 py-6 animate-fadeIn sm:px-6">
       <div>
         <h1 className="text-title text-foreground">Profile &amp; Settings</h1>
         <p className="text-body text-muted-foreground mt-1">Manage your account and preferences.</p>
       </div>
 
-      <section aria-labelledby="settings-account" className="rounded-xl border border-neutral-800 bg-neutral-900 p-6">
-        <div className="flex items-center gap-4 mb-6">
+      <section aria-labelledby="settings-account" className="rounded-xl border border-neutral-800 bg-neutral-900 p-4 sm:p-6">
+        <div className="flex min-w-0 items-center gap-4 mb-6">
           <ProfileAvatar name={user?.username ?? '?'} size={56} />
           <div className="min-w-0">
             <h2 id="settings-account" className="text-heading text-foreground truncate">@{user?.username ?? '—'}</h2>
-            <div className="text-body text-muted-foreground flex items-center gap-1.5 mt-0.5">
+            <div className="text-body text-muted-foreground flex min-w-0 items-center gap-1.5 mt-0.5">
               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden />
               <span className="truncate">{user?.email ?? '—'}</span>
             </div>

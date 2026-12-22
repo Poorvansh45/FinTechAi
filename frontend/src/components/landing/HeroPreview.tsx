@@ -196,7 +196,7 @@ export function HeroPreview({ className }: { className?: string }) {
           </ul>
         </section>
 
-        <section className="bg-neutral-900 p-3 sm:p-4">
+        <section className="hidden bg-neutral-900 p-3 sm:block sm:p-4">
           <PanelTitle aside={<span className="text-caption text-neutral-400">TATASTEEL</span>}>
             AI-assisted review
           </PanelTitle>

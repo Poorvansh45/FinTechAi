@@ -359,7 +359,28 @@ export default function DashboardPage(){
               <Link href="/journal" className="mt-2 text-xs text-brand-400 hover:underline">Add your first trade →</Link>
             </div>
           ):(
-            <div className="overflow-x-auto">
+            <>
+            {/* Phones: one compact card per trade instead of a sideways-scrolling table */}
+            <ul className="divide-y divide-foreground/5 md:hidden">
+              {recent.map((t,i)=>{const m=derive(t);const p=m.pnl;return(
+                <li key={t.id||i} className="flex items-center justify-between gap-3 py-3">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="truncate text-sm font-semibold">{t.instrument}</span>
+                      <span className={t.side==='Buy'?'profit-badge':'loss-badge'}>{t.side}</span>
+                    </div>
+                    <div className="truncate text-[11px] text-muted-foreground">
+                      {new Date(t.entryAt).toLocaleDateString('en-IN',{day:'2-digit',month:'short'})} · {setupNames(t.setupId)}
+                    </div>
+                    <div className="text-[11px] tabular-nums text-muted-foreground">{t.entryPrice} → {t.exitPrice??'—'}</div>
+                  </div>
+                  <div className={`shrink-0 text-sm font-bold tabular-nums ${p==null?'text-muted-foreground':p>=0?'profit':'loss'}`}>
+                    {p==null?'Open':`${p>=0?'+':''}${p.toFixed(2)}`}
+                  </div>
+                </li>
+              );})}
+            </ul>
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-foreground/5">
@@ -385,6 +406,7 @@ export default function DashboardPage(){
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
       </div>

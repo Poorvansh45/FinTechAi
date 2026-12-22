@@ -66,7 +66,7 @@ export function UserMenu() {
         <button
           type="button"
           aria-label={`Account menu for ${name}`}
-          className="group inline-flex h-9 items-center gap-2 rounded-lg pl-1 pr-2 transition-colors hover:bg-foreground/[0.06] data-[state=open]:bg-foreground/[0.06]"
+          className="group inline-flex h-9 items-center gap-2 rounded-lg pl-1 pr-1 sm:pr-2 transition-colors hover:bg-foreground/[0.06] data-[state=open]:bg-foreground/[0.06]"
         >
           <ProfileAvatar name={name} />
           <span className="hidden max-w-[110px] truncate text-body font-medium text-foreground xl:block">
@@ -74,7 +74,7 @@ export function UserMenu() {
           </span>
           <ChevronDown
             aria-hidden
-            className="h-3.5 w-3.5 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+            className="h-3.5 w-3.5 text-muted-foreground transition-transform group-data-[state=open]:rotate-180 max-sm:hidden"
           />
         </button>
       </DropdownMenuTrigger>

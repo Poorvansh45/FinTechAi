@@ -112,7 +112,7 @@ export default function HomePage() {
   return (
     <>
     <AnnouncementBanner />
-    <div className="space-y-16 pb-20 sm:space-y-24 overflow-x-hidden">
+    <div className="space-y-16 pb-28 sm:space-y-24 sm:pb-20 overflow-x-hidden">
 
       {/* ── HERO ── */}
       <motion.section
@@ -136,7 +136,7 @@ export default function HomePage() {
             AI-assisted analysis when useful.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center [&>*]:w-full sm:[&>*]:w-auto">
             {isAuthenticated ? (
               <>
                 <LightBeamButton href="/home">
@@ -154,7 +154,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-300" aria-label="Capabilities">
+          <ul className="hidden flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-300 sm:flex" aria-label="Capabilities">
             {["Market Monitor", "SMC Zone Screener", "Portfolio Analysis", "AI Copilot"].map((item, i) => (
               <li key={item} className="flex items-center gap-2">
                 {i > 0 && <span className="text-neutral-600" aria-hidden>·</span>}
@@ -189,12 +189,12 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {MODULES.map((m) => (
             <Link
               key={m.href}
               href={m.href}
-              className="group flex flex-col gap-3 rounded-lg border border-neutral-800 bg-neutral-900 p-5 transition-colors hover:border-neutral-700"
+              className="group flex w-[78%] shrink-0 snap-start flex-col gap-3 rounded-lg border border-neutral-800 bg-neutral-900 p-5 transition-colors hover:border-neutral-700 sm:w-auto sm:shrink"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500/10 text-brand-400">
                 <m.icon className="h-[18px] w-[18px]" />
@@ -223,14 +223,16 @@ export default function HomePage() {
           </p>
         </div>
 
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
           {STEPS.map((s) => (
-            <li key={s.n} className="rounded-lg border border-neutral-800 p-5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-700 font-mono text-caption text-neutral-300">
+            <li key={s.n} className="flex gap-4 rounded-lg border border-neutral-800 p-4 md:block md:p-5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neutral-700 font-mono text-caption text-neutral-300">
                 {s.n}
               </span>
-              <h3 className="mt-3 text-subheading text-foreground">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">{s.body}</p>
+              <div className="min-w-0">
+                <h3 className="text-subheading text-foreground md:mt-3">{s.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">{s.body}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -270,9 +272,9 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="grid items-stretch gap-4 md:grid-cols-3">
+        <div className="-mx-4 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
           {/* Starter */}
-          <div className="flex flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900 p-6">
+          <div className="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900 p-6 md:w-auto md:shrink">
             <div className="space-y-5">
               <div>
                 <h3 className="text-subheading text-foreground">Starter</h3>
@@ -308,7 +310,7 @@ export default function HomePage() {
           </div>
 
           {/* Pro */}
-          <div className="flex flex-col justify-between rounded-lg border border-brand-500/40 bg-neutral-900 p-6">
+          <div className="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-lg border border-brand-500/40 bg-neutral-900 p-6 md:w-auto md:shrink">
             <div className="space-y-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -344,7 +346,7 @@ export default function HomePage() {
           </div>
 
           {/* Elite */}
-          <div className="flex flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900 p-6">
+          <div className="flex w-[86%] shrink-0 snap-start flex-col justify-between rounded-lg border border-neutral-800 bg-neutral-900 p-6 md:w-auto md:shrink">
             <div className="space-y-5">
               <div>
                 <h3 className="text-subheading text-foreground">Elite</h3>
@@ -397,6 +399,19 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── Sticky mobile CTA (phones only) ── */}
+      {!isAuthenticated && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+          <Link
+            href="/auth?mode=signin"
+            onClick={handleAuthNavigation("/auth?mode=signin")}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Get Started <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      )}
 
       {/* ── FOOTER ── */}
       <footer className="border-t border-neutral-800 pb-2 pt-10 text-sm text-neutral-400">

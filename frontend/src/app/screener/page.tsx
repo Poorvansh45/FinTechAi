@@ -239,9 +239,9 @@ export default function ScreenerOverviewPage() {
           <h2 className="text-xl font-bold tracking-tight text-foreground">Featured Proprietary Strategies</h2>
         </div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 xl:grid-cols-3">
           {/* Card 1: LaunchPad */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 w-[88%] shrink-0 snap-start p-5 sm:p-8 md:w-auto md:shrink shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
             
             <div className="flex items-start justify-between">
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">
@@ -297,7 +297,7 @@ export default function ScreenerOverviewPage() {
           </div>
 
           {/* Card 2: Alpha Zone */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 w-[88%] shrink-0 snap-start p-5 sm:p-8 md:w-auto md:shrink shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
             
             <div className="flex items-start justify-between">
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">
@@ -353,7 +353,7 @@ export default function ScreenerOverviewPage() {
           </div>
 
           {/* Card 3: IPO Vintage */}
-          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 p-8 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
+          <div className="group relative overflow-hidden rounded-xl border border-brand-500/20 bg-neutral-900 w-[88%] shrink-0 snap-start p-5 sm:p-8 md:w-auto md:shrink shadow-xl transition-all duration-300 hover:scale-[1.01] hover:border-brand-500/40 shadow-none">
 
             <div className="flex items-start justify-between">
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner shadow-none group-hover:scale-110 transition-transform">

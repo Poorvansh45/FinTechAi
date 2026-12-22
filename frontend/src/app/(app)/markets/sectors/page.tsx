@@ -235,7 +235,7 @@ export default function SectorRotation() {
                   >
                     <div
                       className={cn(
-                        'rounded-xl border p-5 flex flex-col justify-between h-[135px] relative overflow-hidden group transition-all duration-300 bg-neutral-900',
+                        'rounded-xl border p-4 md:p-5 flex flex-col justify-between min-h-[135px] md:h-[135px] gap-3 md:gap-0 relative overflow-hidden group transition-all duration-300 bg-neutral-900',
                         isBullish ? 'border-positive-500/10 hover:border-positive-500/30' :
                         isBearish ? 'border-negative-500/10 hover:border-negative-500/30' :
                         'border-foreground/[0.07] hover:border-brand-500/20'
@@ -285,7 +285,7 @@ export default function SectorRotation() {
                             Flow: {isGreen ? '+' : ''}{s.flow.toFixed(1)}B
                           </div>
                         </div>
-                        <MiniSparkline data={s.sparkline} positive={isGreen} />
+                        <div className="hidden sm:block"><MiniSparkline data={s.sparkline} positive={isGreen} /></div>
                       </div>
                     </div>
                   </motion.div>

@@ -525,11 +525,11 @@ export default function TopMoversPro() {
                 <div className="py-12 text-center text-xs text-neutral-500">Loading treemap structure...</div>
               ) : (
                 <div className="space-y-3">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 h-[280px]">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 h-auto md:h-[280px]">
                     {data.heatmap.children.map((sector) => {
                       const sumVal = sector.children.reduce((acc, c) => acc + c.value, 0);
                       return (
-                        <div key={sector.name} className="border border-foreground/[0.05] rounded-xl p-2.5 bg-foreground/[0.01] flex flex-col justify-between overflow-hidden">
+                        <div key={sector.name} className="border border-foreground/[0.05] rounded-xl p-2.5 bg-foreground/[0.01] flex flex-col justify-between overflow-hidden min-h-[130px] md:min-h-0">
                           <div className="text-[11px] font-bold text-neutral-400 border-b border-foreground/[0.04] pb-1 flex justify-between">
                             <span>{sector.name}</span>
                           </div>
@@ -808,7 +808,7 @@ export default function TopMoversPro() {
             initial={{ opacity: 0, scale: 0.95, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 30 }}
-            className="fixed bottom-6 right-6 z-40 max-w-sm"
+            className="fixed bottom-6 right-6 z-40 max-w-sm max-md:hidden"
           >
             <div className="bg-neutral-900 border border-brand-500/20 rounded-xl p-4.5 space-y-3 relative group">
               <button

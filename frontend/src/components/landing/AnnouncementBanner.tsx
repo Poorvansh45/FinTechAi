@@ -10,7 +10,7 @@ export function AnnouncementBanner() {
         <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
         <span>
           A New Look. A Better scanXlab.{" "}
-          <span className="text-neutral-400">Something Exciting Is Coming Soon!</span>
+          <span className="hidden text-neutral-400 sm:inline">Something Exciting Is Coming Soon!</span>
         </span>
       </p>
     </div>

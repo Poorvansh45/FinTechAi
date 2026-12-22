@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Accent, ACCENT } from "./types";
 
@@ -38,6 +38,10 @@ export function FilterPanel({
   collapsible = true,
 }: FilterPanelProps) {
   const [open, setOpen] = useState(true);
+  // Phones: start collapsed so results, not a wall of filters, fill the first screen.
+  useEffect(() => {
+    if (collapsible && window.matchMedia("(max-width: 639px)").matches) setOpen(false);
+  }, [collapsible]);
   const a = ACCENT[accent];
 
   return (

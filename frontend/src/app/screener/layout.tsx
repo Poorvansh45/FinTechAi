@@ -101,6 +101,14 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
     return () => window.removeEventListener("keydown", handler);
   }, [scanData, scannerName]);
 
+  // Phones: the tab strip scrolls sideways — keep the active scanner in view.
+  const tabsRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    tabsRef.current
+      ?.querySelector<HTMLElement>('[aria-current="page"]')
+      ?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
+
   const isActive = (href: string) =>
     href === "/screener" ? pathname === "/screener" : pathname.startsWith(href);
 
@@ -122,10 +130,10 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
         {/* ── Page header + scanner tabs (one connected block) ─────── */}
         <div className="border-b border-neutral-800/70 bg-neutral-900/30">
           <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
-            <div className="flex items-center justify-between gap-4 pb-3 pt-4 sm:pt-5">
+            <div className="flex items-center justify-between gap-4 pb-2 pt-3 sm:pb-3 sm:pt-5">
               <div className="min-w-0">
                 <p className="text-heading text-foreground">Market Screener</p>
-                <p className="mt-0.5 text-sm text-neutral-400">Discover and analyze trading setups.</p>
+                <p className="mt-0.5 hidden text-sm text-neutral-400 sm:block">Discover and analyze trading setups.</p>
               </div>
               <button
                 type="button"
@@ -139,7 +147,7 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
               </button>
             </div>
 
-            <nav aria-label="Scanners" className="-mx-4 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0">
+            <nav ref={tabsRef} aria-label="Scanners" className="-mx-4 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0">
               <div className="flex min-w-max items-center gap-1">
                 {SCANNER_TABS.map(({ href, label, icon: Icon, badge }) => {
                   const active = isActive(href);
