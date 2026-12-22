@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useContext } from "react";
+import { useMobileLimit, MobileShowMore } from "@/components/screener/MobileShowMore";
 import Link from "next/link";
 import {
   Rocket, Search, AlertCircle, Bookmark, Sparkles,
@@ -53,6 +54,7 @@ const formatVolume = (v?: number | null): string =>
   v == null || !isFinite(v) ? "—" : formatCompact(v);
 
 export default function LaunchPadPage() {
+  const mobileLimit = useMobileLimit();
   const [stocks, setStocks] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -381,10 +383,10 @@ export default function LaunchPadPage() {
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredStocks.map((s) => (
+          {filteredStocks.map((s, idx) => (
             <div 
               key={s.symbol}
-              className="group relative overflow-hidden rounded-xl border border-neutral-800 hover:border-brand-500/40 bg-neutral-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.01]"
+              className={`${mobileLimit.cardClass(idx)} group relative overflow-hidden rounded-xl border border-neutral-800 hover:border-brand-500/40 bg-neutral-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.01]`}
             >
               
               {/* Header */}
@@ -507,6 +509,8 @@ export default function LaunchPadPage() {
           ))}
         </div>
       )}
+
+      <MobileShowMore total={filteredStocks.length} shown={mobileLimit.shown} onMore={mobileLimit.showMore} />
 
       {/* ── Footer: glossary + FAQ ────────────────────────────────── */}
       <StrategyFooter terms={LAUNCHPAD_TERMS} faqs={LAUNCHPAD_FAQS} accent="blue" />

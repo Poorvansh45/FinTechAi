@@ -144,7 +144,7 @@ function NotificationsButton() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button type="button" aria-label="Notifications" className={ICON_BUTTON}>
+        <button type="button" aria-label="Notifications" className={cn(ICON_BUTTON, 'max-sm:hidden')}>
           <Bell className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
         </button>
       </PopoverTrigger>
@@ -402,8 +402,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex-1" />
 
           {/* Right cluster */}
-          <div className="flex items-center gap-1">
-            {!isAuthPage && !isLandingPage && <MarketSelector className="mr-1" />}
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            {!isAuthPage && !isLandingPage && <MarketSelector className="mr-0.5 sm:mr-1" />}
             <ThemeToggle />
 
             {!isAuthPage && isLandingPage && (
@@ -427,7 +427,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <Link
                       href="/auth?mode=signin"
                       onClick={handleAuthNavigation('/auth?mode=signin')}
-                      className="inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-body font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                      className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-lg bg-primary px-3.5 text-body font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                     >
                       Sign in
                     </Link>

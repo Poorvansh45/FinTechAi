@@ -550,12 +550,12 @@ export default function WatchlistsPage() {
                 </div>
 
                 {/* Tabs */}
-                <div className="flex gap-1 bg-neutral-900 border border-neutral-800 rounded-xl p-1">
+                <div className="flex gap-1 overflow-x-auto scrollbar-none bg-neutral-900 border border-neutral-800 rounded-xl p-1">
                   {TABS.map(({ key, label }) => (
                     <button
                       key={key}
                       onClick={() => setActiveTab(key)}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-medium transition-all ${
+                      className={`flex-1 whitespace-nowrap py-2 px-3 rounded-lg text-xs font-medium transition-all ${
                         activeTab === key
                           ? "bg-brand-600/20 text-brand-300 border border-brand-500/30"
                           : "text-neutral-500 hover:text-neutral-300"

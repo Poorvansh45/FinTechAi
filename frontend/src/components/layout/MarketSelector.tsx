@@ -53,7 +53,7 @@ export function MarketSelector({ className }: { className?: string }) {
           type="button"
           aria-label="Market: Indian Markets"
           className={cn(
-            'group inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-muted/40 px-2.5 text-body font-medium text-foreground transition-colors',
+            'group inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-muted/40 px-2 text-body sm:px-2.5 font-medium text-foreground transition-colors',
             'hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent',
             className
           )}
@@ -62,7 +62,7 @@ export function MarketSelector({ className }: { className?: string }) {
           <span className="hidden whitespace-nowrap xl:inline">Indian Markets</span>
           <ChevronDown
             aria-hidden
-            className="h-3.5 w-3.5 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+            className="h-3.5 w-3.5 text-muted-foreground transition-transform group-data-[state=open]:rotate-180 max-sm:hidden"
           />
         </button>
       </DropdownMenuTrigger>

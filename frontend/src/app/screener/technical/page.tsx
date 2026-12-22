@@ -5,7 +5,7 @@ import { screenerService } from "@/services/screenerService";
 import AddToWatchlistModal from "@/components/watchlists/AddToWatchlistModal";
 import SavedFiltersPanel from "@/components/screener/SavedFiltersPanel";
 import { useScreenerExport } from "@/hooks/useScreenerUtils";
-import { Download, Search, SearchX, Info } from "lucide-react";
+import { Download, Search, SearchX, Info, ChevronDown } from "lucide-react";
 import { ScannerContext } from "../context";
 import {
   RangeFilter,
@@ -118,6 +118,9 @@ const flatToFilters = (flat: Record<string, any>): FilterState => {
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function ScreenerPage() {
   const [allStocks, setAllStocks]   = useState<any[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(true);
+  // Phones: the 5 range filters are ~1000px tall — start collapsed, results first.
+  useEffect(() => { if (window.matchMedia("(max-width: 767px)").matches) setFiltersOpen(false); }, []);
   const [loading, setLoading]       = useState(false);
   const [error, setError]           = useState<string | null>(null);
   const [filters, setFilters]       = useState<FilterState>(defaultFilters());
@@ -244,10 +247,18 @@ export default function ScreenerPage() {
       </div>
 
       {/* Filters */}
-      <form onSubmit={handleApply} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+      <form onSubmit={handleApply} className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 sm:p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <h2 className="font-semibold text-sm text-foreground">Filter Conditions</h2>
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              className="flex items-center gap-1.5 md:pointer-events-none"
+            >
+              <h2 className="font-semibold text-sm text-foreground">Filter Conditions</h2>
+              <ChevronDown size={14} aria-hidden className={`text-neutral-500 transition-transform md:hidden ${filtersOpen ? "" : "-rotate-90"}`} />
+            </button>
             {activeCount > 0 && (
               <span className="bg-primary text-primary-foreground text-xs px-2 py-0.5 rounded-md">{activeCount} active</span>
             )}
@@ -257,7 +268,7 @@ export default function ScreenerPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 mb-4">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 mb-4 ${filtersOpen ? "" : "max-md:hidden"}`}>
           {FILTERS.map((ind) => {
             const f = filters[ind.key];
             return (
@@ -290,7 +301,7 @@ export default function ScreenerPage() {
         </div>
 
         {/* EMA explanation */}
-        <div className="bg-brand-500/5 border border-brand-500/20 rounded-xl px-4 py-2 text-xs text-neutral-300 mb-4">
+        <div className={`bg-brand-500/5 border border-brand-500/20 rounded-xl px-4 py-2 text-xs text-neutral-300 mb-4 ${filtersOpen ? "" : "max-md:hidden"}`}>
           <Info className="mr-1 inline h-3.5 w-3.5 align-text-bottom" aria-hidden /> <strong>EMA Dist %</strong> = (Price − EMA) / EMA × 100 · Positive = above EMA (bullish) · Comparable across all price levels
         </div>
 

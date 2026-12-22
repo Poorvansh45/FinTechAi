@@ -41,7 +41,71 @@ export function TradeTable({
 }: Props) {
   return (
     <div className="glass-card overflow-hidden terminal-row-hover">
-      <div className="overflow-auto" style={{ maxHeight }}>
+      {/* Phones: one card per trade (a 10-column table is unreadable at 375px) */}
+      <ul className="divide-y divide-foreground/5 md:hidden">
+        {trades.length === 0 ? (
+          <li className="py-10 text-center text-sm text-muted-foreground">
+            No trades.{' '}
+            {emptyAction && (
+              <button type="button" onClick={emptyAction} className="text-brand-400 hover:underline">
+                Add one →
+              </button>
+            )}
+          </li>
+        ) : (
+          trades.map((t, i) => {
+            const m = derive(t);
+            const pnl = m.pnl;
+            const isSel = selectedId === t.id;
+            const tag = t.setupTag ?? setupName(t.setupId);
+            const session = getTradeSession(t);
+            return (
+              <li
+                key={t.id || i}
+                onClick={() => onSelect(isSel ? null : t)}
+                className="flex cursor-pointer items-start gap-3 px-3 py-3"
+                style={isSel ? { background: 'rgb(var(--brand-500) / 0.08)', borderLeft: '2px solid rgb(var(--brand-500))' } : undefined}
+              >
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold">{t.instrument}</span>
+                    <span className={t.side === 'Buy' ? 'profit-badge' : 'loss-badge'}>{t.side}</span>
+                    <span className={`inline-block max-w-[140px] truncate rounded border px-1.5 py-0.5 text-[11px] font-medium ${setupTagStyle(tag)}`}>
+                      {tag}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] tabular-nums text-muted-foreground">
+                    <span>
+                      {t.entryPrice} → {t.exitPrice ?? <span className="font-bold text-warning-400">OPEN</span>}
+                    </span>
+                    {m.rr != null && <span>RR {m.rr.toFixed(1)}</span>}
+                    {session && <span>{session}</span>}
+                    {t.confidence != null && <span>Conf {t.confidence}</span>}
+                  </div>
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-1">
+                  <span className={`text-sm font-bold tabular-nums ${pnl == null ? 'text-muted-foreground' : pnl >= 0 ? 'profit' : 'loss'}`}>
+                    {pnl == null ? '—' : `${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}`}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${t.instrument} trade`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDelete(t.id);
+                    }}
+                    className="rounded p-1.5 text-muted-foreground hover:text-negative-400"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </li>
+            );
+          })
+        )}
+      </ul>
+
+      <div className="hidden overflow-auto md:block" style={{ maxHeight }}>
         <table className="w-full text-[11px]">
           <thead className="sticky top-0 z-10" style={{ background: 'rgb(var(--background) / 0.95)', backdropFilter: 'blur(8px)' }}>
             <tr className="border-b border-foreground/5 text-muted-foreground">

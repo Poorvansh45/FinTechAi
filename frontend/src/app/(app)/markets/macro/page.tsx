@@ -376,7 +376,7 @@ export default function MacroIntel() {
             <div className="flex-1 grid grid-cols-1 md:grid-cols-12 relative min-h-[360px]">
               
               {/* Checkbox Sidebar Overlay (col-span-3) */}
-              <div className="md:col-span-3 border-r border-foreground/[0.06] p-4 space-y-3 bg-neutral-950/20 flex flex-col justify-between">
+              <div className="order-2 md:order-none md:col-span-3 md:border-r border-t md:border-t-0 border-foreground/[0.06] p-4 space-y-3 bg-neutral-950/20 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="text-[11px] font-bold text-neutral-500 mb-2 font-mono">
                     Situation Layers
@@ -427,7 +427,7 @@ export default function MacroIntel() {
               </div>
 
               {/* Map View Frame (col-span-9) */}
-              <div className="md:col-span-9 relative flex items-center justify-center p-3 bg-neutral-950/20">
+              <div className="order-1 md:order-none md:col-span-9 relative flex items-center justify-center p-3 bg-neutral-950/20">
                 {/* SVG Dotted Map Background */}
                 <div className="w-full relative aspect-[2/1] bg-neutral-950 rounded-xl overflow-hidden border border-foreground/[0.03] shadow-inner">
                   <Image
