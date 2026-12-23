@@ -24,6 +24,10 @@ export interface NavModule {
   items?: NavItem[];
 }
 
+/** "New" tag for Sector Xpert; stops showing on its own after this date (launched 2026-12-22). */
+const SECTOR_XPERT_NEW_UNTIL = Date.parse('2027-01-05T00:00:00+05:30');
+export const SECTOR_XPERT_BADGE: string | undefined = Date.now() < SECTOR_XPERT_NEW_UNTIL ? 'New' : undefined;
+
 export const NAV_MODULES: NavModule[] = [
   {
     id: 'markets',
@@ -42,7 +46,7 @@ export const NAV_MODULES: NavModule[] = [
     label: 'Screener',
     href: '/screener',
     items: [
-      { href: '/screener',              label: 'Technical Screener', icon: Filter,     desc: 'RSI, EMA %, MACD distance'     },
+      { href: '/screener/technical',    label: 'Technical Screener', icon: Filter,     desc: 'RSI, EMA %, MACD distance'     },
       { href: '/screener/smc',          label: 'SMC Scanner',        icon: Layers,     desc: 'BOS, CHoCH, demand zones'      },
       { href: '/screener/volume',       label: 'Volume Surge',       icon: Waves,      desc: 'Per-surge history & stats'     },
       { href: '/screener/fvg',          label: 'FVG Scanner',        icon: ScanLine,   desc: 'ICT fair value gaps scored'    },
@@ -53,9 +57,9 @@ export const NAV_MODULES: NavModule[] = [
     id: 'sector-xpert',
     label: 'Sector Xpert',
     href: '/sector-xpert',
-    badge: 'Beta',
+    badge: SECTOR_XPERT_BADGE,
     items: [
-      { href: '/sector-xpert', label: 'Sector Xpert', icon: PieChart, desc: 'Explore India\'s market sectors & leadership', badge: 'Beta' },
+      { href: '/sector-xpert', label: 'Sector Xpert', icon: PieChart, desc: 'Explore India\'s market sectors & leadership', badge: SECTOR_XPERT_BADGE },
     ],
   },
   {

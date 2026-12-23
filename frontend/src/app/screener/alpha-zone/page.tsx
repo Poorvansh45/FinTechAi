@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useContext } from "react";
 import { useMobileLimit, MobileShowMore } from "@/components/screener/MobileShowMore";
 import Link from "next/link";
 import {
-  Shield, Search, AlertCircle, Bookmark, Sparkles,
+  Shield, AlertCircle, Bookmark, Sparkles,
   ExternalLink, Layers, Award, Target, Loader2
 } from "lucide-react";
 import { screenerService } from "@/services/screenerService";
@@ -12,9 +12,9 @@ import AddToWatchlistModal from "@/components/watchlists/AddToWatchlistModal";
 import { ScannerContext } from "../context";
 import { SignalBadge, TradePlanStrip, ExplainPanel, StrategyFooter } from "@/components/screener/QuantLab";
 import {
-  FilterPanel,
-  FilterSelect,
-  RangeFilter,
+  FilterBar,
+  BarSelect,
+  BarRange,
   EMPTY_RANGE,
   isRangeActive,
   formatCompact,
@@ -32,8 +32,8 @@ const VOLUME_BOUNDS: [number, number] = [0, 10_000_000];
 function buildAZRationale(s: any): string {
   const distTxt = s.distance_pct === 0 ? "inside" : `${s.distance_pct}% away from`;
   return (
-    `Price ₹${s.ltp} is ${distTxt} a ${s.zone_type} institutional demand zone ` +
-    `(₹${s.zone_low}–₹${s.zone_high}) — an area where large buyers previously stepped in. ` +
+    `Price ${s.ltp} is ${distTxt} a ${s.zone_type} institutional demand zone ` +
+    `(${s.zone_low}–${s.zone_high}) — an area where large buyers previously stepped in. ` +
     `SMC structure scores ${s.institutional_score}/100. Entry is set at the top of the zone with ` +
     `the stop below it; the target is derived at a ${s.risk_reward} reward from the real zone size.`
   );
@@ -206,72 +206,58 @@ export default function AlphaZonePage() {
             A full scan is currently running — these results are from the last completed scan and will
             refresh automatically once it finishes.
           </span>
-          <Link href="/screener" className="ml-auto flex-shrink-0 text-warning-200 underline hover:text-foreground transition-colors">
-            View progress
-          </Link>
         </div>
       )}
 
       {/* ── Filters ──────────────────────────────────────────────── */}
-      <FilterPanel
+      <FilterBar
         activeCount={activeCount}
         onReset={resetFilters}
-        accent="cyan"
-        columns={3}
-        footer={
-          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-            <div className="relative w-full sm:max-w-xs">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500">
-                <Search size={14} />
-              </span>
-              <input
-                type="text"
-                placeholder="Search symbol or company..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-lg border border-neutral-800 bg-neutral-950 py-2 pl-9 pr-3 text-sm text-foreground placeholder-neutral-600 transition-colors focus:border-brand-500 focus:outline-none"
-              />
-            </div>
-            <button
-              onClick={runScan}
-              disabled={loading}
-              className="w-full rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 active:scale-98 sm:w-auto"
-            >
-              {loading ? "Scanning Institutional Blocks…" : "Apply Filters"}
-            </button>
-          </div>
-        }
+        search={search}
+        onSearch={setSearch}
+        onApply={runScan}
+        applying={loading}
       >
-        <FilterSelect
-          label="Zone Freshness"
+        <BarSelect
+          label="Zone freshness"
           value={freshness}
           onChange={setFreshness}
-          accent="cyan"
           options={[
-            { value: "all", label: "All Freshness" },
+            { value: "all", label: "All freshness" },
             { value: "hot_pick", label: "Hot Pick" },
-            { value: "fresh", label: "Fresh (Unmitigated)" },
-            { value: "retested", label: "Retested Once" },
+            { value: "fresh", label: "Fresh (unmitigated)" },
+            { value: "retested", label: "Retested once" },
           ]}
         />
 
-        <FilterSelect
-          label="Distance from Zone"
+        <BarSelect
+          label="Distance from zone"
           value={distance}
           onChange={setDistance}
-          accent="cyan"
           options={[
-            { value: "all", label: "All Distances" },
-            { value: "inside", label: "Inside Zone (0%)" },
+            { value: "all", label: "All distances" },
+            { value: "inside", label: "Inside zone (0%)" },
             { value: "within_2", label: "Within 2%" },
             { value: "within_5", label: "Within 5%" },
           ]}
         />
 
-        {/* Projected return is a floor only — this endpoint exposes min_return
+        <BarSelect
+          label="Expected holding"
+          value={holdingPeriod}
+          onChange={setHoldingPeriod}
+          options={[
+            { value: "all", label: "Any holding" },
+            { value: "30", label: "30 days target" },
+            { value: "60", label: "60 days target" },
+            { value: "90", label: "90 days target" },
+          ]}
+        />
+
+        {/* Projected return is a floor only: this endpoint exposes min_return
             with no upper bound, so the filter stays single-ended. */}
-        <RangeFilter
-          label="Projected Return"
+        <BarRange
+          label="Projected return"
           description="Minimum projected return for the setup."
           value={{ min: minReturn === "" ? null : Number(minReturn), max: null }}
           onChange={(n) => setMinReturn(n.min === null ? "" : String(n.min))}
@@ -288,36 +274,21 @@ export default function AlphaZonePage() {
           ]}
         />
 
-        <FilterSelect
-          label="Expected Holding"
-          value={holdingPeriod}
-          onChange={setHoldingPeriod}
-          accent="cyan"
-          options={[
-            { value: "all", label: "Any Holding" },
-            { value: "30", label: "30 Days Target" },
-            { value: "60", label: "60 Days Target" },
-            { value: "90", label: "90 Days Target" },
-          ]}
-        />
-
-        <RangeFilter
+        <BarRange
           label="Price"
           value={price}
           onChange={setPrice}
           min={PRICE_BOUNDS[0]}
           max={PRICE_BOUNDS[1]}
           step={10}
-          unit="₹"
-          unitPosition="prefix"
-          format={(v) => `₹${v.toLocaleString("en-IN")}`}
+          format={(v) => v.toLocaleString("en-IN")}
           presets={PRICE_PRESETS}
           accent="cyan"
           description="Last traded price of the stock."
         />
 
-        <RangeFilter
-          label="Avg Volume"
+        <BarRange
+          label="Avg volume"
           value={vol}
           onChange={setVol}
           min={VOLUME_BOUNDS[0]}
@@ -328,7 +299,7 @@ export default function AlphaZonePage() {
           accent="cyan"
           description="20-day average traded volume (liquidity)."
         />
-      </FilterPanel>
+      </FilterBar>
 
       {/* ── Error state ───────────────────────────────────────────── */}
       {error && (
@@ -365,14 +336,8 @@ export default function AlphaZonePage() {
           <Shield size={40} className="text-neutral-600" />
           <p className="text-neutral-400 font-semibold text-base">No scan yet</p>
           <p className="text-neutral-500 text-xs max-w-sm">
-            Alpha Zone setups are built by a full scan — run one to see results here.
+            Alpha Zone setups are built by a full scan — results appear here once a scan has completed.
           </p>
-          <Link
-            href="/screener"
-            className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
-          >
-            Go to Overview &amp; Run Full Scan
-          </Link>
         </div>
       ) : filteredStocks.length === 0 ? (
         <div className="flex flex-col items-center py-20 text-center space-y-3 bg-neutral-900/20 border border-neutral-800/60 rounded-xl">
@@ -447,7 +412,7 @@ export default function AlphaZonePage() {
                 scores={s.score_breakdown}
                 accent="cyan"
                 rows={[
-                  { label: "Demand Zone", value: `₹${s.zone_low}–₹${s.zone_high}` },
+                  { label: "Demand Zone", value: `${s.zone_low}–${s.zone_high}` },
                   { label: "Distance", value: s.distance_pct === 0 ? "Inside" : `${s.distance_pct}%` },
                   { label: "Zone Type", value: s.zone_type },
                   { label: "Strength", value: s.zone_strength },

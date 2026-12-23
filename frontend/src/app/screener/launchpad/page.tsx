@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useContext } from "react";
 import { useMobileLimit, MobileShowMore } from "@/components/screener/MobileShowMore";
 import Link from "next/link";
 import {
-  Rocket, Search, AlertCircle, Bookmark, Sparkles,
+  Rocket, AlertCircle, Bookmark, Sparkles,
   ExternalLink, TrendingUp, HelpCircle, Check, Loader2
 } from "lucide-react";
 import { screenerService } from "@/services/screenerService";
@@ -12,9 +12,9 @@ import AddToWatchlistModal from "@/components/watchlists/AddToWatchlistModal";
 import { ScannerContext } from "../context";
 import { SignalBadge, TradePlanStrip, ExplainPanel, StrategyFooter } from "@/components/screener/QuantLab";
 import {
-  FilterPanel,
-  FilterSelect,
-  RangeFilter,
+  FilterBar,
+  BarSelect,
+  BarRange,
   EMPTY_RANGE,
   isRangeActive,
   formatCompact,
@@ -42,10 +42,10 @@ function buildRationale(s: any): string {
   const dist = s.fvg_dist_pct ?? s.nearest_fvg_dist;
   const ema = s.ema_200_dist_pct ?? s.ema_200_dist;
   return (
-    `Price ₹${s.cmp ?? s.entry} is holding ${dist}% above a fresh bullish Fair Value Gap ` +
-    `(₹${s.fvg_low}–₹${s.fvg_high}, gap ${s.gap_pct}%, formed ${s.days_since_formation} day(s) ago) ` +
+    `Price ${s.cmp ?? s.entry} is holding ${dist}% above a fresh bullish Fair Value Gap ` +
+    `(${s.fvg_low}–${s.fvg_high}, gap ${s.gap_pct}%, formed ${s.days_since_formation} day(s) ago) ` +
     `that now acts as demand support. The trend is constructive at ${ema}% versus the 200 EMA. ` +
-    `The stop sits just below the gap using ATR${s.atr_14 ? ` (₹${s.atr_14})` : ""}, with the target ` +
+    `The stop sits just below the gap using ATR${s.atr_14 ? ` (${s.atr_14})` : ""}, with the target ` +
     `at a ${s.risk_reward} reward — every level is derived from real price structure.`
   );
 }
@@ -212,85 +212,57 @@ export default function LaunchPadPage() {
             A full scan is currently running — these results are from the last completed scan and will
             refresh automatically once it finishes.
           </span>
-          <Link href="/screener" className="ml-auto flex-shrink-0 text-warning-200 underline hover:text-foreground transition-colors">
-            View progress
-          </Link>
         </div>
       )}
 
       {/* ── Filters ──────────────────────────────────────────────── */}
-      <FilterPanel
+      <FilterBar
         activeCount={activeCount}
         onReset={resetFilters}
-        accent="blue"
-        columns={3}
-        footer={
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:max-w-sm">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500">
-                <Search size={14} />
-              </span>
-              <input
-                type="text"
-                placeholder="Search symbol or company..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-800 bg-neutral-950 pl-9 pr-3 text-sm text-foreground placeholder-neutral-600 transition-colors focus:border-brand-500 focus:outline-none"
-              />
-            </div>
-            <button
-              onClick={runScan}
-              disabled={loading}
-              className="h-9 w-full rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
-            >
-              {loading ? "Scanning Universe…" : "Re-Run Scanner"}
-            </button>
-          </div>
-        }
+        search={search}
+        onSearch={setSearch}
+        onApply={runScan}
+        applying={loading}
       >
-        <FilterSelect
-          label="Market Index"
+        <BarSelect
+          label="Market index"
           value={market}
           onChange={setMarket}
-          accent="blue"
           options={[
-            { value: "all", label: "All NSE Stocks" },
+            { value: "all", label: "All NSE stocks" },
             { value: "nifty50", label: "Nifty 50" },
             { value: "nifty_next50", label: "Nifty Next 50" },
-            { value: "nifty200", label: "Nifty 200 Universe" },
+            { value: "nifty200", label: "Nifty 200 universe" },
           ]}
         />
 
-        <FilterSelect
+        <BarSelect
           label="Risk"
           value={risk}
           onChange={setRisk}
-          accent="blue"
           options={[
-            { value: "all", label: "Any Risk" },
+            { value: "all", label: "Any risk" },
             { value: "Low", label: "Low" },
             { value: "Medium", label: "Medium" },
             { value: "High", label: "High" },
           ]}
         />
 
-        <RangeFilter
+        <BarRange
           label="Price"
           value={price}
           onChange={setPrice}
           min={PRICE_BOUNDS[0]}
           max={PRICE_BOUNDS[1]}
           step={10}
-          unit="₹"
-          unitPosition="prefix"
-          format={(v) => `₹${v.toLocaleString("en-IN")}`}
+          format={(v) => v.toLocaleString("en-IN")}
           presets={PRICE_PRESETS}
           accent="blue"
           description="Current market price."
         />
 
-        <RangeFilter
-          label="Expected Return"
+        <BarRange
+          label="Expected return"
           value={ret}
           onChange={setRet}
           min={RETURN_BOUNDS[0]}
@@ -302,8 +274,8 @@ export default function LaunchPadPage() {
           description="Target return implied by the trade plan."
         />
 
-        <RangeFilter
-          label="Avg Volume"
+        <BarRange
+          label="Avg volume"
           value={vol}
           onChange={setVol}
           min={VOLUME_BOUNDS[0]}
@@ -315,8 +287,8 @@ export default function LaunchPadPage() {
           description="20-day average traded volume (liquidity)."
         />
 
-        <RangeFilter
-          label="FVG Zone Size"
+        <BarRange
+          label="FVG zone size"
           value={gap}
           onChange={setGap}
           min={GAP_BOUNDS[0]}
@@ -327,7 +299,7 @@ export default function LaunchPadPage() {
           accent="blue"
           description="Gap height as % of the FVG floor. LaunchPad caps gaps at 10%."
         />
-      </FilterPanel>
+      </FilterBar>
 
       {/* ── Error state ───────────────────────────────────────────── */}
       {error && (
@@ -364,14 +336,8 @@ export default function LaunchPadPage() {
           <Rocket size={40} className="text-neutral-600" />
           <p className="text-neutral-400 font-semibold text-base">No scan yet</p>
           <p className="text-neutral-500 text-xs max-w-sm">
-            LaunchPad setups are built by a full scan — run one to see results here.
+            LaunchPad setups are built by a full scan — results appear here once a scan has completed.
           </p>
-          <Link
-            href="/screener"
-            className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all"
-          >
-            Go to Overview &amp; Run Full Scan
-          </Link>
         </div>
       ) : filteredStocks.length === 0 ? (
         <div className="flex flex-col items-center py-20 text-center space-y-3 bg-neutral-900/20 border border-neutral-800/60 rounded-xl">
@@ -472,7 +438,7 @@ export default function LaunchPadPage() {
                 scores={s.confidence_breakdown}
                 accent="blue"
                 rows={[
-                  { label: "FVG Zone", value: `₹${s.fvg_low}–₹${s.fvg_high}` },
+                  { label: "FVG Zone", value: `${s.fvg_low}–${s.fvg_high}` },
                   { label: "Gap %", value: `${s.gap_pct}%` },
                   { label: "FVG Age", value: `${s.days_since_formation}d` },
                   { label: "vs EMA200", value: `${s.ema_200_dist_pct ?? s.ema_200_dist}%` },

@@ -121,7 +121,7 @@ export default function HomePage() {
         className="mx-auto grid max-w-7xl gap-10 px-4 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:pb-12 lg:pt-10"
       >
         <div className="max-w-xl space-y-6 lg:max-w-none">
-          <p className="font-mono text-label uppercase tracking-wide text-neutral-400">
+          <p className="font-mono text-label text-neutral-400">
             A setup is not a decision.
           </p>
 
@@ -140,16 +140,16 @@ export default function HomePage() {
             {isAuthenticated ? (
               <>
                 <LightBeamButton href="/home">
-                  Launch Platform <ArrowRight className="h-4 w-4" />
+                  Launch platform <ArrowRight className="h-4 w-4" />
                 </LightBeamButton>
-                <Link href="#product" className={SECONDARY_BTN}>See Ecosystem</Link>
+                <Link href="#product" className={SECONDARY_BTN}>See ecosystem</Link>
               </>
             ) : (
               <>
                 <LightBeamButton href="/auth?mode=signin" onClick={handleAuthNavigation("/auth?mode=signin")}>
-                  Sign In <ArrowRight className="h-4 w-4" />
+                  Sign in <ArrowRight className="h-4 w-4" />
                 </LightBeamButton>
-                <Link href="#product" className={SECONDARY_BTN}>See Ecosystem</Link>
+                <Link href="#product" className={SECONDARY_BTN}>See ecosystem</Link>
               </>
             )}
           </div>
@@ -170,7 +170,7 @@ export default function HomePage() {
               ["Rule-based", "Setups you can verify, not black-box signals"],
             ].map(([value, label]) => (
               <div key={value} className="space-y-1">
-                <dt className="text-subheading font-semibold text-foreground">{value}</dt>
+                <dt className="text-subheading font-medium text-foreground">{value}</dt>
                 <dd className="text-caption leading-snug text-neutral-400">{label}</dd>
               </div>
             ))}
@@ -196,9 +196,7 @@ export default function HomePage() {
               href={m.href}
               className="group flex w-[78%] shrink-0 snap-start flex-col gap-3 rounded-lg border border-neutral-800 bg-neutral-900 p-5 transition-colors hover:border-neutral-700 sm:w-auto sm:shrink"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500/10 text-brand-400">
-                <m.icon className="h-[18px] w-[18px]" />
-              </span>
+              <m.icon className="h-5 w-5 text-neutral-400" aria-hidden />
               <h3 className="text-subheading text-foreground">{m.title}</h3>
               <p className="flex-1 text-sm leading-relaxed text-neutral-400">{m.desc}</p>
               <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-400">
@@ -268,7 +266,7 @@ export default function HomePage() {
             ))}
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-md border border-brand-500/40 bg-brand-500/10 px-2.5 py-1 text-caption font-medium text-brand-300">
-            🎄 Christmas Offer · {Math.round(MONTHLY_DISCOUNT * 100)}% OFF monthly · {Math.round(YEARLY_DISCOUNT * 100)}% OFF yearly
+            Christmas offer: {Math.round(MONTHLY_DISCOUNT * 100)}% off monthly, {Math.round(YEARLY_DISCOUNT * 100)}% off yearly
           </span>
         </div>
 
@@ -305,7 +303,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className={`${SECONDARY_BTN} mt-6 w-full`}
             >
-              Get Started
+              Get started
             </Link>
           </div>
 
@@ -341,7 +339,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className="mt-6 w-full"
             >
-              Get Started
+              Get started
             </LightBeamButton>
           </div>
 
@@ -371,7 +369,7 @@ export default function HomePage() {
               onClick={handleAuthNavigation("/auth?mode=signin")}
               className={`${SECONDARY_BTN} mt-6 w-full`}
             >
-              Get Started
+              Get started
             </Link>
           </div>
         </div>
@@ -389,11 +387,11 @@ export default function HomePage() {
           <div className="mt-6 flex justify-center">
             {isAuthenticated ? (
               <LightBeamButton href="/home">
-                Launch Platform <ArrowRight className="h-4 w-4" />
+                Launch platform <ArrowRight className="h-4 w-4" />
               </LightBeamButton>
             ) : (
               <LightBeamButton href="/auth?mode=signin" onClick={handleAuthNavigation("/auth?mode=signin")}>
-                Sign In <ArrowRight className="h-4 w-4" />
+                Sign in <ArrowRight className="h-4 w-4" />
               </LightBeamButton>
             )}
           </div>
@@ -408,7 +406,7 @@ export default function HomePage() {
             onClick={handleAuthNavigation("/auth?mode=signin")}
             className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Get Started <ArrowRight className="h-4 w-4" />
+            Get started <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       )}

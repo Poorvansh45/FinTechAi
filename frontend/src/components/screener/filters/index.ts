@@ -1,4 +1,5 @@
 export { RangeFilter } from "./RangeFilter";
+export { FilterBar, BarSelect, BarRange, BarToggle } from "./FilterBar";
 export { DualRangeSlider } from "./DualRangeSlider";
 export { FilterPanel, FilterSelect, FilterToggle } from "./FilterPanel";
 export {

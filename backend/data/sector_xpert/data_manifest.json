@@ -1,0 +1,194 @@
+{
+  "data_as_of": "2026-12-04",
+  "run_id": "20261206T181300Z",
+  "generated_at": "2026-12-06T18:13:00.339603Z",
+  "pipeline_version": "0.5.0",
+  "freshness": {
+    "expected_as_of": "2026-12-04",
+    "upstream_state": "fresh",
+    "upstream_reason": "",
+    "upstream_latest": null
+  },
+  "required": {
+    "universe": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 2608,
+      "hash": "sha256:ec4b4643720cf9a5cba477cbed4afc8b56f157b2bd11c0d28b9ed13b39ff6a05"
+    },
+    "sectors": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 2608,
+      "hash": "sha256:ec4b4643720cf9a5cba477cbed4afc8b56f157b2bd11c0d28b9ed13b39ff6a05"
+    },
+    "prices": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:13:04.964389+00:00",
+      "last_fresh": "2026-12-04",
+      "duration_sec": 4.89
+    },
+    "returns": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 2597,
+      "hash": "sha256:9049617f799661fe81937de32aeffcefeb51b341d245e22e72f186b251dccbe1"
+    },
+    "master": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 2570,
+      "hash": "sha256:b72ca1ca8a0e5905b9321144033d9fa23ce88ed3d67b00116da7c52719926bac"
+    },
+    "validate": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "hash": "sha256:7bb79762c5abdc9ab5aec55d8145bb4a01101dc7709b414450f27a42cef63dcf"
+    },
+    "sector_series": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:37:52.431349+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 36102,
+      "hash": "sha256:a02d9167596f290104d4e3259a99e14b9b970beef8df034d434010df2001ba57"
+    },
+    "sector_indicators": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:37:55.444122+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 36102,
+      "hash": "sha256:e94a8117be257e208b2c172392497cc9181a4ddad17207dc1e39a8d4b465330a"
+    },
+    "sector_ranking": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:37:57.380634+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 22,
+      "hash": "sha256:4b41713d3b1cdb4879b27834d8ad93c3bd9ff25643b251ddf975268f0bdf53e6"
+    },
+    "nifty_series": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 1639,
+      "hash": "sha256:58a7abc810505c5d46b0ffd3fd1181fe975c2a2c17677f3fd35deefb2d29051e"
+    },
+    "closes_wide": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:38:09.064924+00:00",
+      "last_fresh": "2026-12-04",
+      "hash": "sha256:0601439191ff2e245f217c166a132492bfc8c640d359cb39536a641ea8d2cbaa"
+    },
+    "stock_technicals": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:38:14.317767+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 1021,
+      "hash": "sha256:b54e6bef4683a5942c24c83b8ab04766112da181362a5580fb8ca287f1601fbf"
+    },
+    "stock_fundamentals": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:12:16.818451+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 9907,
+      "hash": "sha256:d8b2a24ea788ac5aefa53fe6ff79bbd667baf5095a23bbb85b152229ae10dff0"
+    },
+    "index_membership": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:40:24.164625+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 2098,
+      "hash": "sha256:de230740ffd7d49b1f60e3777395127b27532cbd07f706d6cb94e1216d58516a"
+    },
+    "index_series": {
+      "status": "ok",
+      "last_fresh": "2026-12-04"
+    },
+    "stock_moves": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:40:58.037667+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 25,
+      "hash": "sha256:4ce630d4c6bc39f2889b05053824f0dc81f7d7b9babd17bf618b23cc526b2dfb"
+    },
+    "stock_events": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 263,
+      "hash": "sha256:900b560679319a1444d09c5cb5aedf636163b857302a5bec0cd3d7329ba067cb"
+    },
+    "stock_shortlist": {
+      "status": "ok",
+      "finished_at": "2026-12-06T17:41:13.499555+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 20,
+      "hash": "sha256:90ffc238e101b796a1be0a2eb9caeae8b9972cb9b638775bd02dfc223f7820ce"
+    }
+  },
+  "optional": {
+    "stock_upstox_ratios": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:13:10.135114+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 2625,
+      "hash": "sha256:b5605706d014bee269d69f7140ca83c8c816880d4b62b801dcb72bb7a4aef3e1",
+      "coverage": 1.0,
+      "duration_sec": 4.2
+    },
+    "stock_bse_fundamentals": {
+      "status": "skipped",
+      "last_fresh": "2026-09-16",
+      "reason": "skipped by flag"
+    },
+    "stock_pe_series": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:13:18.814614+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 428441,
+      "hash": "sha256:45960231d23af0d115ef0e15928390c55c3c9ebe69189a26942524a9307a9656",
+      "duration_sec": 8.76
+    },
+    "stock_pe_history": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:13:26.134374+00:00",
+      "last_fresh": "2026-12-04",
+      "rows": 6012,
+      "hash": "sha256:801dc0f6c1a22dcb106ffd3e555f30641c2355e2b9477d77f546302c01ad7f72",
+      "duration_sec": 5.48
+    },
+    "stock_pe_rerating": {
+      "status": "ok",
+      "finished_at": "2026-12-06T18:13:31.206982Z",
+      "last_fresh": "2026-12-04",
+      "rows": 1014,
+      "hash": "sha256:f5c243af83618eb6a1cb5c62940512eedb06b841f375fe4e54aff0065dd5dcde",
+      "duration_sec": 3.77
+    },
+    "nse_events": {
+      "status": "ok",
+      "last_fresh": "2026-12-04",
+      "rows": 263,
+      "hash": "sha256:900b560679319a1444d09c5cb5aedf636163b857302a5bec0cd3d7329ba067cb",
+      "duration_sec": 1.95
+    },
+    "stock_move_explanations": {
+      "status": "skipped",
+      "last_fresh": "2026-12-06",
+      "reason": "skipped by flag"
+    }
+  },
+  "gates_passed": [
+    "master_exists",
+    "universe_size_ok",
+    "no_nan_required_cols",
+    "cross_join_ok",
+    "required_manifests_fresh",
+    "data_as_of_matches_expected",
+    "derived_data_current",
+    "upstox_coverage_ok",
+    "bse_coverage_ok",
+    "gemini_freshness_ok",
+    "web_public_size_ok"
+  ],
+  "gates_failed": [],
+  "warnings": []
+}

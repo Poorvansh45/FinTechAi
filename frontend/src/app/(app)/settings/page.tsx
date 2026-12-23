@@ -8,6 +8,10 @@ import { User, Mail, Calendar, Bell, Link2, Sliders } from 'lucide-react';
 import { ProfileAvatar } from '@/components/layout/UserMenu';
 import { ThemeSegmented } from '@/components/theme-toggle';
 import { Badge } from '@/components/ui/badge';
+import { AdminScanOverview } from '@/components/screener/AdminScanOverview';
+import { AdminSectorRefresh } from '@/components/screener/AdminSectorRefresh';
+
+const ADMIN_EMAIL = 'poorvanshnandwar145@gmail.com';
 
 function formatDate(iso: string) {
   try {
@@ -24,6 +28,7 @@ export default function SettingsPage() {
   const { toast } = useToast();
   const [editName, setEditName] = useState(user?.username ?? '');
   const [saving, setSaving] = useState(false);
+  const isAdmin = user?.email?.trim().toLowerCase() === ADMIN_EMAIL;
 
   const handleSaveUsername = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,7 +49,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6 px-4 py-6 animate-fadeIn sm:px-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 animate-fadeIn sm:px-6">
       <div>
         <h1 className="text-title text-foreground">Profile &amp; Settings</h1>
         <p className="text-body text-muted-foreground mt-1">Manage your account and preferences.</p>
@@ -86,6 +91,9 @@ export default function SettingsPage() {
           </button>
         </form>
       </section>
+
+      {isAdmin && <AdminScanOverview />}
+      {isAdmin && <AdminSectorRefresh />}
 
       <section aria-labelledby="settings-appearance" className="rounded-xl border border-neutral-800 bg-neutral-900 p-6">
         <h2 id="settings-appearance" className="text-subheading text-foreground">Appearance</h2>

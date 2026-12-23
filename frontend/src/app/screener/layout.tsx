@@ -4,9 +4,15 @@ import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Download, Keyboard, X,
-  LayoutDashboard, Rocket, Target, CandlestickChart, BarChart3, Landmark, Bookmark,
+  Download, Keyboard, X, ChevronDown,
+  Rocket, Target, CandlestickChart, BarChart3, Landmark, Bookmark,
 } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useScreenerExport } from "@/hooks/useScreenerUtils";
 
 type ScannerTab = {
@@ -16,19 +22,24 @@ type ScannerTab = {
   badge?: string;
 };
 
-const SCANNER_TABS: ScannerTab[] = [
-  { href: "/screener",             label: "Overview",           icon: LayoutDashboard },
-  { href: "/screener/launchpad",   label: "LaunchPad",          icon: Rocket },
+// Primary scanners sit in the tab row; the rest live under "More".
+const MAIN_TABS: ScannerTab[] = [
   { href: "/screener/alpha-zone",  label: "Alpha Zone",         icon: Target },
+  { href: "/screener/launchpad",   label: "LaunchPad",          icon: Rocket },
   { href: "/screener/ipo-vintage", label: "Vintage",            icon: Landmark },
+];
+
+const MORE_TABS: ScannerTab[] = [
   { href: "/screener/technical",   label: "Technical",          icon: CandlestickChart },
   { href: "/screener/volume",      label: "Volume",             icon: BarChart3 },
   { href: "/screener/watchlists",  label: "Watchlists",         icon: Bookmark },
 ];
 
+const SCANNER_TABS: ScannerTab[] = [...MAIN_TABS, ...MORE_TABS];
+
 // ── Keyboard Shortcut Help ────────────────────────────────────────────────────
 const SHORTCUTS = [
-  { key: "1 – 7",    desc: "Switch scanner tab" },
+  { key: "1 – 6",    desc: "Switch scanner tab" },
   { key: "R",        desc: "Refresh current page's data" },
   { key: "E",        desc: "Export CSV" },
   { key: "S",        desc: "Save current preset" },
@@ -69,9 +80,7 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
   const { exportCSV } = useScreenerExport();
 
   // Derive scanner name from pathname
-  const scannerName = SCANNER_TABS.find((t) =>
-    t.href === "/screener" ? pathname === "/screener" : pathname.startsWith(t.href)
-  )?.label ?? "Scanner";
+  const scannerName = SCANNER_TABS.find((t) => pathname.startsWith(t.href))?.label ?? "Scanner";
 
   // ── Keyboard shortcuts ────────────────────────────────────────────
   useEffect(() => {
@@ -88,8 +97,8 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
       if (e.key === "Escape") { setShowShortcuts(false); if (searchRef.current) searchRef.current.blur(); return; }
       if (typing) return;
 
-      // Tab switching (1–7)
-      if (e.key >= "1" && e.key <= "7" && !e.ctrlKey && !e.metaKey) {
+      // Tab switching (1–6)
+      if (e.key >= "1" && e.key <= "6" && !e.ctrlKey && !e.metaKey) {
         const idx = parseInt(e.key) - 1;
         if (SCANNER_TABS[idx]) window.location.href = SCANNER_TABS[idx].href;
         return;
@@ -109,8 +118,8 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
       ?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === "/screener" ? pathname === "/screener" : pathname.startsWith(href);
+  const isActive = (href: string) => pathname.startsWith(href);
+  const activeMore = MORE_TABS.find((t) => isActive(t.href));
 
   // Context value. Scan status/triggering now live entirely on the Overview
   // page (see ScanStepper) — this context only carries per-page data/refresh
@@ -127,10 +136,10 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
       <div className="min-h-screen bg-neutral-950 text-foreground">
         {showShortcuts && <ShortcutHelp onClose={() => setShowShortcuts(false)} />}
 
-        {/* ── Page header + scanner tabs (one connected block) ─────── */}
-        <div className="border-b border-neutral-800/70 bg-neutral-900/30">
-          <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
-            <div className="flex items-center justify-between gap-4 pb-2 pt-3 sm:pb-3 sm:pt-5">
+        {/* ── Header bar, then the scanner tabs ───────────────────── */}
+        <div className="mx-auto max-w-[1600px] px-4 pt-4 sm:px-6 sm:pt-5">
+          <div className="rounded-xl border border-neutral-800 bg-neutral-900">
+            <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5 sm:py-4">
               <div className="min-w-0">
                 <p className="text-heading text-foreground">Market Screener</p>
                 <p className="mt-0.5 hidden text-sm text-neutral-400 sm:block">Discover and analyze trading setups.</p>
@@ -147,36 +156,58 @@ export default function ScreenerLayout({ children }: { children: React.ReactNode
               </button>
             </div>
 
-            <nav ref={tabsRef} aria-label="Scanners" className="-mx-4 overflow-x-auto px-4 scrollbar-none sm:mx-0 sm:px-0">
-              <div className="flex min-w-max items-center gap-1">
-                {SCANNER_TABS.map(({ href, label, icon: Icon, badge }) => {
+            <nav ref={tabsRef} aria-label="Scanners" className="overflow-x-auto border-t border-neutral-800 px-3 py-3 scrollbar-none sm:px-5">
+              <div className="flex min-w-max items-center gap-1.5 sm:gap-2">
+                {MAIN_TABS.map(({ href, label, icon: Icon }) => {
                   const active = isActive(href);
                   return (
                     <Link
                       key={href}
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex h-10 items-center gap-1.5 whitespace-nowrap rounded-t-md px-3 text-label font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full ${
+                      className={`group flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-label sm:px-4 font-medium transition-colors ${
                         active
-                          ? "bg-brand-500/10 text-foreground after:bg-brand-500"
-                          : "text-neutral-400 after:bg-transparent hover:bg-foreground/5 hover:text-foreground"
+                          ? "border-brand-500/50 bg-brand-500/10 text-foreground"
+                          : "border-neutral-700 text-neutral-300 hover:border-neutral-500 hover:text-foreground"
                       }`}
                     >
                       <Icon
-                        size={14}
+                        size={15}
                         strokeWidth={1.75}
                         aria-hidden
-                        className={active ? "text-brand-400" : "text-neutral-500 transition-colors group-hover:text-neutral-300"}
+                        className={`max-sm:hidden ${active ? "text-brand-400" : "text-neutral-500 transition-colors group-hover:text-neutral-300"}`}
                       />
                       <span>{label}</span>
-                      {badge && !active && (
-                        <span className="hidden rounded border border-positive-500/30 bg-positive-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-positive-300 sm:inline">
-                          {badge}
-                        </span>
-                      )}
                     </Link>
                   );
                 })}
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      aria-current={activeMore ? "page" : undefined}
+                      className={`group flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-label sm:px-4 font-medium transition-colors ${
+                        activeMore
+                          ? "border-brand-500/50 bg-brand-500/10 text-foreground"
+                          : "border-neutral-700 text-neutral-300 hover:border-neutral-500 hover:text-foreground"
+                      }`}
+                    >
+                      <span>{activeMore ? activeMore.label : "More"}</span>
+                      <ChevronDown size={14} aria-hidden className="text-neutral-500 transition-transform group-data-[state=open]:rotate-180" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-48">
+                    {MORE_TABS.map(({ href, label, icon: Icon }) => (
+                      <DropdownMenuItem key={href} asChild>
+                        <Link href={href} className={`flex cursor-pointer items-center gap-2 ${isActive(href) ? "text-foreground" : ""}`}>
+                          <Icon size={14} strokeWidth={1.75} aria-hidden className="text-neutral-500" />
+                          {label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </nav>
           </div>

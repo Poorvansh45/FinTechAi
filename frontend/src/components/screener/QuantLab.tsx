@@ -166,15 +166,15 @@ export function TradePlanStrip({
       <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
         <div className="rounded-xl border border-neutral-850 bg-neutral-900/40 py-2">
           <span className="block text-neutral-500">Entry</span>
-          <span className="font-mono text-xs font-bold text-neutral-200">₹{entry}</span>
+          <span className="font-mono text-xs font-bold text-neutral-200">{entry}</span>
         </div>
         <div className="rounded-xl border border-negative-500/15 bg-negative-500/[0.04] py-2">
           <span className="block text-neutral-500">Stop</span>
-          <span className="font-mono text-xs font-bold text-negative-400">₹{stop}</span>
+          <span className="font-mono text-xs font-bold text-negative-400">{stop}</span>
         </div>
         <div className="rounded-xl border border-positive-500/15 bg-positive-500/[0.04] py-2">
           <span className="block text-neutral-500">Target</span>
-          <span className="font-mono text-xs font-bold text-positive-400">₹{target}</span>
+          <span className="font-mono text-xs font-bold text-positive-400">{target}</span>
         </div>
       </div>
       <div className="flex items-center justify-between px-1 text-[11px] text-neutral-500">
@@ -189,7 +189,7 @@ export function TradePlanStrip({
         )}
         {atr != null && (
           <span>
-            ATR <strong className="text-neutral-300">₹{atr}</strong>
+            ATR <strong className="text-neutral-300">{atr}</strong>
           </span>
         )}
       </div>
