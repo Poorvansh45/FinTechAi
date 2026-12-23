@@ -1,12 +1,12 @@
 "use client";
 
-import { Search, SearchX, Zap } from 'lucide-react';
+import { SearchX, Zap } from 'lucide-react';
 import React, { useState, useEffect, useCallback, useMemo, useContext, useRef } from "react";
 import { screenerService } from "@/services/screenerService";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import AddToWatchlistModal from "@/components/watchlists/AddToWatchlistModal";
 import { ScannerContext } from "../context";
-import { RangeFilter, FilterToggle } from "@/components/screener/filters";
+import { FilterBar, BarRange, BarToggle } from "@/components/screener/filters";
 
 const formatISTDate = (isoString: string) => {
     try {
@@ -201,10 +201,13 @@ export default function VolumeSurgePage() {
         <span className="ml-1 opacity-50">{sortKey === col ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
     );
 
-    const handleApply = (e: React.FormEvent) => { e.preventDefault(); fetchData(filters); };
     const handleClear = () => { const c = defaultFilters(); setFilters(c); setSearch(""); fetchData(c); };
 
     const surgingNow = allStocks.filter(s => s.has_current_surge).length;
+    const activeCount = [
+        filters.volume_ratio_min, filters.day_return_min, filters.day_return_max,
+        filters.surges_3yr_min, filters.positive_surge_pct_min,
+    ].filter(v => v !== "" && v !== null && v !== undefined).length + (filters.current_surge_only ? 1 : 0);
 
     return (
         <div className="min-h-screen bg-neutral-950 text-foreground">
@@ -240,92 +243,81 @@ export default function VolumeSurgePage() {
                     </div>
                 </div>
 
-                {/* Filter Panel */}
-                <form onSubmit={handleApply} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-                    <div className="flex items-center justify-between mb-4">
-                        <h2 className="font-semibold text-sm">Surge Filters <span className="text-neutral-500 font-normal text-xs ml-2">3-year historical analysis</span></h2>
-                        <button type="button" onClick={handleClear} className="text-xs text-neutral-500 hover:text-foreground transition-colors">Reset</button>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 mb-4">
-                        <RangeFilter
-                            label="Vol Ratio"
-                            description="Volume vs its 20-day average."
-                            value={{ min: str2num(filters.volume_ratio_min), max: null }}
-                            onChange={(n) => setFilters(f => ({ ...f, volume_ratio_min: num2str(n.min) }))}
-                            min={0} max={20} step={0.5} singleEnded accent="orange"
-                            unit="×"
-                            presets={[
-                                { label: "2×+", min: 2, max: null },
-                                { label: "3×+", min: 3, max: null },
-                                { label: "5×+", min: 5, max: null },
-                            ]}
-                        />
+                {/* Filters */}
+                <FilterBar
+                    activeCount={activeCount}
+                    onReset={handleClear}
+                    search={search}
+                    onSearch={(v) => { setSearch(v); setPage(1); }}
+                    searchRef={searchInputRef}
+                    onApply={() => fetchData(filters)}
+                    applying={loading}
+                    columns={5}
+                    footer="Surge filters use 3 years of historical volume analysis."
+                >
+                    <BarRange
+                        label="Vol ratio"
+                        description="Volume vs its 20-day average."
+                        value={{ min: str2num(filters.volume_ratio_min), max: null }}
+                        onChange={(n) => setFilters(f => ({ ...f, volume_ratio_min: num2str(n.min) }))}
+                        min={0} max={20} step={0.5} singleEnded accent="orange"
+                        unit="×"
+                        presets={[
+                            { label: "2×+", min: 2, max: null },
+                            { label: "3×+", min: 3, max: null },
+                            { label: "5×+", min: 5, max: null },
+                        ]}
+                    />
 
-                        <RangeFilter
-                            label="Day Return"
-                            description="Return on the surge day."
-                            value={{ min: str2num(filters.day_return_min), max: str2num(filters.day_return_max) }}
-                            onChange={(n) => setFilters(f => ({
-                                ...f,
-                                day_return_min: num2str(n.min),
-                                day_return_max: num2str(n.max),
-                            }))}
-                            min={-20} max={20} step={0.5} accent="emerald" unit="%"
-                            presets={[
-                                { label: "Up", min: 0, max: null },
-                                { label: "5%+", min: 5, max: null },
-                                { label: "Down", min: null, max: 0 },
-                            ]}
-                        />
+                    <BarRange
+                        label="Day return"
+                        description="Return on the surge day."
+                        value={{ min: str2num(filters.day_return_min), max: str2num(filters.day_return_max) }}
+                        onChange={(n) => setFilters(f => ({
+                            ...f,
+                            day_return_min: num2str(n.min),
+                            day_return_max: num2str(n.max),
+                        }))}
+                        min={-20} max={20} step={0.5} accent="emerald" unit="%"
+                        presets={[
+                            { label: "Up", min: 0, max: null },
+                            { label: "5%+", min: 5, max: null },
+                            { label: "Down", min: null, max: 0 },
+                        ]}
+                    />
 
-                        <RangeFilter
-                            label="Surge Days"
-                            description="Number of surge days in the last 3 years."
-                            value={{ min: str2num(filters.surges_3yr_min), max: null }}
-                            onChange={(n) => setFilters(f => ({ ...f, surges_3yr_min: num2str(n.min) }))}
-                            min={0} max={100} step={1} singleEnded accent="blue"
-                            presets={[
-                                { label: "5+", min: 5, max: null },
-                                { label: "10+", min: 10, max: null },
-                                { label: "20+", min: 20, max: null },
-                            ]}
-                        />
+                    <BarRange
+                        label="Surge days"
+                        description="Number of surge days in the last 3 years."
+                        value={{ min: str2num(filters.surges_3yr_min), max: null }}
+                        onChange={(n) => setFilters(f => ({ ...f, surges_3yr_min: num2str(n.min) }))}
+                        min={0} max={100} step={1} singleEnded accent="blue"
+                        presets={[
+                            { label: "5+", min: 5, max: null },
+                            { label: "10+", min: 10, max: null },
+                            { label: "20+", min: 20, max: null },
+                        ]}
+                    />
 
-                        <RangeFilter
-                            label="Positive Surge %"
-                            description="Share of past surges that closed positive."
-                            value={{ min: str2num(filters.positive_surge_pct_min), max: null }}
-                            onChange={(n) => setFilters(f => ({ ...f, positive_surge_pct_min: num2str(n.min) }))}
-                            min={0} max={100} step={5} singleEnded accent="cyan" unit="%"
-                            presets={[
-                                { label: "50%+", min: 50, max: null },
-                                { label: "70%+", min: 70, max: null },
-                            ]}
-                        />
+                    <BarRange
+                        label="Positive surge %"
+                        description="Share of past surges that closed positive."
+                        value={{ min: str2num(filters.positive_surge_pct_min), max: null }}
+                        onChange={(n) => setFilters(f => ({ ...f, positive_surge_pct_min: num2str(n.min) }))}
+                        min={0} max={100} step={5} singleEnded accent="cyan" unit="%"
+                        presets={[
+                            { label: "50%+", min: 50, max: null },
+                            { label: "70%+", min: 70, max: null },
+                        ]}
+                    />
 
-                        <FilterToggle
-                            label="Currently Surging"
-                            description="Only stocks spiking today"
-                            checked={filters.current_surge_only}
-                            onChange={(v) => setFilters(f => ({ ...f, current_surge_only: v }))}
-                            accent="amber"
-                        />
-                    </div>
-                    <div className="flex items-center gap-3 justify-between">
-                        {/* Search */}
-                        <div className="relative flex-1 max-w-sm">
-                            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" aria-hidden />
-                            <input ref={searchInputRef} type="text" placeholder="Search symbol or company…"
-                                value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
-                                className="w-full pl-9 pr-3 py-2 bg-neutral-800 border border-neutral-700 rounded-xl text-sm text-foreground placeholder-neutral-500 focus:outline-none focus:border-warning-500"
-                            />
-                        </div>
-                        <button type="submit" disabled={loading}
-                            className="bg-warning-700 hover:bg-warning-700 text-white font-semibold px-8 py-2 rounded-xl transition-all disabled:opacity-50 text-sm">
-                            {loading ? <span className="flex items-center gap-2"><span className="w-3.5 h-3.5 border-2 border-foreground/30 border-t-foreground rounded-full animate-spin"/>Scanning…</span> : "Apply Filters"}
-                        </button>
-                    </div>
-                </form>
+                    <BarToggle
+                        label="Currently surging"
+                        description="Only stocks spiking today"
+                        checked={filters.current_surge_only}
+                        onChange={(v) => setFilters(f => ({ ...f, current_surge_only: v }))}
+                    />
+                </FilterBar>
 
                 {/* Results */}
                 <div className="bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

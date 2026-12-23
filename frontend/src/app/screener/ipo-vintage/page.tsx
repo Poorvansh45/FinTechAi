@@ -561,11 +561,8 @@ export default function IPOVintagePage() {
           <Landmark size={40} className="text-neutral-600" />
           <p className="text-neutral-400 font-semibold text-base">No Vintage setups yet</p>
           <p className="text-neutral-500 text-xs max-w-sm">
-            Listings are auto-detected from price history — run a full scan to populate this scanner.
+            Listings are auto-detected from price history — results appear here once a scan has completed.
           </p>
-          <Link href="/screener" className="mt-2 inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-all">
-            Go to Overview &amp; Run Full Scan
-          </Link>
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center py-20 text-center space-y-3 bg-neutral-900/20 border border-neutral-800/60 rounded-xl">

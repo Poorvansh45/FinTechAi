@@ -12,11 +12,11 @@ export const CONFIDENCE_PRESETS: RangePreset[] = [
   { label: "★★★ 70+", min: 70, max: null },
 ];
 
-/** Price bands in ₹. */
+/** Price bands (rupees). */
 export const PRICE_PRESETS: RangePreset[] = [
-  { label: "< ₹500", min: null, max: 500 },
-  { label: "₹500–1K", min: 500, max: 1000 },
-  { label: "₹1K–3K", min: 1000, max: 3000 },
+  { label: "< 500", min: null, max: 500 },
+  { label: "500–1K", min: 500, max: 1000 },
+  { label: "1K–3K", min: 1000, max: 3000 },
 ];
 
 /** Expected/projected return thresholds in %. */

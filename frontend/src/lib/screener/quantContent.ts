@@ -8,7 +8,7 @@ export const LAUNCHPAD_TERMS = [
   { term: "Signal Strength", def: "A simple label (Strong / Medium / Weak) derived from Confidence, so you can scan at a glance." },
   { term: "Fair Value Gap (FVG)", def: "A price gap left by a strong 3-candle move where buyers were so aggressive that a small 'unfilled' zone remains. It often acts as support on the way up." },
   { term: "EMA200 Distance", def: "How far today's price is above/below its 200-day average. LaunchPad wants −10% to +20% — healthy uptrend, not over-stretched." },
-  { term: "ATR (Average True Range)", def: "A stock's typical daily move. We place the stop using ATR so a ₹50 and a ₹5000 stock get equally sensible risk." },
+  { term: "ATR (Average True Range)", def: "A stock's typical daily move. We place the stop using ATR so a 50-rupee and a 5000-rupee stock get equally sensible risk." },
   { term: "Entry / Stop / Target", def: "Entry = current price. Stop = just below the FVG support (where the idea is wrong). Target = a level set at the reward multiple below." },
   { term: "Risk : Reward", def: "How much you aim to gain vs risk. 1:2 means the target is twice as far as the stop. Higher is better, all else equal." },
   { term: "Gap %", def: "Size of the FVG relative to price. A bigger gap means stronger buying pressure created it." },

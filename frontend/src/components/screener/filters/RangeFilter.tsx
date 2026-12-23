@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { DualRangeSlider } from "./DualRangeSlider";
 import { Accent, ACCENT, isRangeActive, RangePreset, RangeValue } from "./types";
 
-type RangeFilterProps = {
+export type RangeFilterProps = {
   label: string;
   value: RangeValue;
   onChange: (next: RangeValue) => void;

@@ -41,10 +41,21 @@ const MODULE_MATCH: Record<string, (p: string) => boolean> = {
   portfolio: (p) => p.startsWith('/portfolio'),
   workspace: (p) => p.startsWith('/journal') || p.startsWith('/workspace') || p.startsWith('/analytics'),
   'ai-copilot': (p) => p.startsWith('/ai-'),
+  'more-tools': (p) => p.startsWith('/portfolio') || p.startsWith('/ai-'),
 };
 
 /** Modules that open a menu; every other module is a direct link. */
 const MENU_MODULES = new Set(['markets', 'workspace']);
+
+/** Modules folded into a single "More tools" menu on the desktop top bar, so the
+ * bar stays on one line. Mobile and Home still list them individually. */
+const MORE_TOOLS_IDS = new Set(['portfolio', 'ai-copilot']);
+const MORE_TOOLS_MODULE: NavModule = {
+  id: 'more-tools',
+  label: 'More tools',
+  href: '/portfolio',
+  items: NAV_MODULES.filter((m) => MORE_TOOLS_IDS.has(m.id)).flatMap((m) => m.items ?? []),
+};
 
 const LANDING_LINKS = [
   { href: '#product', label: 'Product' },
@@ -78,10 +89,10 @@ const ICON_BUTTON =
 // Top-bar items are full header height so the active underline sits on the
 // bottom border — the same pattern as a tab strip, no filled pills.
 const NAV_ITEM =
-  'group relative inline-flex h-14 items-center gap-1.5 px-3 text-body font-medium transition-colors xl:px-4';
+  'group relative inline-flex h-14 flex-shrink-0 items-center gap-1.5 whitespace-nowrap px-2 text-body font-medium transition-colors xl:px-4 lg:max-xl:px-2.5';
 const NAV_INACTIVE = 'text-muted-foreground hover:text-foreground data-[state=open]:text-foreground';
 const NAV_ACTIVE =
-  'text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-500 xl:after:inset-x-4';
+  'text-foreground after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-500 xl:after:inset-x-4';
 
 function NavMenu({ mod, active }: { mod: NavModule; active: boolean }) {
   const pathname = usePathname();
@@ -380,8 +391,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           )}
 
           {!isAuthPage && !isLandingPage && (
-            <nav aria-label="Primary" className="ml-6 hidden items-center lg:flex xl:ml-10">
-              {NAV_MODULES.map((mod) => {
+            <nav aria-label="Primary" className="ml-2 hidden items-center lg:flex xl:ml-10">
+              {NAV_MODULES.filter((mod) => !MORE_TOOLS_IDS.has(mod.id)).map((mod) => {
                 const active = MODULE_MATCH[mod.id]?.(pathname) ?? false;
                 if (MENU_MODULES.has(mod.id)) return <NavMenu key={mod.id} mod={mod} active={active} />;
                 return (
@@ -396,6 +407,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   </Link>
                 );
               })}
+              <NavMenu mod={MORE_TOOLS_MODULE} active={MODULE_MATCH['more-tools'](pathname)} />
             </nav>
           )}
 

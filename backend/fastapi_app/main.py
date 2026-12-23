@@ -296,6 +296,7 @@ from api.local_ohlc import router as local_ohlc_router
 from api.market import router as market_router
 from api.portfolio import router as portfolio_router
 from api.screener import router as screener_router
+from api.sector_xpert import router as sector_xpert_router
 from api.screener import v2_router as screener_v2_router
 from api.smc import router as smc_router
 from api.watchlists import router as watchlists_router
@@ -314,6 +315,7 @@ app.include_router(watchlists_router)  # /api/v2/watchlists
 app.include_router(smc_router)  # /api/v2/scanner/smc + /zone-proximity
 app.include_router(local_ohlc_router)  # /api/v2/scanner/local-ohlc/*
 app.include_router(copilot_router)  # /api/v2/copilot/* (agentic AI copilot)
+app.include_router(sector_xpert_router)  # /api/v2/sector-xpert/* (read-only sector data)
 app.include_router(
     workspace_router, prefix="/api/v2/workspace"
 )  # media + (later) desks
