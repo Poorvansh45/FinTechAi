@@ -276,7 +276,7 @@ export default function HomePage() {
             <div className="space-y-5">
               <div>
                 <h3 className="text-subheading text-foreground">Starter</h3>
-                <p className="mt-1 text-sm text-neutral-400">For building a consistent journaling habit.</p>
+                <p className="mt-1 text-sm text-neutral-400">Journal your trades and start with the core scanners.</p>
               </div>
               <div>
                 <div className="flex items-baseline gap-1.5">
@@ -287,13 +287,13 @@ export default function HomePage() {
               </div>
               <ul className="space-y-2.5">
                 {[
-                  "9-step trade journal",
-                  "Basic analytics and performance metrics",
-                  "Manual trade entry",
+                  { t: "9-step trade journal with basic analytics" },
+                  { t: "LaunchPad, Technical and Volume scanners" },
+                  { t: "Manual trade entry" },
                 ].map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm text-neutral-300">
+                  <li key={b.t} className="flex items-start gap-2.5 text-sm text-neutral-300">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
-                    <span>{b}</span>
+                    <span>{b.t}</span>
                   </li>
                 ))}
               </ul>
@@ -317,19 +317,20 @@ export default function HomePage() {
                     Suggested
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-neutral-400">For active traders who want research tools and AI review.</p>
+                <p className="mt-1 text-sm text-neutral-400">For active traders who want more scanners, sector research and guidance.</p>
               </div>
               <PlanPrice monthly={999} yearly={yearly} />
               <ul className="space-y-2.5">
                 {[
-                  "Everything in Starter",
-                  "Market Monitor and sector views",
-                  "SMC and FVG scanners",
-                  "AI Copilot and trade review",
+                  { t: "Everything in Starter" },
+                  { t: "Sector Xpert: sector performance, charts and constituents" },
+                  { t: "More scanners: Alpha Zone and Vintage" },
+                  { t: "Market Monitor and AI Copilot trade review" },
+                  { t: "1-1 guidance" },
                 ].map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm text-neutral-300">
+                  <li key={b.t} className="flex items-start gap-2.5 text-sm text-neutral-300">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
-                    <span>{b}</span>
+                    <span>{b.t}</span>
                   </li>
                 ))}
               </ul>
@@ -348,18 +349,28 @@ export default function HomePage() {
             <div className="space-y-5">
               <div>
                 <h3 className="text-subheading text-foreground">Elite</h3>
-                <p className="mt-1 text-sm text-neutral-400">For systematic researchers managing multiple accounts.</p>
+                <p className="mt-1 text-sm text-neutral-400">For systematic traders who want automation, alerts and a mentor.</p>
               </div>
               <PlanPrice monthly={1499} yearly={yearly} />
               <ul className="space-y-2.5">
                 {[
-                  "Everything in Pro",
-                  "Portfolio optimizer",
-                  "Custom scanning conditions",
+                  { t: "Everything in Pro" },
+                  { t: "Portfolio optimizer" },
+                  { t: "API integration", soon: true },
+                  { t: "Full trade automation", soon: true },
+                  { t: "Updates on WhatsApp", soon: true },
+                  { t: "1-1 mentorship" },
                 ].map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm text-neutral-300">
+                  <li key={b.t} className="flex items-start gap-2.5 text-sm text-neutral-300">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" />
-                    <span>{b}</span>
+                    <span>
+                      {b.t}
+                      {b.soon && (
+                        <span className="ml-2 rounded border border-neutral-700 px-1.5 py-0.5 text-[11px] text-neutral-400">
+                          Coming soon
+                        </span>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
