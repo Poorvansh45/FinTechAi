@@ -315,7 +315,7 @@ app.include_router(watchlists_router)  # /api/v2/watchlists
 app.include_router(smc_router)  # /api/v2/scanner/smc + /zone-proximity
 app.include_router(local_ohlc_router)  # /api/v2/scanner/local-ohlc/*
 app.include_router(copilot_router)  # /api/v2/copilot/* (agentic AI copilot)
-app.include_router(sector_xpert_router)  # /api/v2/sector-xpert/* (read-only sector data)
+app.include_router(sector_xpert_router)  # /api/v2/sector-xpert/* (admin refresh only; the page reads static files)
 app.include_router(
     workspace_router, prefix="/api/v2/workspace"
 )  # media + (later) desks

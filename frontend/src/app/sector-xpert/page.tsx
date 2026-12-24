@@ -15,15 +15,22 @@ import {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-type Period = "1M" | "3M" | "6M" | "1Y";
-const LIST_PERIODS: Period[] = ["1M", "3M", "1Y"];
+type Period = "1M" | "3M" | "6M" | "1Y" | "3Y";
+const LIST_PERIODS: Period[] = ["1M", "3M", "1Y", "3Y"];
 const KPI_PERIODS: { key: Period; label: string }[] = [
   { key: "1M", label: "1 month" },
   { key: "3M", label: "3 months" },
   { key: "6M", label: "6 months" },
   { key: "1Y", label: "1 year" },
+  { key: "3Y", label: "3 years" },
 ];
-const TABLE_PERIODS: Period[] = ["1M", "3M", "6M", "1Y"];
+const TABLE_PERIODS: Period[] = ["1M", "3M", "6M", "1Y", "3Y"];
+// Columns that only fit on wider screens (phones, and the narrow side column at 1024-1279px).
+const LIST_HIDE: Partial<Record<Period, string>> = { "3Y": "max-sm:hidden lg:max-xl:hidden" };
+const TABLE_HIDE: Partial<Record<Period, string>> = {
+  "6M": "max-md:hidden",
+  "3Y": "max-md:hidden lg:max-xl:hidden",
+};
 
 const MCAP_ORDER: McapBucket[] = ["Large", "Mid", "Small", "Micro", "Unknown"];
 const MCAP_LABEL: Record<McapBucket, string> = {
@@ -116,8 +123,18 @@ function SectorList({
     }
   };
 
-  const Th = ({ k, children, left }: { k: SortKey; children: React.ReactNode; left?: boolean }) => (
-    <th scope="col" className={`border-b border-neutral-800 px-2 py-2 ${left ? "pl-4 text-left" : "text-right"}`}>
+  const Th = ({
+    k,
+    children,
+    left,
+    hide,
+  }: {
+    k: SortKey;
+    children: React.ReactNode;
+    left?: boolean;
+    hide?: string;
+  }) => (
+    <th scope="col" className={`border-b border-neutral-800 px-2 py-2 ${left ? "pl-4 text-left" : "text-right"} ${hide ?? ""}`}>
       <button
         type="button"
         onClick={() => sort(k)}
@@ -145,13 +162,14 @@ function SectorList({
             <col className="w-16" />
             <col className="w-16" />
             <col className="w-[4.5rem]" />
+            <col className={`w-[4.5rem] ${LIST_HIDE["3Y"]}`} />
           </colgroup>
           <thead className="sticky top-0 z-10 bg-neutral-900 lg:static">
             <tr>
               <Th k="sector" left>Sector</Th>
               <Th k="count">Stocks</Th>
               {LIST_PERIODS.map((p) => (
-                <Th key={p} k={p}>{p}</Th>
+                <Th key={p} k={p} hide={LIST_HIDE[p]}>{p}</Th>
               ))}
             </tr>
           </thead>
@@ -181,7 +199,7 @@ function SectorList({
                   </td>
                   <td className="border-b border-neutral-800/70 px-2 py-2 text-right font-mono text-xs text-neutral-500">{s.count}</td>
                   {LIST_PERIODS.map((p) => (
-                    <td key={p} className="border-b border-neutral-800/70 px-2 py-2 text-right text-xs">
+                    <td key={p} className={`border-b border-neutral-800/70 px-2 py-2 text-right text-xs ${LIST_HIDE[p] ?? ""}`}>
                       <Pct value={s.r[p]} />
                     </td>
                   ))}
@@ -197,8 +215,9 @@ function SectorList({
 
 // ── Sector index chart ────────────────────────────────────────────────────────
 
-type Range = "3M" | "6M" | "YTD" | "1Y" | "Max";
-const RANGES: Range[] = ["3M", "6M", "YTD", "1Y", "Max"];
+type Range = "3M" | "6M" | "YTD" | "1Y" | "3Y" | "Max";
+const RANGES: Range[] = ["3M", "6M", "YTD", "1Y", "3Y", "Max"];
+const RANGE_MONTHS: Partial<Record<Range, number>> = { "3M": 3, "6M": 6, "1Y": 12, "3Y": 36 };
 
 const toTs = (d: string) => (Date.parse(`${d}T00:00:00Z`) / 1000) as UTCTimestamp;
 
@@ -210,7 +229,7 @@ function rangeStart(points: SeriesPoint[], range: Range): number {
   if (range === "YTD") cutoff = new Date(Date.UTC(last.getUTCFullYear(), 0, 1));
   else {
     cutoff = new Date(last);
-    cutoff.setUTCMonth(cutoff.getUTCMonth() - (range === "3M" ? 3 : range === "6M" ? 6 : 12));
+    cutoff.setUTCMonth(cutoff.getUTCMonth() - (RANGE_MONTHS[range] ?? 12));
   }
   const iso = cutoff.toISOString().slice(0, 10);
   const idx = points.findIndex((p) => p.d >= iso);
@@ -365,7 +384,7 @@ function RelativeStrength({ allRows, current }: { allRows: SectorRow[]; current:
           <p className="text-xs text-neutral-500">Rank among {total} sectors by average {metric} return</p>
         </div>
         <div role="group" aria-label="Ranking period" className="inline-flex rounded-lg border border-neutral-800 p-0.5">
-          {(["1M", "3M", "1Y"] as Period[]).map((p) => (
+          {(["1M", "3M", "1Y", "3Y"] as Period[]).map((p) => (
             <button
               key={p}
               type="button"
@@ -548,17 +567,19 @@ function StockTable({ rows }: { rows: SectorStock[] }) {
     children,
     left,
     desktopOnly,
+    hide,
   }: {
     k: StockSort;
     children: React.ReactNode;
     left?: boolean;
     desktopOnly?: boolean;
+    hide?: string;
   }) => (
     <th
       scope="col"
-      className={`whitespace-nowrap px-3 py-2.5 max-md:px-2 ${left ? "text-left" : "text-right"} ${
+      className={`whitespace-nowrap px-3 py-2.5 max-md:px-2 lg:max-xl:px-2 ${left ? "text-left" : "text-right"} ${
         desktopOnly ? "max-md:hidden" : ""
-      }`}
+      } ${hide ?? ""}`}
     >
       <button
         type="button"
@@ -618,14 +639,14 @@ function StockTable({ rows }: { rows: SectorStock[] }) {
               <Th k="name" left>Stock</Th>
               <Th k="mcap" desktopOnly>Market cap</Th>
               {TABLE_PERIODS.map((p) => (
-                <Th key={p} k={p} desktopOnly={p === "6M"}>{p}</Th>
+                <Th key={p} k={p} hide={TABLE_HIDE[p]}>{p}</Th>
               ))}
             </tr>
           </thead>
           <tbody>
             {filtered.slice(0, limit).map((r) => (
               <tr key={r.symbol} className="border-b border-neutral-800/70 last:border-0 hover:bg-neutral-800/40">
-                <td className="max-w-[16rem] px-3 py-2 max-md:max-w-[9rem] max-md:px-2">
+                <td className="max-w-[16rem] px-3 py-2 max-md:max-w-[9rem] max-md:px-2 lg:max-xl:max-w-[11rem] lg:max-xl:px-2">
                   <div className="font-semibold text-foreground">{r.symbol}</div>
                   <div className="truncate text-xs text-neutral-500" title={r.name}>{r.name}</div>
                   <div className="text-[11px] text-neutral-500 md:hidden">
@@ -633,15 +654,15 @@ function StockTable({ rows }: { rows: SectorStock[] }) {
                     {r.mcap_cr != null && ` · ${fmtCr(r.mcap_cr)}`}
                   </div>
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 text-right max-md:hidden">
+                <td className="whitespace-nowrap px-3 py-2 text-right max-md:hidden lg:max-xl:px-2">
                   <div className="font-mono text-xs tabular-nums text-foreground">{fmtCr(r.mcap_cr)}</div>
                   <div className="text-xs text-neutral-500">{r.mcap_bucket === "Unknown" ? "—" : r.mcap_bucket}</div>
                 </td>
                 {TABLE_PERIODS.map((p) => (
                   <td
                     key={p}
-                    className={`whitespace-nowrap px-3 py-2 text-right text-xs max-md:px-2 ${
-                      p === "6M" ? "max-md:hidden" : ""
+                    className={`whitespace-nowrap px-3 py-2 text-right text-xs max-md:px-2 lg:max-xl:px-2 ${
+                      TABLE_HIDE[p] ?? ""
                     }`}
                   >
                     <Pct value={r.returns[p] ?? null} />
@@ -699,7 +720,13 @@ export default function SectorXpertPage() {
     return [...by.entries()].map(([name, stocks]) => ({
       sector: name,
       count: stocks.length,
-      r: { "1M": mean(stocks, "1M"), "3M": mean(stocks, "3M"), "6M": mean(stocks, "6M"), "1Y": mean(stocks, "1Y") },
+      r: {
+        "1M": mean(stocks, "1M"),
+        "3M": mean(stocks, "3M"),
+        "6M": mean(stocks, "6M"),
+        "1Y": mean(stocks, "1Y"),
+        "3Y": mean(stocks, "3Y"),
+      },
     }));
   }, [data]);
 
@@ -765,7 +792,7 @@ export default function SectorXpertPage() {
       )}
 
       {data && (
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[380px_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[380px_minmax(0,1fr)] xl:grid-cols-[460px_minmax(0,1fr)]">
           {/* Desktop: one left column. Phones: list, then detail, then these two (via order). */}
           <div className="contents lg:block lg:space-y-4 lg:self-start">
             <div className="order-1">
@@ -794,11 +821,14 @@ export default function SectorXpertPage() {
                     </p>
                   </div>
                   <dl
-                    className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-lg border border-neutral-800 bg-neutral-800 sm:w-auto sm:grid-cols-4"
+                    className="grid w-full grid-cols-2 gap-px overflow-hidden rounded-lg border border-neutral-800 bg-neutral-800 sm:w-auto sm:grid-cols-5"
                     aria-label="Average return across the sector's stocks"
                   >
-                    {KPI_PERIODS.map((k) => (
-                      <div key={k.key} className="bg-neutral-900 px-4 py-2.5">
+                    {KPI_PERIODS.map((k, i) => (
+                      <div
+                        key={k.key}
+                        className={`bg-neutral-900 px-4 py-2.5 ${i === KPI_PERIODS.length - 1 ? "max-sm:col-span-2" : ""}`}
+                      >
                         <dt className="text-xs text-neutral-500">Avg {k.label}</dt>
                         <dd className="mt-0.5 text-xl font-medium leading-tight">
                           <Pct value={selectedRow.r[k.key]} digits={2} arrow />
@@ -822,8 +852,9 @@ export default function SectorXpertPage() {
       )}
 
       <footer className="border-t border-neutral-800 pt-4 text-xs text-neutral-500">
-        Sector classification: NSE industry mapping. Returns are simple price returns on adjusted closes. This is market
-        data, not investment advice.
+        Sector classification: NSE industry mapping. Returns are simple price returns on adjusted closes. Longer-period
+        averages (such as 3Y) include only stocks that have been listed for the whole period. This is market data, not
+        investment advice.
       </footer>
     </div>
   );

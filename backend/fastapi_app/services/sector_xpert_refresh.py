@@ -2,7 +2,8 @@
 Sector Xpert data refresh.
 ==========================
 
-Recomputes the Sector Xpert exports from the shared ``backend/data/Stock_Data.csv``
+Recomputes the Sector Xpert exports (in ``frontend/public/sector-xpert/``) from
+the shared ``backend/data/Stock_Data.csv``
 (the same OHLCV file the daily scan maintains):
 
   * per-stock trailing / quarterly returns  -> ``master.csv``  (return columns only)
@@ -14,7 +15,9 @@ Isolation guarantees (this must never disturb the screener pipeline):
   * ``Stock_Data.csv`` is only ever READ, and the file handle is held just long
     enough to copy its bytes into memory. On Windows an open handle can make the
     scan's atomic file-replace fail, so we keep that window to ~1 second.
-  * Nothing is written outside ``backend/data/sector_xpert/``. No MongoDB writes.
+  * Outputs go to ``frontend/public/sector-xpert/`` (served statically by Vercel);
+    only the run-status file is written under ``backend/data/sector_xpert/``.
+    No MongoDB writes.
   * Outputs are written to temp files and swapped in only after every step
     succeeded; any failure leaves the previous data exactly as it was.
   * The formulas mirror Sector-Xpert's ``compute_returns.py`` and
@@ -45,12 +48,18 @@ from services.sector_xpert_series import build_sector_series
 log = logging.getLogger("finai_edge.sector_xpert_refresh")
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
+REPO_DIR = BACKEND_DIR.parent
 STOCK_DATA_CSV = BACKEND_DIR / "data" / "Stock_Data.csv"
-DATA_DIR = BACKEND_DIR / "data" / "sector_xpert"
+# The dataset lives in the frontend's public folder: Vercel serves it as static
+# files, so the Sector Xpert page never calls this backend. Refresh locally, then
+# commit + push and Vercel picks up the new files.
+DATA_DIR = REPO_DIR / "frontend" / "public" / "sector-xpert"
 MASTER_CSV = DATA_DIR / "master.csv"
 MANIFEST_JSON = DATA_DIR / "data_manifest.json"
 SERIES_DIR = DATA_DIR / "sector_series"
-STATUS_JSON = DATA_DIR / "refresh_status.json"
+# Run state is not part of the published data: keep it out of the served folder.
+STATUS_DIR = BACKEND_DIR / "data" / "sector_xpert"
+STATUS_JSON = STATUS_DIR / "refresh_status.json"
 
 TRAILING_MONTHS = list(range(1, 13))
 TRAILING_YEARS = list(range(1, 6))
@@ -70,6 +79,7 @@ def _now_iso() -> str:
 
 def _persist(state: dict) -> None:
     try:
+        STATUS_DIR.mkdir(parents=True, exist_ok=True)
         tmp = STATUS_JSON.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(state, indent=2, default=str), encoding="utf-8")
         tmp.replace(STATUS_JSON)

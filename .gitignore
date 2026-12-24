@@ -39,3 +39,7 @@ Thumbs.db
 .modified
 backend/data/Stock_Data.csv
 
+
+# Sector Xpert admin refresh run-state (not published data)
+backend/data/sector_xpert/refresh_status.json
+backend/data/sector_xpert/*.tmp
